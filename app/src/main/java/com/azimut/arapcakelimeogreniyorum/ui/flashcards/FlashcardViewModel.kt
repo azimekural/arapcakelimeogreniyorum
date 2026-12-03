@@ -42,10 +42,13 @@ class FlashcardViewModel(
         repository.getAllVocabularyCategories()
     ) { params, vocabularyList, dbCategories ->
 
-        val allCategories = listOf("Tüm Kategori") + dbCategories
+        val allCategories = (listOf("Tüm Kategori") + dbCategories + DEFAULT_CATEGORIES).distinct()
 
         val filteredByCategory = if (params.category == "Tüm Kategori" || params.category == "Tümü") vocabularyList else {
-            vocabularyList.filter { it.category.equals(params.category, ignoreCase = true) }
+            vocabularyList.filter {
+                it.category.equals(params.category, ignoreCase = true) ||
+                        (params.category == "Sayılar (1-100)" && (it.category.equals("Sayılar", ignoreCase = true) || it.category.equals("Sayılar (1-100)", ignoreCase = true)))
+            }
         }
 
         val filteredCards = (if (params.query.isBlank()) filteredByCategory else {
@@ -132,5 +135,31 @@ class FlashcardViewModel(
             }
             throw IllegalArgumentException("Unknown ViewModel class")
         }
+    }
+
+    companion object {
+        val DEFAULT_CATEGORIES = listOf(
+            "Tüm Kategori",
+            "Sayılar (1-100)",
+            "Zaman & Günler",
+            "Renkler",
+            "Yönler & Konumlar",
+            "Alışveriş & Restoran",
+            "Ulaşım & Yolculuk",
+            "Sıfatlar & Duygular",
+            "Meslekler",
+            "Günlük Konuşma",
+            "Edatlar",
+            "Şahıs Zamirleri",
+            "İşaret Zamirleri",
+            "Aile Üyeleri",
+            "Ev & Eşyalar",
+            "Okul & Eğitim",
+            "Hava Durumu",
+            "Gündelik İhtiyaçlar & Temizlik",
+            "Yaşlar & Kişisel Bilgiler",
+            "Dini & İbadet Terimleri",
+            "Hayvanlar"
+        )
     }
 }

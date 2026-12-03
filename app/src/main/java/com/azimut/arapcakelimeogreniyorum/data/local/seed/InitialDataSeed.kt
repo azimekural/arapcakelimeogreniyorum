@@ -1856,13 +1856,13 @@ object InitialDataSeed {
             audioResourceName = "audio_sanah"
         ),
 
-        // 11. Sayılar (Numbers)
+        // 11. Sayılar (Numbers 1-100)
         VocabularyEntity(
             id = 121,
             arabicText = "وَاحِد",
             turkishMeaning = "Bir (1)",
             transliteration = "Wāḥid",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_wahid"
@@ -1872,7 +1872,7 @@ object InitialDataSeed {
             arabicText = "اثْنَان",
             turkishMeaning = "İki (2)",
             transliteration = "Ithnān",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_ithnan"
@@ -1882,7 +1882,7 @@ object InitialDataSeed {
             arabicText = "ثَلَاثَة",
             turkishMeaning = "Üç (3)",
             transliteration = "Thalāthah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_thalathah"
@@ -1892,7 +1892,7 @@ object InitialDataSeed {
             arabicText = "أَرْبَعَة",
             turkishMeaning = "Dört (4)",
             transliteration = "Arba'ah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_arbaah"
@@ -1902,7 +1902,7 @@ object InitialDataSeed {
             arabicText = "خَمْسَة",
             turkishMeaning = "Beş (5)",
             transliteration = "Khamsah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_khamsah"
@@ -1912,7 +1912,7 @@ object InitialDataSeed {
             arabicText = "سِتَّة",
             turkishMeaning = "Altı (6)",
             transliteration = "Sittah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_sittah"
@@ -1922,7 +1922,7 @@ object InitialDataSeed {
             arabicText = "سَبْعَة",
             turkishMeaning = "Yedi (7)",
             transliteration = "Sab'ah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_sabah"
@@ -1932,7 +1932,7 @@ object InitialDataSeed {
             arabicText = "ثَمَانِيَة",
             turkishMeaning = "Sekiz (8)",
             transliteration = "Thamāniyah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_thamaniyah"
@@ -1942,7 +1942,7 @@ object InitialDataSeed {
             arabicText = "تِسْعَة",
             turkishMeaning = "Dokuz (9)",
             transliteration = "Tis'ah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_tisah"
@@ -1952,7 +1952,7 @@ object InitialDataSeed {
             arabicText = "عَشَرَة",
             turkishMeaning = "On (10)",
             transliteration = "Asharah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_asharah"
@@ -1962,7 +1962,7 @@ object InitialDataSeed {
             arabicText = "صِفْر",
             turkishMeaning = "Sıfır (0)",
             transliteration = "Ṣifr",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 1,
             imageResourceName = "ic_number",
             audioResourceName = "audio_sifr"
@@ -1972,7 +1972,7 @@ object InitialDataSeed {
             arabicText = "عِشْرُون",
             turkishMeaning = "Yirmi (20)",
             transliteration = "'Ishrūn",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 2,
             imageResourceName = "ic_number",
             audioResourceName = "audio_ishrun"
@@ -1982,7 +1982,7 @@ object InitialDataSeed {
             arabicText = "مِئَة",
             turkishMeaning = "Yüz (100)",
             transliteration = "Mi'ah",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 2,
             imageResourceName = "ic_number",
             audioResourceName = "audio_miah"
@@ -1992,10 +1992,924 @@ object InitialDataSeed {
             arabicText = "أَلْف",
             turkishMeaning = "Bin (1000)",
             transliteration = "Alf",
-            category = "Sayılar",
+            category = "Sayılar (1-100)",
             difficultyLevel = 2,
             imageResourceName = "ic_number",
             audioResourceName = "audio_alf"
+        ),
+        VocabularyEntity(
+            id = 153,
+            arabicText = "أَحَدَ عَشَر",
+            turkishMeaning = "On bir (11)",
+            transliteration = "Aḥada 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_ahada_ashar"
+        ),
+        VocabularyEntity(
+            id = 154,
+            arabicText = "اثْنَا عَشَر",
+            turkishMeaning = "On iki (12)",
+            transliteration = "Ithnā 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_ithna_ashar"
+        ),
+        VocabularyEntity(
+            id = 155,
+            arabicText = "ثَلَاثَةَ عَشَر",
+            turkishMeaning = "On üç (13)",
+            transliteration = "Thalāthata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_thalathata_ashar"
+        ),
+        VocabularyEntity(
+            id = 156,
+            arabicText = "أَرْبَعَةَ عَشَر",
+            turkishMeaning = "On dört (14)",
+            transliteration = "Arba'ata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_arbaata_ashar"
+        ),
+        VocabularyEntity(
+            id = 157,
+            arabicText = "خَمْسَةَ عَشَر",
+            turkishMeaning = "On beş (15)",
+            transliteration = "Khamsata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_khamsata_ashar"
+        ),
+        VocabularyEntity(
+            id = 158,
+            arabicText = "سِتَّةَ عَشَر",
+            turkishMeaning = "On altı (16)",
+            transliteration = "Sittata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_sittata_ashar"
+        ),
+        VocabularyEntity(
+            id = 159,
+            arabicText = "سَبْعَةَ عَشَر",
+            turkishMeaning = "On yedi (17)",
+            transliteration = "Sab'ata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_sabata_ashar"
+        ),
+        VocabularyEntity(
+            id = 160,
+            arabicText = "ثَمَانِيَةَ عَشَر",
+            turkishMeaning = "On sekiz (18)",
+            transliteration = "Thamāniyata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_thamaniyata_ashar"
+        ),
+        VocabularyEntity(
+            id = 161,
+            arabicText = "تِسْعَةَ عَشَر",
+            turkishMeaning = "On dokuz (19)",
+            transliteration = "Tis'ata 'ashar",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_tisata_ashar"
+        ),
+        VocabularyEntity(
+            id = 162,
+            arabicText = "وَاحِدٌ وَعِشْرُون",
+            turkishMeaning = "Yirmi bir (21)",
+            transliteration = "Wāḥid wa-'ishrūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_wahid_wa_ishrun"
+        ),
+        VocabularyEntity(
+            id = 163,
+            arabicText = "خَمْسَةٌ وَعِشْرُون",
+            turkishMeaning = "Yirmi beş (25)",
+            transliteration = "Khamsah wa-'ishrūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_khamsah_wa_ishrun"
+        ),
+        VocabularyEntity(
+            id = 164,
+            arabicText = "ثَلَاثُون",
+            turkishMeaning = "Otuz (30)",
+            transliteration = "Thalāthūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_thalathun"
+        ),
+        VocabularyEntity(
+            id = 165,
+            arabicText = "أَرْبَعُون",
+            turkishMeaning = "Kırk (40)",
+            transliteration = "Arba'ūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_arbaun"
+        ),
+        VocabularyEntity(
+            id = 166,
+            arabicText = "خَمْسُون",
+            turkishMeaning = "Elli (50)",
+            transliteration = "Khamsūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_khamsun"
+        ),
+        VocabularyEntity(
+            id = 167,
+            arabicText = "سِتُّون",
+            turkishMeaning = "Altmış (60)",
+            transliteration = "Sittūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_sittun"
+        ),
+        VocabularyEntity(
+            id = 168,
+            arabicText = "سَبْعُون",
+            turkishMeaning = "Yetmiş (70)",
+            transliteration = "Sab'ūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_sabun"
+        ),
+        VocabularyEntity(
+            id = 169,
+            arabicText = "ثَمَانُون",
+            turkishMeaning = "Seksen (80)",
+            transliteration = "Thamānūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_thamanun"
+        ),
+        VocabularyEntity(
+            id = 170,
+            arabicText = "تِسْعُون",
+            turkishMeaning = "Doksan (90)",
+            transliteration = "Tis'ūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_tisun"
+        ),
+        VocabularyEntity(
+            id = 171,
+            arabicText = "تِسْعَةٌ وَتِسْعُون",
+            turkishMeaning = "Doksan dokuz (99)",
+            transliteration = "Tis'ah wa-tis'ūn",
+            category = "Sayılar (1-100)",
+            difficultyLevel = 2,
+            imageResourceName = "ic_number",
+            audioResourceName = "audio_tisah_wa_tisun"
+        ),
+
+        // 14. Zaman, Günler ve Saatler (Time & Days)
+        VocabularyEntity(
+            id = 172,
+            arabicText = "الْإِثْنَيْن",
+            turkishMeaning = "Pazartesi",
+            transliteration = "Al-Ithnayn",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_ithnayn"
+        ),
+        VocabularyEntity(
+            id = 173,
+            arabicText = "الثُّلَاثَاء",
+            turkishMeaning = "Salı",
+            transliteration = "Ath-Thulāthā'",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_ath_thulatha"
+        ),
+        VocabularyEntity(
+            id = 174,
+            arabicText = "الْأَرْبِعَاء",
+            turkishMeaning = "Çarşamba",
+            transliteration = "Al-Arbi'ā'",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_arbia"
+        ),
+        VocabularyEntity(
+            id = 175,
+            arabicText = "الْخَمِيس",
+            turkishMeaning = "Perşembe",
+            transliteration = "Al-Khamīs",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_khamis"
+        ),
+        VocabularyEntity(
+            id = 176,
+            arabicText = "الْجُمُعَة",
+            turkishMeaning = "Cuma",
+            transliteration = "Al-Jumu'ah",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_jumuah"
+        ),
+        VocabularyEntity(
+            id = 177,
+            arabicText = "السَّبْت",
+            turkishMeaning = "Cumartesi",
+            transliteration = "As-Sabt",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_as_sabt"
+        ),
+        VocabularyEntity(
+            id = 178,
+            arabicText = "الْأَحَد",
+            turkishMeaning = "Pazar",
+            transliteration = "Al-Aḥad",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_ahad"
+        ),
+        VocabularyEntity(
+            id = 179,
+            arabicText = "الْيَوْم",
+            turkishMeaning = "Bugün",
+            transliteration = "Al-Yawm",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_al_yawm"
+        ),
+        VocabularyEntity(
+            id = 180,
+            arabicText = "غَدًا",
+            turkishMeaning = "Yarın",
+            transliteration = "Ghadan",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_ghadan"
+        ),
+        VocabularyEntity(
+            id = 181,
+            arabicText = "أَمْس",
+            turkishMeaning = "Dün",
+            transliteration = "Ams",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_ams"
+        ),
+        VocabularyEntity(
+            id = 182,
+            arabicText = "صَبَاح",
+            turkishMeaning = "Sabah",
+            transliteration = "Ṣabāḥ",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_sabah_time"
+        ),
+        VocabularyEntity(
+            id = 183,
+            arabicText = "مَسَاء",
+            turkishMeaning = "Akşam",
+            transliteration = "Masā'",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_masah"
+        ),
+        VocabularyEntity(
+            id = 184,
+            arabicText = "لَيْل",
+            turkishMeaning = "Gece",
+            transliteration = "Layl",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_layl"
+        ),
+        VocabularyEntity(
+            id = 185,
+            arabicText = "سَاعَة",
+            turkishMeaning = "Saat",
+            transliteration = "Sā'ah",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_saah"
+        ),
+        VocabularyEntity(
+            id = 186,
+            arabicText = "دَقِيقَة",
+            turkishMeaning = "Dakika",
+            transliteration = "Daqīqah",
+            category = "Zaman & Günler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_time",
+            audioResourceName = "audio_daqiqah"
+        ),
+
+        // 15. Renkler (Colors)
+        VocabularyEntity(
+            id = 187,
+            arabicText = "أَحْمَر / حَمْرَاء",
+            turkishMeaning = "Kırmızı",
+            transliteration = "Aḥmar / Ḥamrā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_ahmar"
+        ),
+        VocabularyEntity(
+            id = 188,
+            arabicText = "أَزْرَق / زَرْقَاء",
+            turkishMeaning = "Mavi",
+            transliteration = "Azraq / Zarqā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_azraq"
+        ),
+        VocabularyEntity(
+            id = 189,
+            arabicText = "أَخْضَر / خَضْرَاء",
+            turkishMeaning = "Yeşil",
+            transliteration = "Akhḍar / Khaḍrā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_akhdar"
+        ),
+        VocabularyEntity(
+            id = 190,
+            arabicText = "أَصْفَر / صَفْرَاء",
+            turkishMeaning = "Sarı",
+            transliteration = "Aṣfar / Ṣafrā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_asfar"
+        ),
+        VocabularyEntity(
+            id = 191,
+            arabicText = "أَسْوَد / سَوْدَاء",
+            turkishMeaning = "Siyah",
+            transliteration = "Aswad / Sawdā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_aswad"
+        ),
+        VocabularyEntity(
+            id = 192,
+            arabicText = "أَبْيَض / بَيْضَاء",
+            turkishMeaning = "Beyaz",
+            transliteration = "Abyaḍ / Bayḍā'",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_abyad"
+        ),
+        VocabularyEntity(
+            id = 193,
+            arabicText = "بُنِّيّ",
+            turkishMeaning = "Kahverengi",
+            transliteration = "Bunniyy",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_bunniyy"
+        ),
+        VocabularyEntity(
+            id = 194,
+            arabicText = "بُرْتُقَالِيّ",
+            turkishMeaning = "Turuncu",
+            transliteration = "Burtuqāliyy",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_color",
+            audioResourceName = "audio_burtuqaliyy"
+        ),
+
+        // 16. Yönler ve Konumlar (Directions & Locations)
+        VocabularyEntity(
+            id = 195,
+            arabicText = "يَمِين",
+            turkishMeaning = "Sağ",
+            transliteration = "Yamīn",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_yamin"
+        ),
+        VocabularyEntity(
+            id = 196,
+            arabicText = "يَسَار",
+            turkishMeaning = "Sol",
+            transliteration = "Yasār",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_yasar"
+        ),
+        VocabularyEntity(
+            id = 197,
+            arabicText = "أَمَام",
+            turkishMeaning = "İleri / Ön",
+            transliteration = "Amām",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_amam"
+        ),
+        VocabularyEntity(
+            id = 198,
+            arabicText = "خَلْف",
+            turkishMeaning = "Geri / Arka",
+            transliteration = "Khalf",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_khalf"
+        ),
+        VocabularyEntity(
+            id = 199,
+            arabicText = "شَمَال",
+            turkishMeaning = "Kuzey",
+            transliteration = "Shamāl",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_shamal"
+        ),
+        VocabularyEntity(
+            id = 200,
+            arabicText = "جَنُوب",
+            turkishMeaning = "Güney",
+            transliteration = "Janūb",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_janub"
+        ),
+        VocabularyEntity(
+            id = 201,
+            arabicText = "شَرْق",
+            turkishMeaning = "Doğu",
+            transliteration = "Sharq",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_sharq"
+        ),
+        VocabularyEntity(
+            id = 202,
+            arabicText = "غَرْب",
+            turkishMeaning = "Batı",
+            transliteration = "Gharb",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_gharb"
+        ),
+        VocabularyEntity(
+            id = 203,
+            arabicText = "هُنَا",
+            turkishMeaning = "Burada",
+            transliteration = "Hunā",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_huna"
+        ),
+        VocabularyEntity(
+            id = 204,
+            arabicText = "هُنَاكَ",
+            turkishMeaning = "Orada",
+            transliteration = "Hunāka",
+            category = "Yönler & Konumlar",
+            difficultyLevel = 1,
+            imageResourceName = "ic_direction",
+            audioResourceName = "audio_hunaka"
+        ),
+
+        // 17. Alışveriş, Fiyat & Restoran (Shopping & Restaurant)
+        VocabularyEntity(
+            id = 205,
+            arabicText = "كَمْ هَذَا؟",
+            turkishMeaning = "Bu ne kadar?",
+            transliteration = "Kam hādhā?",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_kam_hadha"
+        ),
+        VocabularyEntity(
+            id = 206,
+            arabicText = "الْحِسَابُ مِنْ فَضْلِكَ",
+            turkishMeaning = "Hesap lütfen",
+            transliteration = "Al-ḥisābu min faḍlik",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_hisab"
+        ),
+        VocabularyEntity(
+            id = 207,
+            arabicText = "مَاء",
+            turkishMeaning = "Su",
+            transliteration = "Mā'",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_mah"
+        ),
+        VocabularyEntity(
+            id = 208,
+            arabicText = "شَاي",
+            turkishMeaning = "Çay",
+            transliteration = "Shāy",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_shay"
+        ),
+        VocabularyEntity(
+            id = 209,
+            arabicText = "قَهْوَة",
+            turkishMeaning = "Kahve",
+            transliteration = "Qahwah",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_qahwah"
+        ),
+        VocabularyEntity(
+            id = 210,
+            arabicText = "خُبْز",
+            turkishMeaning = "Ekmek",
+            transliteration = "Khubz",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_khubz"
+        ),
+        VocabularyEntity(
+            id = 211,
+            arabicText = "غَالٍ",
+            turkishMeaning = "Pahalı",
+            transliteration = "Ghālin",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 2,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_ghalin"
+        ),
+        VocabularyEntity(
+            id = 212,
+            arabicText = "رَخِيص",
+            turkishMeaning = "Ucuz",
+            transliteration = "Rakhīṣ",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 2,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_rakhis"
+        ),
+        VocabularyEntity(
+            id = 213,
+            arabicText = "خَصْم",
+            turkishMeaning = "İndirim",
+            transliteration = "Khaṣm",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 2,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_khasm"
+        ),
+        VocabularyEntity(
+            id = 214,
+            arabicText = "سُوق",
+            turkishMeaning = "Pazar / Market",
+            transliteration = "Sūq",
+            category = "Alışveriş & Restoran",
+            difficultyLevel = 1,
+            imageResourceName = "ic_shopping",
+            audioResourceName = "audio_suq"
+        ),
+
+        // 18. Ulaşım ve Yolculuk (Travel & Transportation)
+        VocabularyEntity(
+            id = 215,
+            arabicText = "حَافِلَة",
+            turkishMeaning = "Otobüs",
+            transliteration = "Ḥāfilah",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_hafilah"
+        ),
+        VocabularyEntity(
+            id = 216,
+            arabicText = "سَيَّارَةُ أُجْرَةٍ",
+            turkishMeaning = "Taksi",
+            transliteration = "Sayyāratu ujrah",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_taksi"
+        ),
+        VocabularyEntity(
+            id = 217,
+            arabicText = "طَائِرَة",
+            turkishMeaning = "Uçak",
+            transliteration = "Ṭā'irah",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_tairah"
+        ),
+        VocabularyEntity(
+            id = 218,
+            arabicText = "قِطَار",
+            turkishMeaning = "Tren",
+            transliteration = "Qiṭār",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_qitar"
+        ),
+        VocabularyEntity(
+            id = 219,
+            arabicText = "مَطَار",
+            turkishMeaning = "Havaalanı",
+            transliteration = "Maṭār",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_matar"
+        ),
+        VocabularyEntity(
+            id = 220,
+            arabicText = "مَحَطَّة",
+            turkishMeaning = "Durak / İstasyon",
+            transliteration = "Maḥaṭṭah",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_mahattah"
+        ),
+        VocabularyEntity(
+            id = 221,
+            arabicText = "تَذْكِرَة",
+            turkishMeaning = "Bilet",
+            transliteration = "Tadhkirah",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_tadhkirah"
+        ),
+        VocabularyEntity(
+            id = 222,
+            arabicText = "فُنْدُق",
+            turkishMeaning = "Otel",
+            transliteration = "Funduq",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_funduq"
+        ),
+        VocabularyEntity(
+            id = 223,
+            arabicText = "أَيْنَ؟",
+            turkishMeaning = "Nerede?",
+            transliteration = "Ayna?",
+            category = "Ulaşım & Yolculuk",
+            difficultyLevel = 1,
+            imageResourceName = "ic_travel",
+            audioResourceName = "audio_ayna"
+        ),
+
+        // 19. Sıfatlar ve Duygular (Emotions & Adjectives)
+        VocabularyEntity(
+            id = 224,
+            arabicText = "سَعِيد",
+            turkishMeaning = "Mutlu",
+            transliteration = "Sa'īd",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_said"
+        ),
+        VocabularyEntity(
+            id = 225,
+            arabicText = "حَزِين",
+            turkishMeaning = "Üzgün",
+            transliteration = "Ḥazīn",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_hazin"
+        ),
+        VocabularyEntity(
+            id = 226,
+            arabicText = "مُتْعَب",
+            turkishMeaning = "Yorgun",
+            transliteration = "Mut'ab",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_mutab"
+        ),
+        VocabularyEntity(
+            id = 227,
+            arabicText = "مَرِيض",
+            turkishMeaning = "Hasta",
+            transliteration = "Marīḍ",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_marid"
+        ),
+        VocabularyEntity(
+            id = 228,
+            arabicText = "كَبِير",
+            turkishMeaning = "Büyük",
+            transliteration = "Kabīr",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_kabir"
+        ),
+        VocabularyEntity(
+            id = 229,
+            arabicText = "صَغِير",
+            turkishMeaning = "Küçük",
+            transliteration = "Ṣaghīr",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_saghir"
+        ),
+        VocabularyEntity(
+            id = 230,
+            arabicText = "جَمِيل",
+            turkishMeaning = "Güzel",
+            transliteration = "Jamīl",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_jamil"
+        ),
+        VocabularyEntity(
+            id = 231,
+            arabicText = "سَهْل",
+            turkishMeaning = "Kolay",
+            transliteration = "Sahl",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_sahl"
+        ),
+        VocabularyEntity(
+            id = 232,
+            arabicText = "صَعْب",
+            turkishMeaning = "Zor",
+            transliteration = "Ṣa'b",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_sab"
+        ),
+        VocabularyEntity(
+            id = 233,
+            arabicText = "جَدِيد",
+            turkishMeaning = "Yeni",
+            transliteration = "Jadīd",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_jadid"
+        ),
+        VocabularyEntity(
+            id = 234,
+            arabicText = "قَدِيم",
+            turkishMeaning = "Eski",
+            transliteration = "Qadīm",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "ic_emotion",
+            audioResourceName = "audio_qadim"
+        ),
+
+        // 20. Meslekler (Professions)
+        VocabularyEntity(
+            id = 235,
+            arabicText = "طَبِيب",
+            turkishMeaning = "Doktor",
+            transliteration = "Ṭabīb",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_tabib"
+        ),
+        VocabularyEntity(
+            id = 236,
+            arabicText = "مُهَنْدِس",
+            turkishMeaning = "Mühendis",
+            transliteration = "Muhandis",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_muhandis"
+        ),
+        VocabularyEntity(
+            id = 237,
+            arabicText = "مُعَلِّم",
+            turkishMeaning = "Öğretmen",
+            transliteration = "Mu'allim",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_muallim"
+        ),
+        VocabularyEntity(
+            id = 238,
+            arabicText = "شُرْطِيّ",
+            turkishMeaning = "Polis",
+            transliteration = "Shurṭiyy",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_shurtiyy"
+        ),
+        VocabularyEntity(
+            id = 239,
+            arabicText = "مُحَامٍ",
+            turkishMeaning = "Avukat",
+            transliteration = "Muḥāmin",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_muhamin"
+        ),
+        VocabularyEntity(
+            id = 240,
+            arabicText = "طَبَّاخ",
+            turkishMeaning = "Aşçı",
+            transliteration = "Ṭabbākh",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_tabbakh"
+        ),
+        VocabularyEntity(
+            id = 241,
+            arabicText = "طَالِب",
+            turkishMeaning = "Öğrenci",
+            transliteration = "Ṭālib",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_talib"
+        ),
+        VocabularyEntity(
+            id = 242,
+            arabicText = "تَاجِر",
+            turkishMeaning = "Tüccar",
+            transliteration = "Tājir",
+            category = "Meslekler",
+            difficultyLevel = 1,
+            imageResourceName = "ic_profession",
+            audioResourceName = "audio_tajir"
         ),
 
         // 12. Dini & İbadet Terimleri (Prayer & Worship)
@@ -2526,6 +3440,118 @@ object InitialDataSeed {
             optionD = "Akşam Namazı",
             correctOptionIndex = 1,
             explanation = "'صَلَاةُ الْفَجْرِ' Sabah Namazı demektir."
+        ),
+        QuizQuestionEntity(
+            id = 25,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'خَمْسُون' (Khamsūn) sayısının Türkçe karşılığı nedir?",
+            questionArabic = "خَمْسُون",
+            optionA = "30",
+            optionB = "40",
+            optionC = "50",
+            optionD = "60",
+            correctOptionIndex = 2,
+            explanation = "'خَمْسُون' (Khamsūn) Elli (50) demektir."
+        ),
+        QuizQuestionEntity(
+            id = 26,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Pazartesi' olan günün Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "الْإِثْنَيْن",
+            optionB = "الثُّلَاثَاء",
+            optionC = "الْأَرْبِعَاء",
+            optionD = "الْجُمُعَة",
+            correctOptionIndex = 0,
+            explanation = "'Pazartesi' günü Arapçada 'الْإِثْنَيْن' (Al-Ithnayn) olarak adlandırılır."
+        ),
+        QuizQuestionEntity(
+            id = 27,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'أَحْمَر' (Aḥmar) renginin Türkçe karşılığı nedir?",
+            questionArabic = "أَحْمَر",
+            optionA = "Mavi",
+            optionB = "Yeşil",
+            optionC = "Kırmızı",
+            optionD = "Sarı",
+            correctOptionIndex = 2,
+            explanation = "'أَحْمَر' (Aḥmar) Kırmızı demektir."
+        ),
+        QuizQuestionEntity(
+            id = 28,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Sağ' olan yönün Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "يَسَار",
+            optionB = "يَمِين",
+            optionC = "أَمَام",
+            optionD = "خَلْف",
+            correctOptionIndex = 1,
+            explanation = "'Sağ' yönü Arapçada 'يَمِين' (Yamīn) olarak adlandırılır."
+        ),
+        QuizQuestionEntity(
+            id = 29,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'كَمْ هَذَا؟' (Kam hādhā?) cümlesinin Türkçe karşılığı nedir?",
+            questionArabic = "كَمْ هَذَا؟",
+            optionA = "Neredesin?",
+            optionB = "Nasılsın?",
+            optionC = "Bu ne kadar?",
+            optionD = "Saat kaç?",
+            correctOptionIndex = 2,
+            explanation = "'كَمْ هَذَا؟' alışverişte 'Bu ne kadar?' anlamına gelir."
+        ),
+        QuizQuestionEntity(
+            id = 30,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'حَافِلَة' (Ḥāfilah) kelimesinin Türkçe anlamı nedir?",
+            questionArabic = "حَافِلَة",
+            optionA = "Taksi",
+            optionB = "Otobüs",
+            optionC = "Uçak",
+            optionD = "Tren",
+            correctOptionIndex = 1,
+            explanation = "'حَافِلَة' (Ḥāfilah) Otobüs demektir."
+        ),
+        QuizQuestionEntity(
+            id = 31,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Mutlu' olan sıfatın Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "حَزِين",
+            optionB = "سَعِيد",
+            optionC = "مُتْعَب",
+            optionD = "مَرِيض",
+            correctOptionIndex = 1,
+            explanation = "'Mutlu' sıfatının Arapçası 'سَعِيد' (Sa'īd) dir."
+        ),
+        QuizQuestionEntity(
+            id = 32,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'طَبِيب' (Ṭabīb) mesleğinin Türkçe karşılığı nedir?",
+            questionArabic = "طَبِيب",
+            optionA = "Mühendis",
+            optionB = "Öğretmen",
+            optionC = "Doktor",
+            optionD = "Avukat",
+            correctOptionIndex = 2,
+            explanation = "'طَبِيب' (Ṭabīb) Doktor demektir."
         )
     )
 }

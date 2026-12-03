@@ -30,16 +30,22 @@ import androidx.compose.material.icons.rounded.Chair
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.DoorFront
 import androidx.compose.material.icons.rounded.Dry
+import androidx.compose.material.icons.rounded.DirectionsBus
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Mosque
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.School
+import androidx.compose.material.icons.rounded.SentimentSatisfied
+import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material.icons.rounded.Soap
 import androidx.compose.material.icons.rounded.TableRestaurant
 import androidx.compose.material.icons.rounded.Thermostat
@@ -165,6 +171,41 @@ fun FlashcardIllustration(
             // Numbers
             name.contains("number") || cat.contains("sayı") -> {
                 ManuscriptIconIllustration(Icons.Rounded.FormatListNumbered, arabicText, ParchmentGold)
+            }
+
+            // Time & Days
+            cat.contains("zaman") || cat.contains("gün") || cat.contains("saat") || name.contains("time") -> {
+                ManuscriptIconIllustration(Icons.Rounded.Schedule, arabicText, EmeraldManuscript)
+            }
+
+            // Colors
+            cat.contains("renk") || name.contains("color") -> {
+                ManuscriptIconIllustration(Icons.Rounded.Palette, arabicText, RubyManuscript)
+            }
+
+            // Directions & Locations
+            cat.contains("yön") || cat.contains("konum") || name.contains("direction") -> {
+                ManuscriptIconIllustration(Icons.Rounded.Explore, arabicText, GoldAccent)
+            }
+
+            // Shopping & Restaurant
+            cat.contains("alışveriş") || cat.contains("fiyat") || cat.contains("restoran") || name.contains("shopping") -> {
+                ManuscriptIconIllustration(Icons.Rounded.ShoppingBag, arabicText, ManuscriptDeepBrown)
+            }
+
+            // Travel & Transportation
+            cat.contains("ulaşım") || cat.contains("yolculuk") || name.contains("travel") || name.contains("bus") -> {
+                ManuscriptIconIllustration(Icons.Rounded.DirectionsBus, arabicText, EmeraldManuscript)
+            }
+
+            // Emotions & Adjectives
+            cat.contains("sıfat") || cat.contains("duygu") || name.contains("emotion") -> {
+                ManuscriptIconIllustration(Icons.Rounded.SentimentSatisfied, arabicText, GoldAccent)
+            }
+
+            // Professions
+            cat.contains("meslek") || name.contains("profession") -> {
+                ManuscriptIconIllustration(Icons.Rounded.MedicalServices, arabicText, ManuscriptDeepBrown)
             }
 
             // House & Objects

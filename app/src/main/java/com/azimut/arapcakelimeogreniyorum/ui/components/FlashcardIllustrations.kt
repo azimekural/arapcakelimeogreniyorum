@@ -1,11 +1,12 @@
 package com.azimut.arapcakelimeogreniyorum.ui.components
 
-import android.content.res.Configuration
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,26 +19,22 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Air
-import androidx.compose.material.icons.rounded.AltRoute
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Backpack
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Bathroom
 import androidx.compose.material.icons.rounded.Bed
-import androidx.compose.material.icons.rounded.Book
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Chair
 import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.DirectionsBus
 import androidx.compose.material.icons.rounded.DoorFront
 import androidx.compose.material.icons.rounded.Dry
-import androidx.compose.material.icons.rounded.DirectionsBus
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MedicalServices
-import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Mosque
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Person
@@ -55,7 +52,6 @@ import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.Wc
 import androidx.compose.material.icons.rounded.Window
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,7 +64,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -80,7 +77,247 @@ import com.azimut.arapcakelimeogreniyorum.ui.theme.ManuscriptDeepBrown
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentBeige
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentContainer
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentGold
+import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentTextGold
 import com.azimut.arapcakelimeogreniyorum.ui.theme.RubyManuscript
+import kotlin.math.cos
+import kotlin.math.sin
+
+/**
+ * Data representation for color flashcard items with their RGB value and metadata.
+ */
+data class FlashcardColorInfo(
+    val nameTurkish: String,
+    val nameArabic: String,
+    val color: Color,
+    val isWhiteOrLight: Boolean = false
+)
+
+/**
+ * Identifies the target RGB color and metadata from item drawable key, arabic text, category, or turkish meaning.
+ */
+fun getFlashcardColorInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String? = null
+): FlashcardColorInfo? {
+    val name = imageName?.lowercase() ?: ""
+    val cat = category?.lowercase() ?: ""
+    val arabic = arabicText.trim()
+    val turkish = turkishMeaning?.lowercase() ?: ""
+
+    // 1. Kırmızı / Red (#D32F2F)
+    if (name.contains("color_red") || name.contains("red") || name.contains("kirmizi") ||
+        arabic.contains("أَحْمَر") || arabic.contains("حَمْرَاء") || arabic.contains("احمر") || arabic.contains("حمراء") ||
+        turkish.contains("kırmızı")
+    ) {
+        return FlashcardColorInfo("Kırmızı", "أَحْمَر", Color(0xFFD32F2F))
+    }
+
+    // 2. Mavi / Blue (#1976D2)
+    if (name.contains("color_blue") || name.contains("blue") || name.contains("mavi") ||
+        arabic.contains("أَزْرَق") || arabic.contains("زَرْقَاء") || arabic.contains("ازرق") || arabic.contains("زرقاء") ||
+        turkish.contains("mavi")
+    ) {
+        return FlashcardColorInfo("Mavi", "أَزْرَق", Color(0xFF1976D2))
+    }
+
+    // 3. Yeşil / Green (#388E3C)
+    if (name.contains("color_green") || name.contains("green") || name.contains("yesil") ||
+        arabic.contains("أَخْضَر") || arabic.contains("خَضْرَاء") || arabic.contains("اخضر") || arabic.contains("خضراء") ||
+        turkish.contains("yeşil")
+    ) {
+        return FlashcardColorInfo("Yeşil", "أَخْضَر", Color(0xFF388E3C))
+    }
+
+    // 4. Sarı / Yellow (#FBC02D)
+    if (name.contains("color_yellow") || name.contains("yellow") || name.contains("sari") ||
+        arabic.contains("أَصْفَر") || arabic.contains("صَفْرَاء") || arabic.contains("اصفر") || arabic.contains("صفراء") ||
+        turkish.contains("sarı")
+    ) {
+        return FlashcardColorInfo("Sarı", "أَصْفَر", Color(0xFFFBC02D), isWhiteOrLight = true)
+    }
+
+    // 5. Siyah / Black (#212121)
+    if (name.contains("color_black") || name.contains("black") || name.contains("siyah") ||
+        arabic.contains("أَسْوَد") || arabic.contains("سَوْدَاء") || arabic.contains("اسود") || arabic.contains("سوداء") ||
+        turkish.contains("siyah")
+    ) {
+        return FlashcardColorInfo("Siyah", "أَسْوَد", Color(0xFF212121))
+    }
+
+    // 6. Beyaz / White (#FFFFFF) (with gold border)
+    if (name.contains("color_white") || name.contains("white") || name.contains("beyaz") ||
+        arabic.contains("أَبْيَض") || arabic.contains("بَيْضَاء") || arabic.contains("ابيض") || arabic.contains("بيضاء") ||
+        turkish.contains("beyaz")
+    ) {
+        return FlashcardColorInfo("Beyaz", "أَبْيَض", Color(0xFFFFFFFF), isWhiteOrLight = true)
+    }
+
+    // 7. Kahverengi / Brown (#6D4C41)
+    if (name.contains("color_brown") || name.contains("brown") || name.contains("kahverengi") ||
+        arabic.contains("بُنِّيّ") || arabic.contains("بني") ||
+        turkish.contains("kahverengi")
+    ) {
+        return FlashcardColorInfo("Kahverengi", "بُنِّيّ", Color(0xFF6D4C41))
+    }
+
+    // 8. Turuncu / Orange (#F57C00)
+    if (name.contains("color_orange") || name.contains("orange") || name.contains("turuncu") ||
+        arabic.contains("بُرْتُقَالِيّ") || arabic.contains("برتقالي") ||
+        turkish.contains("turuncu")
+    ) {
+        return FlashcardColorInfo("Turuncu", "بُرْتُقَالِيّ", Color(0xFFF57C00))
+    }
+
+    // 9. Mor / Purple (#7B1FA2)
+    if (name.contains("color_purple") || name.contains("purple") || name.contains("mor") ||
+        arabic.contains("بَنَفْسَجِيّ") || arabic.contains("بنفسجي") ||
+        turkish.contains("mor")
+    ) {
+        return FlashcardColorInfo("Mor", "بَنَفْسَجِيّ", Color(0xFF7B1FA2))
+    }
+
+    // 10. Pembe / Pink (#E91E63)
+    if (name.contains("color_pink") || name.contains("pink") || name.contains("pembe") ||
+        arabic.contains("وَرْدِيّ") || arabic.contains("وردي") ||
+        turkish.contains("pembe")
+    ) {
+        return FlashcardColorInfo("Pembe", "وَرْدِيّ", Color(0xFFE91E63))
+    }
+
+    // If category explicitly says Renkler but color name wasn't mapped above
+    if (cat.contains("renk") || name.contains("color")) {
+        return FlashcardColorInfo(turkishMeaning ?: "Renk", arabicText, RubyManuscript)
+    }
+
+    return null
+}
+
+/**
+ * Renders an artist paint palette / concentric circular swatch filled with the ACTUAL RGB COLOR.
+ */
+@Composable
+fun ColorIllustration(
+    colorInfo: FlashcardColorInfo,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(86.dp)
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val center = Offset(size.width / 2, size.height / 2)
+                    val maxRadius = size.width / 2
+
+                    // Outer 8-pointed star rosette motif
+                    val starPath = Path()
+                    val points = 8
+                    val outerR = maxRadius - 2.dp.toPx()
+                    val innerR = outerR * 0.85f
+                    for (i in 0 until points * 2) {
+                        val r = if (i % 2 == 0) outerR else innerR
+                        val angle = Math.toRadians(i * 360.0 / (points * 2))
+                        val x = (center.x + r * cos(angle)).toFloat()
+                        val y = (center.y + r * sin(angle)).toFloat()
+                        if (i == 0) starPath.moveTo(x, y) else starPath.lineTo(x, y)
+                    }
+                    starPath.close()
+
+                    drawPath(starPath, color = ParchmentGold.copy(alpha = 0.35f))
+                    drawPath(starPath, color = ParchmentGold, style = Stroke(width = 1.5.dp.toPx()))
+
+                    // Outer ring of Palette Container
+                    drawCircle(
+                        color = ParchmentGold,
+                        radius = maxRadius * 0.78f,
+                        center = center
+                    )
+
+                    // Inner Parchment Gap
+                    drawCircle(
+                        color = Color(0xFFFBF8EE),
+                        radius = maxRadius * 0.71f,
+                        center = center
+                    )
+
+                    // Core Color Swatch filled with ACTUAL RGB COLOR
+                    drawCircle(
+                        color = colorInfo.color,
+                        radius = maxRadius * 0.63f,
+                        center = center
+                    )
+
+                    // Gold Border (prominent if white/light)
+                    if (colorInfo.isWhiteOrLight) {
+                        drawCircle(
+                            color = ParchmentGold,
+                            radius = maxRadius * 0.63f,
+                            center = center,
+                            style = Stroke(width = 2.5.dp.toPx())
+                        )
+                    } else {
+                        drawCircle(
+                            color = ParchmentGold.copy(alpha = 0.6f),
+                            radius = maxRadius * 0.63f,
+                            center = center,
+                            style = Stroke(width = 1.2.dp.toPx())
+                        )
+                    }
+
+                    // Decorative accent dots orbiting the swatch
+                    val dotRadius = 3.5.dp.toPx()
+                    val orbitR = maxRadius * 0.88f
+                    val dotAngles = listOf(45, 135, 225, 315)
+                    for (deg in dotAngles) {
+                        val rad = Math.toRadians(deg.toDouble())
+                        val dx = (center.x + orbitR * cos(rad)).toFloat()
+                        val dy = (center.y + orbitR * sin(rad)).toFloat()
+                        drawCircle(
+                            color = ParchmentGold,
+                            radius = dotRadius,
+                            center = Offset(dx, dy)
+                        )
+                    }
+                }
+
+                // Swatch Palette icon inside
+                Icon(
+                    imageVector = Icons.Rounded.Palette,
+                    contentDescription = colorInfo.nameTurkish,
+                    tint = if (colorInfo.isWhiteOrLight) ManuscriptDeepBrown else Color.White.copy(alpha = 0.9f),
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            // Color Name tag inside illustration frame
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(ManuscriptDeepBrown)
+                    .border(1.dp, ParchmentGold, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 3.dp)
+            ) {
+                Text(
+                    text = "${colorInfo.nameArabic} • ${colorInfo.nameTurkish}",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = ParchmentTextGold
+                )
+            }
+        }
+    }
+}
 
 /**
  * Custom Canvas vector drawing component for Flashcard visual representations in manuscript style.
@@ -90,7 +327,8 @@ fun FlashcardIllustration(
     imageName: String?,
     category: String?,
     arabicText: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    turkishMeaning: String? = null
 ) {
     Box(
         modifier = modifier
@@ -103,8 +341,24 @@ fun FlashcardIllustration(
     ) {
         val name = imageName?.lowercase() ?: ""
         val cat = category?.lowercase() ?: ""
+        val colorInfo = getFlashcardColorInfo(imageName, arabicText, category, turkishMeaning)
 
         when {
+            // Colors category or matching color item
+            colorInfo != null -> {
+                ColorIllustration(colorInfo)
+            }
+
+            cat.contains("renk") || name.contains("color") -> {
+                ColorIllustration(
+                    FlashcardColorInfo(
+                        nameTurkish = turkishMeaning ?: "Renk",
+                        nameArabic = arabicText,
+                        color = RubyManuscript
+                    )
+                )
+            }
+
             // Mosque / Prayer / Worship
             name.contains("prayer") || cat.contains("ibadet") || cat.contains("dini") || name.contains("mosque") -> {
                 MosqueIllustration()
@@ -176,11 +430,6 @@ fun FlashcardIllustration(
             // Time & Days
             cat.contains("zaman") || cat.contains("gün") || cat.contains("saat") || name.contains("time") -> {
                 ManuscriptIconIllustration(Icons.Rounded.Schedule, arabicText, EmeraldManuscript)
-            }
-
-            // Colors
-            cat.contains("renk") || name.contains("color") -> {
-                ManuscriptIconIllustration(Icons.Rounded.Palette, arabicText, RubyManuscript)
             }
 
             // Directions & Locations
@@ -348,7 +597,8 @@ private fun AnimalIllustration(arabicLabel: String, emojiSymbol: String) {
                 .size(72.dp)
                 .clip(CircleShape)
                 .background(ParchmentContainer)
-                .border(2.dp, ParchmentGold, CircleShape),
+                .border(2.dp, ParchmentGold, CircleShape)
+                .semantics { contentDescription = arabicLabel },
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -374,7 +624,7 @@ private fun GreetingIllustration(arabicText: String) {
         ) {
             Icon(
                 imageVector = Icons.Rounded.AccountCircle,
-                contentDescription = "Greeting",
+                contentDescription = arabicText,
                 modifier = Modifier.size(42.dp),
                 tint = EmeraldManuscript
             )
@@ -397,9 +647,9 @@ private fun DefaultManuscriptIllustration(arabicText: String) {
             val points = 8
             for (i in 0 until points * 2) {
                 val r = if (i % 2 == 0) radius else radius * 0.6f
-                val angle = Math.toRadians((i * 360.0 / (points * 2)).toDouble())
-                val x = (center.x + r * Math.cos(angle)).toFloat()
-                val y = (center.y + r * Math.sin(angle)).toFloat()
+                val angle = Math.toRadians(i * 360.0 / (points * 2))
+                val x = (center.x + r * cos(angle)).toFloat()
+                val y = (center.y + r * sin(angle)).toFloat()
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
             path.close()
@@ -415,27 +665,36 @@ private fun DefaultManuscriptIllustration(arabicText: String) {
         }
         Icon(
             imageVector = Icons.Rounded.AutoAwesome,
-            contentDescription = null,
+            contentDescription = arabicText,
             tint = GoldAccent,
             modifier = Modifier.size(24.dp)
         )
     }
 }
 
-@Preview(showBackground = true, name = "Light Mode")
-@Preview(
-    showBackground = true,
-    name = "Dark Mode",
-    uiMode = Configuration.UI_MODE_NIGHT_YES
-)
+@Preview(showBackground = true, name = "Flashcard Illustration Preview")
 @Composable
 fun FlashcardIllustrationPreview() {
     ArapcakelimeogreniyorumTheme {
         Surface {
             FlashcardIllustration(
-                imageName = "book",
-                category = "Okul & Eğitim",
-                arabicText = "كِتَاب",
+                imageName = "color_red",
+                category = "Renkler",
+                arabicText = "أَحْمَر",
+                turkishMeaning = "Kırmızı",
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Color Illustration Preview")
+@Composable
+fun ColorIllustrationPreview() {
+    ArapcakelimeogreniyorumTheme {
+        Surface {
+            ColorIllustration(
+                colorInfo = FlashcardColorInfo("Kırmızı", "أَحْمَر", Color(0xFFD32F2F)),
                 modifier = Modifier.padding(16.dp)
             )
         }

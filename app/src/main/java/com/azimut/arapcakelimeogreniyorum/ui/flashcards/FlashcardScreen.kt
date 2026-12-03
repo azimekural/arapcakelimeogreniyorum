@@ -364,6 +364,7 @@ private fun FlashcardItemCard(
                     imageName = card.imageResourceName,
                     category = card.category,
                     arabicText = card.arabicText,
+                    turkishMeaning = card.turkishMeaning,
                     modifier = Modifier.fillMaxWidth(0.85f)
                 )
 

@@ -2348,7 +2348,7 @@ object InitialDataSeed {
             transliteration = "Aḥmar / Ḥamrā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_red",
             audioResourceName = "audio_ahmar"
         ),
         VocabularyEntity(
@@ -2358,7 +2358,7 @@ object InitialDataSeed {
             transliteration = "Azraq / Zarqā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_blue",
             audioResourceName = "audio_azraq"
         ),
         VocabularyEntity(
@@ -2368,7 +2368,7 @@ object InitialDataSeed {
             transliteration = "Akhḍar / Khaḍrā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_green",
             audioResourceName = "audio_akhdar"
         ),
         VocabularyEntity(
@@ -2378,7 +2378,7 @@ object InitialDataSeed {
             transliteration = "Aṣfar / Ṣafrā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_yellow",
             audioResourceName = "audio_asfar"
         ),
         VocabularyEntity(
@@ -2388,7 +2388,7 @@ object InitialDataSeed {
             transliteration = "Aswad / Sawdā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_black",
             audioResourceName = "audio_aswad"
         ),
         VocabularyEntity(
@@ -2398,7 +2398,7 @@ object InitialDataSeed {
             transliteration = "Abyaḍ / Bayḍā'",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_white",
             audioResourceName = "audio_abyad"
         ),
         VocabularyEntity(
@@ -2408,7 +2408,7 @@ object InitialDataSeed {
             transliteration = "Bunniyy",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_brown",
             audioResourceName = "audio_bunniyy"
         ),
         VocabularyEntity(
@@ -2418,8 +2418,28 @@ object InitialDataSeed {
             transliteration = "Burtuqāliyy",
             category = "Renkler",
             difficultyLevel = 1,
-            imageResourceName = "ic_color",
+            imageResourceName = "color_orange",
             audioResourceName = "audio_burtuqaliyy"
+        ),
+        VocabularyEntity(
+            id = 243,
+            arabicText = "بَنَفْسَجِيّ",
+            turkishMeaning = "Mor",
+            transliteration = "Banafsajiyy",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "color_purple",
+            audioResourceName = "audio_banafsajiyy"
+        ),
+        VocabularyEntity(
+            id = 244,
+            arabicText = "وَرْدِيّ",
+            turkishMeaning = "Pembe",
+            transliteration = "Wardiyy",
+            category = "Renkler",
+            difficultyLevel = 1,
+            imageResourceName = "color_pink",
+            audioResourceName = "audio_wardiyy"
         ),
 
         // 16. Yönler ve Konumlar (Directions & Locations)

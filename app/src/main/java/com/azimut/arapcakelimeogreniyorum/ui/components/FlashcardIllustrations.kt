@@ -41,7 +41,6 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.School
-import androidx.compose.material.icons.rounded.SentimentSatisfied
 import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material.icons.rounded.Soap
 import androidx.compose.material.icons.rounded.TableRestaurant
@@ -320,6 +319,279 @@ fun ColorIllustration(
 }
 
 /**
+ * Data representation for emotion flashcard items with their emoji and label metadata.
+ */
+data class FlashcardEmotionInfo(
+    val nameTurkish: String,
+    val nameArabic: String,
+    val emoji: String,
+    val key: String
+)
+
+/**
+ * Identifies the emotion item and emoji from item drawable key, arabic text, category, or turkish meaning.
+ */
+fun getFlashcardEmotionInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String? = null
+): FlashcardEmotionInfo? {
+    val name = imageName?.lowercase() ?: ""
+    val cat = category?.lowercase() ?: ""
+    val arabic = arabicText.trim()
+    val turkish = turkishMeaning?.lowercase() ?: ""
+
+    // 1. Mutlu / Happy (😊)
+    if (name.contains("emotion_happy") || name.contains("happy") || name.contains("mutlu") ||
+        arabic.contains("سَعِيد") || arabic.contains("سعيد") || turkish.contains("mutlu")
+    ) {
+        return FlashcardEmotionInfo("Mutlu", "سَعِيد", "😊", "happy")
+    }
+
+    // 2. Üzgün / Sad (😢)
+    if (name.contains("emotion_sad") || name.contains("sad") || name.contains("uzgun") || name.contains("üzgün") ||
+        arabic.contains("حَزِين") || arabic.contains("حزين") || turkish.contains("üzgün") || turkish.contains("uzgun")
+    ) {
+        return FlashcardEmotionInfo("Üzgün", "حَزِين", "😢", "sad")
+    }
+
+    // 3. Yorgun / Tired (😫)
+    if (name.contains("emotion_tired") || name.contains("tired") || name.contains("yorgun") ||
+        arabic.contains("مُتْعَب") || arabic.contains("متعب") || turkish.contains("yorgun")
+    ) {
+        return FlashcardEmotionInfo("Yorgun", "مُتْعَب", "😫", "tired")
+    }
+
+    // 4. Hasta / Sick (🤒)
+    if (name.contains("emotion_sick") || name.contains("sick") || name.contains("hasta") ||
+        arabic.contains("مَرِيض") || arabic.contains("مريض") || turkish.contains("hasta")
+    ) {
+        return FlashcardEmotionInfo("Hasta", "مَرِيض", "🤒", "sick")
+    }
+
+    // 5. Kızgın / Öfkeli / Angry (😡)
+    if (name.contains("emotion_angry") || name.contains("angry") || name.contains("kizgin") || name.contains("kızgın") || name.contains("öfkeli") || name.contains("ofkeli") ||
+        arabic.contains("غَاضِب") || arabic.contains("غاضب") || turkish.contains("kızgın") || turkish.contains("öfkeli")
+    ) {
+        return FlashcardEmotionInfo("Kızgın", "غَاضِب", "😡", "angry")
+    }
+
+    // 6. Şaşırmış / Surprised (😲)
+    if (name.contains("emotion_surprised") || name.contains("surprised") || name.contains("sasirmis") || name.contains("şaşırmış") ||
+        arabic.contains("مُتَفَاجِئ") || arabic.contains("متفاجئ") || turkish.contains("şaşırmış") || turkish.contains("şaşırma")
+    ) {
+        return FlashcardEmotionInfo("Şaşırmış", "مُتَفَاجِئ", "😲", "surprised")
+    }
+
+    // 7. Korkmuş / Scared (😱)
+    if (name.contains("emotion_scared") || name.contains("scared") || name.contains("afraid") || name.contains("korkmus") || name.contains("korkmuş") ||
+        arabic.contains("خَائِف") || arabic.contains("خائف") || turkish.contains("korkmuş") || turkish.contains("korku")
+    ) {
+        return FlashcardEmotionInfo("Korkmuş", "خَائِف", "😱", "scared")
+    }
+
+    // 8. Neşeli / Sevinçli / Joyful (😁)
+    if (name.contains("emotion_joyful") || name.contains("joyful") || name.contains("neseli") || name.contains("neşeli") || name.contains("sevincli") || name.contains("sevinçli") ||
+        arabic.contains("فَرَحَان") || arabic.contains("فرحان") || turkish.contains("neşeli") || turkish.contains("sevinçli")
+    ) {
+        return FlashcardEmotionInfo("Neşeli", "فَرَحَان", "😁", "joyful")
+    }
+
+    // 9. Aşık / Sevgi dolu / Loving (😍)
+    if (name.contains("emotion_loving") || name.contains("loving") || name.contains("asik") || name.contains("aşık") || name.contains("sevgi") ||
+        arabic.contains("مُحِبّ") || arabic.contains("محب") || turkish.contains("aşık") || turkish.contains("sevgi")
+    ) {
+        return FlashcardEmotionInfo("Aşık", "مُحِبّ", "😍", "loving")
+    }
+
+    // 10. Cesur / Brave (🦁)
+    if (name.contains("emotion_brave") || name.contains("brave") || name.contains("cesur") ||
+        arabic.contains("شُجَاع") || arabic.contains("شجاع") || turkish.contains("cesur")
+    ) {
+        return FlashcardEmotionInfo("Cesur", "شُجَاع", "🦁", "brave")
+    }
+
+    // 11. Büyük / Big (🐘)
+    if (name.contains("emotion_big") || name.contains("big") || name.contains("buyuk") || name.contains("büyük") ||
+        arabic.contains("كَبِير") || arabic.contains("كبير") || turkish.contains("büyük")
+    ) {
+        return FlashcardEmotionInfo("Büyük", "كَبِير", "🐘", "big")
+    }
+
+    // 12. Küçük / Small (🐥)
+    if (name.contains("emotion_small") || name.contains("small") || name.contains("kucuk") || name.contains("küçük") ||
+        arabic.contains("صَغِير") || arabic.contains("صغير") || turkish.contains("küçük")
+    ) {
+        return FlashcardEmotionInfo("Küçük", "صَغِير", "🐥", "small")
+    }
+
+    // 13. Güzel / Beautiful (✨)
+    if (name.contains("emotion_beautiful") || name.contains("beautiful") || name.contains("guzel") || name.contains("güzel") ||
+        arabic.contains("جَمِيل") || arabic.contains("جميل") || turkish.contains("güzel")
+    ) {
+        return FlashcardEmotionInfo("Güzel", "جَمِيل", "✨", "beautiful")
+    }
+
+    // 14. Zor / Hard (🧩)
+    if (name.contains("emotion_hard") || name.contains("hard") || name.contains("difficult") || name.contains("zor") ||
+        arabic.contains("صَعْب") || arabic.contains("صعب") || turkish.contains("zor")
+    ) {
+        return FlashcardEmotionInfo("Zor", "صَعْب", "🧩", "hard")
+    }
+
+    // 15. Kolay / Easy (👌)
+    if (name.contains("emotion_easy") || name.contains("easy") || name.contains("kolay") ||
+        arabic.contains("سَهْل") || arabic.contains("سهل") || turkish.contains("kolay")
+    ) {
+        return FlashcardEmotionInfo("Kolay", "سَهْل", "👌", "easy")
+    }
+
+    // 16. Yeni / New (🎁)
+    if (name.contains("emotion_new") || name.contains("new") || name.contains("yeni") ||
+        arabic.contains("جَدِيد") || arabic.contains("جديد") || turkish.contains("yeni")
+    ) {
+        return FlashcardEmotionInfo("Yeni", "جَدِيد", "🎁", "new")
+    }
+
+    // 17. Eski / Old (📜)
+    if (name.contains("emotion_old") || name.contains("old") || name.contains("eski") ||
+        arabic.contains("قَدِيم") || arabic.contains("قديم") || turkish.contains("eski")
+    ) {
+        return FlashcardEmotionInfo("Eski", "قَدِيم", "📜", "old")
+    }
+
+    // If category is "Sıfatlar & Duygular" or image matches emotion
+    if (cat.contains("sıfat") || cat.contains("duygu") || name.contains("emotion")) {
+        return FlashcardEmotionInfo(
+            nameTurkish = turkishMeaning ?: "Duygu",
+            nameArabic = arabicText,
+            emoji = "😊",
+            key = "emotion_default"
+        )
+    }
+
+    return null
+}
+
+/**
+ * Renders an emotion card illustration featuring a manuscript rosette badge with a large centered emoji,
+ * surrounded by an ornate gold ring and a pill badge showing the emoji label.
+ */
+@Composable
+fun EmotionIllustration(
+    emotionInfo: FlashcardEmotionInfo,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.size(86.dp)
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val center = Offset(size.width / 2, size.height / 2)
+                    val maxRadius = size.width / 2
+
+                    // Outer 12-pointed star rosette motif for manuscript look
+                    val starPath = Path()
+                    val points = 12
+                    val outerR = maxRadius - 2.dp.toPx()
+                    val innerR = outerR * 0.86f
+                    for (i in 0 until points * 2) {
+                        val r = if (i % 2 == 0) outerR else innerR
+                        val angle = Math.toRadians(i * 360.0 / (points * 2))
+                        val x = (center.x + r * cos(angle)).toFloat()
+                        val y = (center.y + r * sin(angle)).toFloat()
+                        if (i == 0) starPath.moveTo(x, y) else starPath.lineTo(x, y)
+                    }
+                    starPath.close()
+
+                    // Rosette fill & ornate gold outline
+                    drawPath(starPath, color = ParchmentGold.copy(alpha = 0.35f))
+                    drawPath(starPath, color = ParchmentGold, style = Stroke(width = 1.8.dp.toPx()))
+
+                    // Outer Ring of Rosette Badge
+                    drawCircle(
+                        color = ParchmentGold,
+                        radius = maxRadius * 0.78f,
+                        center = center
+                    )
+
+                    // Inner Parchment Background
+                    drawCircle(
+                        color = Color(0xFFFBF8EE),
+                        radius = maxRadius * 0.71f,
+                        center = center
+                    )
+
+                    // Core Badge Center Circle
+                    drawCircle(
+                        color = ParchmentContainer,
+                        radius = maxRadius * 0.63f,
+                        center = center
+                    )
+
+                    // Concentric ornate gold border ring surrounding central emoji
+                    drawCircle(
+                        color = ParchmentGold,
+                        radius = maxRadius * 0.63f,
+                        center = center,
+                        style = Stroke(width = 1.8.dp.toPx())
+                    )
+
+                    // Orbiting decorative gold accent dots
+                    val dotRadius = 3.dp.toPx()
+                    val orbitR = maxRadius * 0.88f
+                    val dotAngles = listOf(0, 60, 120, 180, 240, 300)
+                    for (deg in dotAngles) {
+                        val rad = Math.toRadians(deg.toDouble())
+                        val dx = (center.x + orbitR * cos(rad)).toFloat()
+                        val dy = (center.y + orbitR * sin(rad)).toFloat()
+                        drawCircle(
+                            color = GoldAccent,
+                            radius = dotRadius,
+                            center = Offset(dx, dy)
+                        )
+                    }
+                }
+
+                // Large Centered High-Contrast Emoji
+                Text(
+                    text = emotionInfo.emoji,
+                    fontSize = 38.sp,
+                    modifier = Modifier.semantics { contentDescription = emotionInfo.nameTurkish }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            // Ornate Pill Badge showing Arabic & Turkish label
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(ManuscriptDeepBrown)
+                    .border(1.dp, ParchmentGold, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 3.dp)
+            ) {
+                Text(
+                    text = "${emotionInfo.nameArabic} • ${emotionInfo.nameTurkish}",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = ParchmentTextGold
+                )
+            }
+        }
+    }
+}
+
+/**
  * Custom Canvas vector drawing component for Flashcard visual representations in manuscript style.
  */
 @Composable
@@ -342,6 +614,7 @@ fun FlashcardIllustration(
         val name = imageName?.lowercase() ?: ""
         val cat = category?.lowercase() ?: ""
         val colorInfo = getFlashcardColorInfo(imageName, arabicText, category, turkishMeaning)
+        val emotionInfo = getFlashcardEmotionInfo(imageName, arabicText, category, turkishMeaning)
 
         when {
             // Colors category or matching color item
@@ -449,7 +722,14 @@ fun FlashcardIllustration(
 
             // Emotions & Adjectives
             cat.contains("sıfat") || cat.contains("duygu") || name.contains("emotion") -> {
-                ManuscriptIconIllustration(Icons.Rounded.SentimentSatisfied, arabicText, GoldAccent)
+                EmotionIllustration(
+                    emotionInfo ?: FlashcardEmotionInfo(
+                        nameTurkish = turkishMeaning ?: "Duygu",
+                        nameArabic = arabicText,
+                        emoji = "😊",
+                        key = "emotion_default"
+                    )
+                )
             }
 
             // Professions
@@ -695,6 +975,19 @@ fun ColorIllustrationPreview() {
         Surface {
             ColorIllustration(
                 colorInfo = FlashcardColorInfo("Kırmızı", "أَحْمَر", Color(0xFFD32F2F)),
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Emotion Illustration Preview")
+@Composable
+fun EmotionIllustrationPreview() {
+    ArapcakelimeogreniyorumTheme {
+        Surface {
+            EmotionIllustration(
+                emotionInfo = FlashcardEmotionInfo("Mutlu", "سَعِيد", "😊", "happy"),
                 modifier = Modifier.padding(16.dp)
             )
         }

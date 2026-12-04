@@ -2746,7 +2746,7 @@ object InitialDataSeed {
             transliteration = "Sa'īd",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_happy",
             audioResourceName = "audio_said"
         ),
         VocabularyEntity(
@@ -2756,7 +2756,7 @@ object InitialDataSeed {
             transliteration = "Ḥazīn",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_sad",
             audioResourceName = "audio_hazin"
         ),
         VocabularyEntity(
@@ -2766,7 +2766,7 @@ object InitialDataSeed {
             transliteration = "Mut'ab",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_tired",
             audioResourceName = "audio_mutab"
         ),
         VocabularyEntity(
@@ -2776,7 +2776,7 @@ object InitialDataSeed {
             transliteration = "Marīḍ",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_sick",
             audioResourceName = "audio_marid"
         ),
         VocabularyEntity(
@@ -2786,7 +2786,7 @@ object InitialDataSeed {
             transliteration = "Kabīr",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_big",
             audioResourceName = "audio_kabir"
         ),
         VocabularyEntity(
@@ -2796,7 +2796,7 @@ object InitialDataSeed {
             transliteration = "Ṣaghīr",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_small",
             audioResourceName = "audio_saghir"
         ),
         VocabularyEntity(
@@ -2806,7 +2806,7 @@ object InitialDataSeed {
             transliteration = "Jamīl",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_beautiful",
             audioResourceName = "audio_jamil"
         ),
         VocabularyEntity(
@@ -2816,7 +2816,7 @@ object InitialDataSeed {
             transliteration = "Sahl",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_easy",
             audioResourceName = "audio_sahl"
         ),
         VocabularyEntity(
@@ -2826,7 +2826,7 @@ object InitialDataSeed {
             transliteration = "Ṣa'b",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_hard",
             audioResourceName = "audio_sab"
         ),
         VocabularyEntity(
@@ -2836,7 +2836,7 @@ object InitialDataSeed {
             transliteration = "Jadīd",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_new",
             audioResourceName = "audio_jadid"
         ),
         VocabularyEntity(
@@ -2846,8 +2846,68 @@ object InitialDataSeed {
             transliteration = "Qadīm",
             category = "Sıfatlar & Duygular",
             difficultyLevel = 1,
-            imageResourceName = "ic_emotion",
+            imageResourceName = "emotion_old",
             audioResourceName = "audio_qadim"
+        ),
+        VocabularyEntity(
+            id = 249,
+            arabicText = "غَاضِب",
+            turkishMeaning = "Kızgın",
+            transliteration = "Ghāḍib",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_angry",
+            audioResourceName = "audio_ghadib"
+        ),
+        VocabularyEntity(
+            id = 250,
+            arabicText = "مُتَفَاجِئ",
+            turkishMeaning = "Şaşırmış",
+            transliteration = "Mutafāji'",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_surprised",
+            audioResourceName = "audio_mutafaji"
+        ),
+        VocabularyEntity(
+            id = 251,
+            arabicText = "خَائِف",
+            turkishMeaning = "Korkmuş",
+            transliteration = "Khā'if",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_scared",
+            audioResourceName = "audio_khaif"
+        ),
+        VocabularyEntity(
+            id = 252,
+            arabicText = "فَرَحَان",
+            turkishMeaning = "Neşeli",
+            transliteration = "Faraḥān",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_joyful",
+            audioResourceName = "audio_farahan"
+        ),
+        VocabularyEntity(
+            id = 253,
+            arabicText = "مُحِبّ",
+            turkishMeaning = "Aşık",
+            transliteration = "Muḥibb",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_loving",
+            audioResourceName = "audio_muhibb"
+        ),
+        VocabularyEntity(
+            id = 254,
+            arabicText = "شُجَاع",
+            turkishMeaning = "Cesur",
+            transliteration = "Shujā'",
+            category = "Sıfatlar & Duygular",
+            difficultyLevel = 1,
+            imageResourceName = "emotion_brave",
+            audioResourceName = "audio_shuja"
         ),
 
         // 20. Meslekler (Professions)

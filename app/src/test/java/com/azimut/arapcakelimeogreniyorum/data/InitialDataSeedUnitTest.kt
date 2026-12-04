@@ -1,6 +1,8 @@
 package com.azimut.arapcakelimeogreniyorum.data
 
 import com.azimut.arapcakelimeogreniyorum.data.local.seed.InitialDataSeed
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardAnimalInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardProfessionInfo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -91,6 +93,54 @@ class InitialDataSeedUnitTest {
         assertTrue(categories.contains("Meslekler"))
         assertTrue(categories.contains("Dini & İbadet Terimleri"))
         assertTrue(categories.contains("Hayvanlar"))
+    }
+
+    @Test
+    fun testAnimalSeedData_keysAndIllustrationsMappedCorrectly() {
+        val vocab = InitialDataSeed.vocabularyList
+        val animalItems = vocab.filter { it.category == "Hayvanlar" }
+
+        val expectedAnimalKeys = listOf(
+            "animal_lion", "animal_cat", "animal_dog", "animal_camel",
+            "animal_bird", "animal_fish", "animal_elephant", "animal_horse",
+            "animal_rabbit", "animal_sheep", "animal_cow"
+        )
+
+        val actualKeys = animalItems.map { it.imageResourceName }
+        for (key in expectedAnimalKeys) {
+            assertTrue("Expected animal key $key in seed data", actualKeys.contains(key))
+        }
+
+        // Verify illustration info resolves for each animal item
+        for (item in animalItems) {
+            val animalInfo = getFlashcardAnimalInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Animal info should not be null for ${item.turkishMeaning}", animalInfo)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", animalInfo?.emoji?.isNotEmpty() == true)
+        }
+    }
+
+    @Test
+    fun testProfessionSeedData_keysAndIllustrationsMappedCorrectly() {
+        val vocab = InitialDataSeed.vocabularyList
+        val professionItems = vocab.filter { it.category == "Meslekler" }
+
+        val expectedProfessionKeys = listOf(
+            "profession_doctor", "profession_engineer", "profession_teacher",
+            "profession_police", "profession_lawyer", "profession_chef",
+            "profession_student", "profession_merchant"
+        )
+
+        val actualKeys = professionItems.map { it.imageResourceName }
+        for (key in expectedProfessionKeys) {
+            assertTrue("Expected profession key $key in seed data", actualKeys.contains(key))
+        }
+
+        // Verify illustration info resolves for each profession item
+        for (item in professionItems) {
+            val profInfo = getFlashcardProfessionInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Profession info should not be null for ${item.turkishMeaning}", profInfo)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", profInfo?.emoji?.isNotEmpty() == true)
+        }
     }
 
     @Test

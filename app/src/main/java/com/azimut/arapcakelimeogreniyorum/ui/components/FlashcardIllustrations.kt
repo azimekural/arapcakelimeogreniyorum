@@ -34,11 +34,9 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.FormatListNumbered
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.ShoppingBag
@@ -329,6 +327,26 @@ data class FlashcardEmotionInfo(
 )
 
 /**
+ * Data representation for animal flashcard items with their emoji and label metadata.
+ */
+data class FlashcardAnimalInfo(
+    val nameTurkish: String,
+    val nameArabic: String,
+    val emoji: String,
+    val key: String
+)
+
+/**
+ * Data representation for profession flashcard items with their emoji and label metadata.
+ */
+data class FlashcardProfessionInfo(
+    val nameTurkish: String,
+    val nameArabic: String,
+    val emoji: String,
+    val key: String
+)
+
+/**
  * Identifies the emotion item and emoji from item drawable key, arabic text, category, or turkish meaning.
  */
 fun getFlashcardEmotionInfo(
@@ -475,12 +493,200 @@ fun getFlashcardEmotionInfo(
 }
 
 /**
- * Renders an emotion card illustration featuring a manuscript rosette badge with a large centered emoji,
- * surrounded by an ornate gold ring and a pill badge showing the emoji label.
+ * Identifies the animal item and emoji from item drawable key, arabic text, category, or turkish meaning.
+ */
+fun getFlashcardAnimalInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String? = null
+): FlashcardAnimalInfo? {
+    val name = imageName?.lowercase() ?: ""
+    val cat = category?.lowercase() ?: ""
+    val arabic = arabicText.trim()
+    val turkish = turkishMeaning?.lowercase() ?: ""
+
+    // 1. Aslan / Lion (🦁)
+    if (name.contains("animal_lion") || name.contains("ic_lion") || name.contains("lion") || name.contains("aslan") ||
+        arabic.contains("أَسَد") || arabic.contains("أسد") || turkish.contains("aslan")
+    ) {
+        return FlashcardAnimalInfo("Aslan", "أَسَد", "🦁", "animal_lion")
+    }
+
+    // 2. Kedi / Cat (🐱)
+    if (name.contains("animal_cat") || name.contains("ic_cat") || name.contains("cat") || name.contains("kedi") ||
+        arabic.contains("قِطّ") || arabic.contains("قط") || turkish.contains("kedi")
+    ) {
+        return FlashcardAnimalInfo("Kedi", "قِطّ", "🐱", "animal_cat")
+    }
+
+    // 3. Köpek / Dog (🐶)
+    if (name.contains("animal_dog") || name.contains("ic_dog") || name.contains("dog") || name.contains("kopek") || name.contains("köpek") ||
+        arabic.contains("كَلْب") || arabic.contains("كلب") || turkish.contains("köpek") || turkish.contains("kopek")
+    ) {
+        return FlashcardAnimalInfo("Köpek", "كَلْب", "🐶", "animal_dog")
+    }
+
+    // 4. Deve / Camel (🐪)
+    if (name.contains("animal_camel") || name.contains("ic_camel") || name.contains("camel") || name.contains("deve") ||
+        arabic.contains("جَمَل") || arabic.contains("جمل") || turkish.contains("deve")
+    ) {
+        return FlashcardAnimalInfo("Deve", "جَمَل", "🐪", "animal_camel")
+    }
+
+    // 5. Kuş / Bird (🐦)
+    if (name.contains("animal_bird") || name.contains("ic_bird") || name.contains("bird") || name.contains("kus") || name.contains("kuş") ||
+        arabic.contains("طَائِر") || arabic.contains("طائر") || turkish.contains("kuş") || turkish.contains("kus")
+    ) {
+        return FlashcardAnimalInfo("Kuş", "طَائِر", "🐦", "animal_bird")
+    }
+
+    // 6. Balık / Fish (🐟)
+    if (name.contains("animal_fish") || name.contains("ic_fish") || name.contains("fish") || name.contains("balik") || name.contains("balık") ||
+        arabic.contains("سَمَك") || arabic.contains("سمك") || turkish.contains("balık") || turkish.contains("balik")
+    ) {
+        return FlashcardAnimalInfo("Balık", "سَمَك", "🐟", "animal_fish")
+    }
+
+    // 7. Fil / Elephant (🐘)
+    if (name.contains("animal_elephant") || name.contains("ic_elephant") || name.contains("elephant") || name.contains("fil") ||
+        arabic.contains("فِيل") || arabic.contains("فيل") || turkish.contains("fil")
+    ) {
+        return FlashcardAnimalInfo("Fil", "فِيل", "🐘", "animal_elephant")
+    }
+
+    // 8. At / Horse (🐴)
+    if (name.contains("animal_horse") || name.contains("ic_horse") || name.contains("horse") || name == "at" || name.contains("animal_at") ||
+        arabic.contains("حِصَان") || arabic.contains("حصان") || turkish == "at" || turkish.contains("at ") || turkish.contains(" horse")
+    ) {
+        return FlashcardAnimalInfo("At", "حِصَان", "🐴", "animal_horse")
+    }
+
+    // 9. Tavşan / Rabbit (🐰)
+    if (name.contains("animal_rabbit") || name.contains("rabbit") || name.contains("tavsan") || name.contains("tavşan") ||
+        arabic.contains("أَرْنَب") || arabic.contains("ارنب") || turkish.contains("tavşan") || turkish.contains("tavsan")
+    ) {
+        return FlashcardAnimalInfo("Tavşan", "أَرْنَب", "🐰", "animal_rabbit")
+    }
+
+    // 10. Koyun / Sheep (🐑)
+    if (name.contains("animal_sheep") || name.contains("sheep") || name.contains("koyun") ||
+        arabic.contains("خَرُوف") || arabic.contains("خروف") || turkish.contains("koyun")
+    ) {
+        return FlashcardAnimalInfo("Koyun", "خَرُوف", "🐑", "animal_sheep")
+    }
+
+    // 11. İnek / Cow (🐮)
+    if (name.contains("animal_cow") || name.contains("cow") || name.contains("inek") ||
+        arabic.contains("بَقَرَة") || arabic.contains("بقرة") || turkish.contains("inek")
+    ) {
+        return FlashcardAnimalInfo("İnek", "بَقَرَة", "🐮", "animal_cow")
+    }
+
+    // If category is "Hayvanlar" or image matches animal
+    if (cat.contains("hayvan") || name.contains("animal")) {
+        return FlashcardAnimalInfo(
+            nameTurkish = turkishMeaning ?: "Hayvan",
+            nameArabic = arabicText,
+            emoji = "🐾",
+            key = "animal_default"
+        )
+    }
+
+    return null
+}
+
+/**
+ * Identifies the profession item and emoji from item drawable key, arabic text, category, or turkish meaning.
+ */
+fun getFlashcardProfessionInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String? = null
+): FlashcardProfessionInfo? {
+    val name = imageName?.lowercase() ?: ""
+    val cat = category?.lowercase() ?: ""
+    val arabic = arabicText.trim()
+    val turkish = turkishMeaning?.lowercase() ?: ""
+
+    // 1. Doktor / Doctor (👨‍⚕️)
+    if (name.contains("profession_doctor") || name.contains("doctor") || name.contains("doktor") ||
+        arabic.contains("طَبِيب") || arabic.contains("طبيب") || turkish.contains("doktor")
+    ) {
+        return FlashcardProfessionInfo("Doktor", "طَبِيب", "👨‍⚕️", "profession_doctor")
+    }
+
+    // 2. Mühendis / Engineer (👨‍💻)
+    if (name.contains("profession_engineer") || name.contains("engineer") || name.contains("muhendis") || name.contains("mühendis") ||
+        arabic.contains("مُهَنْدِس") || arabic.contains("مهندس") || turkish.contains("mühendis") || turkish.contains("muhendis")
+    ) {
+        return FlashcardProfessionInfo("Mühendis", "مُهَنْدِس", "👨‍💻", "profession_engineer")
+    }
+
+    // 3. Öğretmen / Teacher (👨‍🏫)
+    if (name.contains("profession_teacher") || name.contains("teacher") || name.contains("ogretmen") || name.contains("öğretmen") ||
+        arabic.contains("مُعَلِّم") || arabic.contains("معلم") || turkish.contains("öğretmen") || turkish.contains("ogretmen")
+    ) {
+        return FlashcardProfessionInfo("Öğretmen", "مُعَلِّم", "👨‍🏫", "profession_teacher")
+    }
+
+    // 4. Polis / Police (👮)
+    if (name.contains("profession_police") || name.contains("police") || name.contains("polis") ||
+        arabic.contains("شُرْطِيّ") || arabic.contains("شرطي") || turkish.contains("polis")
+    ) {
+        return FlashcardProfessionInfo("Polis", "شُرْطِيّ", "👮", "profession_police")
+    }
+
+    // 5. Avukat / Lawyer (👨‍⚖️)
+    if (name.contains("profession_lawyer") || name.contains("lawyer") || name.contains("avukat") ||
+        arabic.contains("مُحَامٍ") || arabic.contains("محام") || turkish.contains("avukat")
+    ) {
+        return FlashcardProfessionInfo("Avukat", "مُحَامٍ", "👨‍⚖️", "profession_lawyer")
+    }
+
+    // 6. Aşçı / Chef (👨‍🍳)
+    if (name.contains("profession_chef") || name.contains("chef") || name.contains("asci") || name.contains("aşçı") ||
+        arabic.contains("طَبَّاخ") || arabic.contains("طباخ") || turkish.contains("aşçı") || turkish.contains("asci")
+    ) {
+        return FlashcardProfessionInfo("Aşçı", "طَبَّاخ", "👨‍🍳", "profession_chef")
+    }
+
+    // 7. Öğrenci / Student (🧑‍🎓)
+    if (name.contains("profession_student") || name.contains("student") || name.contains("ogrenci") || name.contains("öğrenci") ||
+        arabic.contains("طَالِب") || arabic.contains("طالب") || turkish.contains("öğrenci") || turkish.contains("ogrenci")
+    ) {
+        return FlashcardProfessionInfo("Öğrenci", "طَالِب", "🧑‍🎓", "profession_student")
+    }
+
+    // 8. Tüccar / Merchant (👨‍💼)
+    if (name.contains("profession_merchant") || name.contains("merchant") || name.contains("tuccar") || name.contains("tüccar") ||
+        arabic.contains("تَاجِر") || arabic.contains("تاجر") || turkish.contains("tüccar") || turkish.contains("tuccar")
+    ) {
+        return FlashcardProfessionInfo("Tüccar", "تَاجِر", "👨‍💼", "profession_merchant")
+    }
+
+    // If category is "Meslekler" or image matches profession
+    if (cat.contains("meslek") || name.contains("profession")) {
+        return FlashcardProfessionInfo(
+            nameTurkish = turkishMeaning ?: "Meslek",
+            nameArabic = arabicText,
+            emoji = "💼",
+            key = "profession_default"
+        )
+    }
+
+    return null
+}
+
+/**
+ * Shared Composable for manuscript gold rosette badge with centered emoji, orbiting accent dots, and Arabic/Turkish label pill.
  */
 @Composable
-fun EmotionIllustration(
-    emotionInfo: FlashcardEmotionInfo,
+fun ManuscriptRosetteBadgeIllustration(
+    emoji: String,
+    nameArabic: String,
+    nameTurkish: String,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -564,31 +770,125 @@ fun EmotionIllustration(
 
                 // Large Centered High-Contrast Emoji
                 Text(
-                    text = emotionInfo.emoji,
+                    text = emoji,
                     fontSize = 38.sp,
-                    modifier = Modifier.semantics { contentDescription = emotionInfo.nameTurkish }
+                    modifier = Modifier.semantics {
+                        contentDescription = if (nameTurkish.isNotEmpty()) nameTurkish else nameArabic
+                    }
                 )
             }
 
             Spacer(modifier = Modifier.height(6.dp))
 
             // Ornate Pill Badge showing Arabic & Turkish label
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(ManuscriptDeepBrown)
-                    .border(1.dp, ParchmentGold, RoundedCornerShape(10.dp))
-                    .padding(horizontal = 10.dp, vertical = 3.dp)
-            ) {
-                Text(
-                    text = "${emotionInfo.nameArabic} • ${emotionInfo.nameTurkish}",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = ParchmentTextGold
-                )
+            val labelText = when {
+                nameArabic.isNotEmpty() && nameTurkish.isNotEmpty() -> "$nameArabic • $nameTurkish"
+                nameArabic.isNotEmpty() -> nameArabic
+                else -> nameTurkish
+            }
+            if (labelText.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(ManuscriptDeepBrown)
+                        .border(1.dp, ParchmentGold, RoundedCornerShape(10.dp))
+                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                ) {
+                    Text(
+                        text = labelText,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = ParchmentTextGold
+                    )
+                }
             }
         }
     }
+}
+
+/**
+ * Renders an emotion card illustration featuring a manuscript rosette badge with a large centered emoji,
+ * surrounded by an ornate gold ring and a pill badge showing the emoji label.
+ */
+@Composable
+fun EmotionIllustration(
+    emotionInfo: FlashcardEmotionInfo,
+    modifier: Modifier = Modifier
+) {
+    ManuscriptRosetteBadgeIllustration(
+        emoji = emotionInfo.emoji,
+        nameArabic = emotionInfo.nameArabic,
+        nameTurkish = emotionInfo.nameTurkish,
+        modifier = modifier
+    )
+}
+
+/**
+ * Renders an animal card illustration featuring a manuscript rosette badge with a large centered emoji,
+ * surrounded by an ornate gold ring and a pill badge showing the animal label.
+ */
+@Composable
+fun AnimalIllustration(
+    animalInfo: FlashcardAnimalInfo,
+    modifier: Modifier = Modifier
+) {
+    ManuscriptRosetteBadgeIllustration(
+        emoji = animalInfo.emoji,
+        nameArabic = animalInfo.nameArabic,
+        nameTurkish = animalInfo.nameTurkish,
+        modifier = modifier
+    )
+}
+
+/**
+ * Overload for rendering an animal card illustration with direct label and emoji.
+ */
+@Composable
+fun AnimalIllustration(
+    arabicLabel: String,
+    emojiSymbol: String,
+    modifier: Modifier = Modifier
+) {
+    ManuscriptRosetteBadgeIllustration(
+        emoji = emojiSymbol,
+        nameArabic = arabicLabel,
+        nameTurkish = "",
+        modifier = modifier
+    )
+}
+
+/**
+ * Renders a profession card illustration featuring a manuscript rosette badge with a large centered emoji,
+ * surrounded by an ornate gold ring and a pill badge showing the profession label.
+ */
+@Composable
+fun ProfessionIllustration(
+    professionInfo: FlashcardProfessionInfo,
+    modifier: Modifier = Modifier
+) {
+    ManuscriptRosetteBadgeIllustration(
+        emoji = professionInfo.emoji,
+        nameArabic = professionInfo.nameArabic,
+        nameTurkish = professionInfo.nameTurkish,
+        modifier = modifier
+    )
+}
+
+/**
+ * Overload for rendering a profession card illustration with direct label and emoji.
+ */
+@Composable
+fun ProfessionIllustration(
+    arabicLabel: String,
+    emojiSymbol: String,
+    modifier: Modifier = Modifier
+) {
+    ManuscriptRosetteBadgeIllustration(
+        emoji = emojiSymbol,
+        nameArabic = arabicLabel,
+        nameTurkish = "",
+        modifier = modifier
+    )
 }
 
 /**
@@ -615,6 +915,8 @@ fun FlashcardIllustration(
         val cat = category?.lowercase() ?: ""
         val colorInfo = getFlashcardColorInfo(imageName, arabicText, category, turkishMeaning)
         val emotionInfo = getFlashcardEmotionInfo(imageName, arabicText, category, turkishMeaning)
+        val animalInfo = getFlashcardAnimalInfo(imageName, arabicText, category, turkishMeaning)
+        val professionInfo = getFlashcardProfessionInfo(imageName, arabicText, category, turkishMeaning)
 
         when {
             // Colors category or matching color item
@@ -628,6 +930,38 @@ fun FlashcardIllustration(
                         nameTurkish = turkishMeaning ?: "Renk",
                         nameArabic = arabicText,
                         color = RubyManuscript
+                    )
+                )
+            }
+
+            // Animals category or matching animal item
+            animalInfo != null -> {
+                AnimalIllustration(animalInfo)
+            }
+
+            cat.contains("hayvan") || name.contains("animal") -> {
+                AnimalIllustration(
+                    FlashcardAnimalInfo(
+                        nameTurkish = turkishMeaning ?: "Hayvan",
+                        nameArabic = arabicText,
+                        emoji = "🐾",
+                        key = "animal_default"
+                    )
+                )
+            }
+
+            // Professions category or matching profession item
+            professionInfo != null -> {
+                ProfessionIllustration(professionInfo)
+            }
+
+            cat.contains("meslek") || name.contains("profession") -> {
+                ProfessionIllustration(
+                    FlashcardProfessionInfo(
+                        nameTurkish = turkishMeaning ?: "Meslek",
+                        nameArabic = arabicText,
+                        emoji = "💼",
+                        key = "profession_default"
                     )
                 )
             }
@@ -732,11 +1066,6 @@ fun FlashcardIllustration(
                 )
             }
 
-            // Professions
-            cat.contains("meslek") || name.contains("profession") -> {
-                ManuscriptIconIllustration(Icons.Rounded.MedicalServices, arabicText, ManuscriptDeepBrown)
-            }
-
             // House & Objects
             cat.contains("ev") || cat.contains("eşya") || name.contains("house") || name.contains("door") || name.contains("table") || name.contains("chair") || name.contains("window") || name.contains("phone") -> {
                 when {
@@ -749,17 +1078,6 @@ fun FlashcardIllustration(
                     else -> ManuscriptIconIllustration(Icons.Rounded.Home, "بَيْت", ManuscriptDeepBrown)
                 }
             }
-
-            // Animals
-            name.contains("lion") || arabicText.contains("أَسَد") -> AnimalIllustration("أسَد", "🦁")
-            name.contains("cat") || arabicText.contains("قِطّ") -> AnimalIllustration("قِطّ", "🐱")
-            name.contains("dog") || arabicText.contains("كَلْب") -> AnimalIllustration("كَلْب", "🐶")
-            name.contains("camel") || arabicText.contains("جَمَل") -> AnimalIllustration("جَمَل", "🐪")
-            name.contains("bird") || arabicText.contains("طَائِر") -> AnimalIllustration("طَائِر", "🐦")
-            name.contains("fish") || arabicText.contains("سَمَك") -> AnimalIllustration("سَمَك", "🐟")
-            name.contains("elephant") || arabicText.contains("فِيل") -> AnimalIllustration("فِيل", "🐘")
-            name.contains("horse") || arabicText.contains("حِصَان") -> AnimalIllustration("حِصَان", "🐎")
-            name.contains("pet") || cat.contains("hayvan") -> ManuscriptIconIllustration(Icons.Rounded.Pets, "حَيَوَان", ManuscriptDeepBrown)
 
             // Phrases / Greetings
             name.contains("phrase") || cat.contains("selam") || cat.contains("cümle") || cat.contains("günlük") -> {
@@ -868,28 +1186,6 @@ private fun ManuscriptIconIllustration(
 }
 
 @Composable
-private fun AnimalIllustration(arabicLabel: String, emojiSymbol: String) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            modifier = Modifier
-                .size(72.dp)
-                .clip(CircleShape)
-                .background(ParchmentContainer)
-                .border(2.dp, ParchmentGold, CircleShape)
-                .semantics { contentDescription = arabicLabel },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = emojiSymbol,
-                fontSize = 38.sp
-            )
-        }
-    }
-}
-
-@Composable
 private fun GreetingIllustration(arabicText: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
@@ -988,6 +1284,32 @@ fun EmotionIllustrationPreview() {
         Surface {
             EmotionIllustration(
                 emotionInfo = FlashcardEmotionInfo("Mutlu", "سَعِيد", "😊", "happy"),
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Animal Illustration Preview")
+@Composable
+fun AnimalIllustrationPreview() {
+    ArapcakelimeogreniyorumTheme {
+        Surface {
+            AnimalIllustration(
+                animalInfo = FlashcardAnimalInfo("Aslan", "أَسَد", "🦁", "animal_lion"),
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, name = "Profession Illustration Preview")
+@Composable
+fun ProfessionIllustrationPreview() {
+    ArapcakelimeogreniyorumTheme {
+        Surface {
+            ProfessionIllustration(
+                professionInfo = FlashcardProfessionInfo("Doktor", "طَبِيب", "👨‍⚕️", "profession_doctor"),
                 modifier = Modifier.padding(16.dp)
             )
         }

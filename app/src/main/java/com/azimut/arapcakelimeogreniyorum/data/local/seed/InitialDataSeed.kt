@@ -2918,7 +2918,7 @@ object InitialDataSeed {
             transliteration = "Ṭabīb",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_doctor",
             audioResourceName = "audio_tabib"
         ),
         VocabularyEntity(
@@ -2928,7 +2928,7 @@ object InitialDataSeed {
             transliteration = "Muhandis",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_engineer",
             audioResourceName = "audio_muhandis"
         ),
         VocabularyEntity(
@@ -2938,7 +2938,7 @@ object InitialDataSeed {
             transliteration = "Mu'allim",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_teacher",
             audioResourceName = "audio_muallim"
         ),
         VocabularyEntity(
@@ -2948,7 +2948,7 @@ object InitialDataSeed {
             transliteration = "Shurṭiyy",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_police",
             audioResourceName = "audio_shurtiyy"
         ),
         VocabularyEntity(
@@ -2958,7 +2958,7 @@ object InitialDataSeed {
             transliteration = "Muḥāmin",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_lawyer",
             audioResourceName = "audio_muhamin"
         ),
         VocabularyEntity(
@@ -2968,7 +2968,7 @@ object InitialDataSeed {
             transliteration = "Ṭabbākh",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_chef",
             audioResourceName = "audio_tabbakh"
         ),
         VocabularyEntity(
@@ -2978,7 +2978,7 @@ object InitialDataSeed {
             transliteration = "Ṭālib",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_student",
             audioResourceName = "audio_talib"
         ),
         VocabularyEntity(
@@ -2988,7 +2988,7 @@ object InitialDataSeed {
             transliteration = "Tājir",
             category = "Meslekler",
             difficultyLevel = 1,
-            imageResourceName = "ic_profession",
+            imageResourceName = "profession_merchant",
             audioResourceName = "audio_tajir"
         ),
 
@@ -3102,7 +3102,7 @@ object InitialDataSeed {
             transliteration = "Asad",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_lion",
+            imageResourceName = "animal_lion",
             audioResourceName = "audio_asad"
         ),
         VocabularyEntity(
@@ -3112,7 +3112,7 @@ object InitialDataSeed {
             transliteration = "Qiṭṭ",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_cat",
+            imageResourceName = "animal_cat",
             audioResourceName = "audio_qitt"
         ),
         VocabularyEntity(
@@ -3122,7 +3122,7 @@ object InitialDataSeed {
             transliteration = "Kalb",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_dog",
+            imageResourceName = "animal_dog",
             audioResourceName = "audio_kalb"
         ),
         VocabularyEntity(
@@ -3132,7 +3132,7 @@ object InitialDataSeed {
             transliteration = "Jamal",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_camel",
+            imageResourceName = "animal_camel",
             audioResourceName = "audio_jamal"
         ),
         VocabularyEntity(
@@ -3142,7 +3142,7 @@ object InitialDataSeed {
             transliteration = "Ṭā'ir",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_bird",
+            imageResourceName = "animal_bird",
             audioResourceName = "audio_tair"
         ),
         VocabularyEntity(
@@ -3152,7 +3152,7 @@ object InitialDataSeed {
             transliteration = "Samak",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_fish",
+            imageResourceName = "animal_fish",
             audioResourceName = "audio_samak"
         ),
         VocabularyEntity(
@@ -3162,7 +3162,7 @@ object InitialDataSeed {
             transliteration = "Fīl",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_elephant",
+            imageResourceName = "animal_elephant",
             audioResourceName = "audio_fil"
         ),
         VocabularyEntity(
@@ -3172,8 +3172,38 @@ object InitialDataSeed {
             transliteration = "Ḥiṣān",
             category = "Hayvanlar",
             difficultyLevel = 1,
-            imageResourceName = "ic_horse",
+            imageResourceName = "animal_horse",
             audioResourceName = "audio_hisan"
+        ),
+        VocabularyEntity(
+            id = 255,
+            arabicText = "أَرْنَب",
+            turkishMeaning = "Tavşan",
+            transliteration = "Arnab",
+            category = "Hayvanlar",
+            difficultyLevel = 1,
+            imageResourceName = "animal_rabbit",
+            audioResourceName = "audio_arnab"
+        ),
+        VocabularyEntity(
+            id = 256,
+            arabicText = "خَرُوف",
+            turkishMeaning = "Koyun",
+            transliteration = "Kharūf",
+            category = "Hayvanlar",
+            difficultyLevel = 1,
+            imageResourceName = "animal_sheep",
+            audioResourceName = "audio_kharuf"
+        ),
+        VocabularyEntity(
+            id = 257,
+            arabicText = "بَقَرَة",
+            turkishMeaning = "İnek",
+            transliteration = "Baqarah",
+            category = "Hayvanlar",
+            difficultyLevel = 1,
+            imageResourceName = "animal_cow",
+            audioResourceName = "audio_baqarah"
         )
     )
 

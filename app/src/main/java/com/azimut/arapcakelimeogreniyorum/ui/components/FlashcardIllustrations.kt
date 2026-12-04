@@ -80,6 +80,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
+ * Strips Arabic vowel diacritics (harakat/tashkeel) for reliable text matching.
+ */
+fun stripArabicDiacritics(text: String): String {
+    return text.replace(Regex("[\\u064B-\\u0652\\u0670]"), "")
+}
+
+/**
  * Data representation for color flashcard items with their RGB value and metadata.
  */
 data class FlashcardColorInfo(
@@ -101,43 +108,44 @@ fun getFlashcardColorInfo(
     val name = imageName?.lowercase() ?: ""
     val cat = category?.lowercase() ?: ""
     val arabic = arabicText.trim()
+    val cleanArabic = stripArabicDiacritics(arabic)
     val turkish = turkishMeaning?.lowercase() ?: ""
 
     // 1. Kırmızı / Red (#D32F2F)
-    if (name.contains("color_red") || name.contains("red") || name.contains("kirmizi") ||
-        arabic.contains("أَحْمَر") || arabic.contains("حَمْرَاء") || arabic.contains("احمر") || arabic.contains("حمراء") ||
-        turkish.contains("kırmızı")
+    if (name.contains("color_red") || name.contains("red") || name.contains("kirmizi") || name.contains("kırmızı") ||
+        arabic.contains("أَحْمَر") || arabic.contains("حَمْرَاء") || cleanArabic.contains("احمر") || cleanArabic.contains("حمراء") ||
+        turkish.contains("kırmızı") || turkish.contains("kirmizi")
     ) {
         return FlashcardColorInfo("Kırmızı", "أَحْمَر", Color(0xFFD32F2F))
     }
 
     // 2. Mavi / Blue (#1976D2)
     if (name.contains("color_blue") || name.contains("blue") || name.contains("mavi") ||
-        arabic.contains("أَزْرَق") || arabic.contains("زَرْقَاء") || arabic.contains("ازرق") || arabic.contains("زرقاء") ||
+        arabic.contains("أَزْرَق") || arabic.contains("زَرْقَاء") || cleanArabic.contains("ازرق") || cleanArabic.contains("زرقاء") ||
         turkish.contains("mavi")
     ) {
         return FlashcardColorInfo("Mavi", "أَزْرَق", Color(0xFF1976D2))
     }
 
     // 3. Yeşil / Green (#388E3C)
-    if (name.contains("color_green") || name.contains("green") || name.contains("yesil") ||
-        arabic.contains("أَخْضَر") || arabic.contains("خَضْرَاء") || arabic.contains("اخضر") || arabic.contains("خضراء") ||
-        turkish.contains("yeşil")
+    if (name.contains("color_green") || name.contains("green") || name.contains("yesil") || name.contains("yeşil") ||
+        arabic.contains("أَخْضَر") || arabic.contains("خَضْرَاء") || cleanArabic.contains("اخضر") || cleanArabic.contains("خضراء") ||
+        turkish.contains("yeşil") || turkish.contains("yesil")
     ) {
         return FlashcardColorInfo("Yeşil", "أَخْضَر", Color(0xFF388E3C))
     }
 
     // 4. Sarı / Yellow (#FBC02D)
-    if (name.contains("color_yellow") || name.contains("yellow") || name.contains("sari") ||
-        arabic.contains("أَصْفَر") || arabic.contains("صَفْرَاء") || arabic.contains("اصفر") || arabic.contains("صفراء") ||
-        turkish.contains("sarı")
+    if (name.contains("color_yellow") || name.contains("yellow") || name.contains("sari") || name.contains("sarı") ||
+        arabic.contains("أَصْفَر") || arabic.contains("صَفْرَاء") || cleanArabic.contains("اصفر") || cleanArabic.contains("صفراء") ||
+        turkish.contains("sarı") || turkish.contains("sari")
     ) {
         return FlashcardColorInfo("Sarı", "أَصْفَر", Color(0xFFFBC02D), isWhiteOrLight = true)
     }
 
     // 5. Siyah / Black (#212121)
     if (name.contains("color_black") || name.contains("black") || name.contains("siyah") ||
-        arabic.contains("أَسْوَد") || arabic.contains("سَوْدَاء") || arabic.contains("اسود") || arabic.contains("سوداء") ||
+        arabic.contains("أَسْوَد") || arabic.contains("سَوْدَاء") || cleanArabic.contains("اسود") || cleanArabic.contains("سوداء") ||
         turkish.contains("siyah")
     ) {
         return FlashcardColorInfo("Siyah", "أَسْوَد", Color(0xFF212121))
@@ -145,7 +153,7 @@ fun getFlashcardColorInfo(
 
     // 6. Beyaz / White (#FFFFFF) (with gold border)
     if (name.contains("color_white") || name.contains("white") || name.contains("beyaz") ||
-        arabic.contains("أَبْيَض") || arabic.contains("بَيْضَاء") || arabic.contains("ابيض") || arabic.contains("بيضاء") ||
+        arabic.contains("أَبْيَض") || arabic.contains("بَيْضَاء") || cleanArabic.contains("ابيض") || cleanArabic.contains("بيضاء") ||
         turkish.contains("beyaz")
     ) {
         return FlashcardColorInfo("Beyaz", "أَبْيَض", Color(0xFFFFFFFF), isWhiteOrLight = true)
@@ -153,7 +161,7 @@ fun getFlashcardColorInfo(
 
     // 7. Kahverengi / Brown (#6D4C41)
     if (name.contains("color_brown") || name.contains("brown") || name.contains("kahverengi") ||
-        arabic.contains("بُنِّيّ") || arabic.contains("بني") ||
+        arabic.contains("بُنِّيّ") || cleanArabic.contains("بني") ||
         turkish.contains("kahverengi")
     ) {
         return FlashcardColorInfo("Kahverengi", "بُنِّيّ", Color(0xFF6D4C41))
@@ -161,7 +169,7 @@ fun getFlashcardColorInfo(
 
     // 8. Turuncu / Orange (#F57C00)
     if (name.contains("color_orange") || name.contains("orange") || name.contains("turuncu") ||
-        arabic.contains("بُرْتُقَالِيّ") || arabic.contains("برتقالي") ||
+        arabic.contains("بُرْتُقَالِيّ") || cleanArabic.contains("برتقالي") ||
         turkish.contains("turuncu")
     ) {
         return FlashcardColorInfo("Turuncu", "بُرْتُقَالِيّ", Color(0xFFF57C00))
@@ -169,7 +177,7 @@ fun getFlashcardColorInfo(
 
     // 9. Mor / Purple (#7B1FA2)
     if (name.contains("color_purple") || name.contains("purple") || name.contains("mor") ||
-        arabic.contains("بَنَفْسَجِيّ") || arabic.contains("بنفسجي") ||
+        arabic.contains("بَنَفْسَجِيّ") || cleanArabic.contains("بنفسجي") ||
         turkish.contains("mor")
     ) {
         return FlashcardColorInfo("Mor", "بَنَفْسَجِيّ", Color(0xFF7B1FA2))
@@ -177,7 +185,7 @@ fun getFlashcardColorInfo(
 
     // 10. Pembe / Pink (#E91E63)
     if (name.contains("color_pink") || name.contains("pink") || name.contains("pembe") ||
-        arabic.contains("وَرْدِيّ") || arabic.contains("وردي") ||
+        arabic.contains("وَرْدِيّ") || cleanArabic.contains("وردي") ||
         turkish.contains("pembe")
     ) {
         return FlashcardColorInfo("Pembe", "وَرْدِيّ", Color(0xFFE91E63))
@@ -358,123 +366,124 @@ fun getFlashcardEmotionInfo(
     val name = imageName?.lowercase() ?: ""
     val cat = category?.lowercase() ?: ""
     val arabic = arabicText.trim()
+    val cleanArabic = stripArabicDiacritics(arabic)
     val turkish = turkishMeaning?.lowercase() ?: ""
 
     // 1. Mutlu / Happy (😊)
     if (name.contains("emotion_happy") || name.contains("happy") || name.contains("mutlu") ||
-        arabic.contains("سَعِيد") || arabic.contains("سعيد") || turkish.contains("mutlu")
+        arabic.contains("سَعِيد") || cleanArabic.contains("سعيد") || turkish.contains("mutlu")
     ) {
         return FlashcardEmotionInfo("Mutlu", "سَعِيد", "😊", "happy")
     }
 
     // 2. Üzgün / Sad (😢)
     if (name.contains("emotion_sad") || name.contains("sad") || name.contains("uzgun") || name.contains("üzgün") ||
-        arabic.contains("حَزِين") || arabic.contains("حزين") || turkish.contains("üzgün") || turkish.contains("uzgun")
+        arabic.contains("حَزِين") || cleanArabic.contains("حزين") || turkish.contains("üzgün") || turkish.contains("uzgun")
     ) {
         return FlashcardEmotionInfo("Üzgün", "حَزِين", "😢", "sad")
     }
 
     // 3. Yorgun / Tired (😫)
     if (name.contains("emotion_tired") || name.contains("tired") || name.contains("yorgun") ||
-        arabic.contains("مُتْعَب") || arabic.contains("متعب") || turkish.contains("yorgun")
+        arabic.contains("مُتْعَب") || cleanArabic.contains("متعب") || turkish.contains("yorgun")
     ) {
         return FlashcardEmotionInfo("Yorgun", "مُتْعَب", "😫", "tired")
     }
 
     // 4. Hasta / Sick (🤒)
     if (name.contains("emotion_sick") || name.contains("sick") || name.contains("hasta") ||
-        arabic.contains("مَرِيض") || arabic.contains("مريض") || turkish.contains("hasta")
+        arabic.contains("مَرِيض") || cleanArabic.contains("مريض") || turkish.contains("hasta")
     ) {
         return FlashcardEmotionInfo("Hasta", "مَرِيض", "🤒", "sick")
     }
 
     // 5. Kızgın / Öfkeli / Angry (😡)
     if (name.contains("emotion_angry") || name.contains("angry") || name.contains("kizgin") || name.contains("kızgın") || name.contains("öfkeli") || name.contains("ofkeli") ||
-        arabic.contains("غَاضِب") || arabic.contains("غاضب") || turkish.contains("kızgın") || turkish.contains("öfkeli")
+        arabic.contains("غَاضِب") || cleanArabic.contains("غاضب") || turkish.contains("kızgın") || turkish.contains("öfkeli")
     ) {
         return FlashcardEmotionInfo("Kızgın", "غَاضِب", "😡", "angry")
     }
 
     // 6. Şaşırmış / Surprised (😲)
     if (name.contains("emotion_surprised") || name.contains("surprised") || name.contains("sasirmis") || name.contains("şaşırmış") ||
-        arabic.contains("مُتَفَاجِئ") || arabic.contains("متفاجئ") || turkish.contains("şaşırmış") || turkish.contains("şaşırma")
+        arabic.contains("مُتَفَاجِئ") || cleanArabic.contains("متفاجئ") || turkish.contains("şaşırmış") || turkish.contains("şaşırma")
     ) {
         return FlashcardEmotionInfo("Şaşırmış", "مُتَفَاجِئ", "😲", "surprised")
     }
 
     // 7. Korkmuş / Scared (😱)
     if (name.contains("emotion_scared") || name.contains("scared") || name.contains("afraid") || name.contains("korkmus") || name.contains("korkmuş") ||
-        arabic.contains("خَائِف") || arabic.contains("خائف") || turkish.contains("korkmuş") || turkish.contains("korku")
+        arabic.contains("خَائِف") || cleanArabic.contains("خائف") || turkish.contains("korkmuş") || turkish.contains("korku")
     ) {
         return FlashcardEmotionInfo("Korkmuş", "خَائِف", "😱", "scared")
     }
 
     // 8. Neşeli / Sevinçli / Joyful (😁)
     if (name.contains("emotion_joyful") || name.contains("joyful") || name.contains("neseli") || name.contains("neşeli") || name.contains("sevincli") || name.contains("sevinçli") ||
-        arabic.contains("فَرَحَان") || arabic.contains("فرحان") || turkish.contains("neşeli") || turkish.contains("sevinçli")
+        arabic.contains("فَرَحَان") || cleanArabic.contains("فرحان") || turkish.contains("neşeli") || turkish.contains("sevinçli")
     ) {
         return FlashcardEmotionInfo("Neşeli", "فَرَحَان", "😁", "joyful")
     }
 
     // 9. Aşık / Sevgi dolu / Loving (😍)
     if (name.contains("emotion_loving") || name.contains("loving") || name.contains("asik") || name.contains("aşık") || name.contains("sevgi") ||
-        arabic.contains("مُحِبّ") || arabic.contains("محب") || turkish.contains("aşık") || turkish.contains("sevgi")
+        arabic.contains("مُحِبّ") || cleanArabic.contains("محب") || turkish.contains("aşık") || turkish.contains("sevgi")
     ) {
         return FlashcardEmotionInfo("Aşık", "مُحِبّ", "😍", "loving")
     }
 
     // 10. Cesur / Brave (🦁)
     if (name.contains("emotion_brave") || name.contains("brave") || name.contains("cesur") ||
-        arabic.contains("شُجَاع") || arabic.contains("شجاع") || turkish.contains("cesur")
+        arabic.contains("شُجَاع") || cleanArabic.contains("شجاع") || turkish.contains("cesur")
     ) {
         return FlashcardEmotionInfo("Cesur", "شُجَاع", "🦁", "brave")
     }
 
     // 11. Büyük / Big (🐘)
     if (name.contains("emotion_big") || name.contains("big") || name.contains("buyuk") || name.contains("büyük") ||
-        arabic.contains("كَبِير") || arabic.contains("كبير") || turkish.contains("büyük")
+        arabic.contains("كَبِير") || cleanArabic.contains("كبير") || turkish.contains("büyük")
     ) {
         return FlashcardEmotionInfo("Büyük", "كَبِير", "🐘", "big")
     }
 
     // 12. Küçük / Small (🐥)
     if (name.contains("emotion_small") || name.contains("small") || name.contains("kucuk") || name.contains("küçük") ||
-        arabic.contains("صَغِير") || arabic.contains("صغير") || turkish.contains("küçük")
+        arabic.contains("صَغِير") || cleanArabic.contains("صغير") || turkish.contains("küçük")
     ) {
         return FlashcardEmotionInfo("Küçük", "صَغِير", "🐥", "small")
     }
 
     // 13. Güzel / Beautiful (✨)
     if (name.contains("emotion_beautiful") || name.contains("beautiful") || name.contains("guzel") || name.contains("güzel") ||
-        arabic.contains("جَمِيل") || arabic.contains("جميل") || turkish.contains("güzel")
+        arabic.contains("جَمِيل") || cleanArabic.contains("جميل") || turkish.contains("güzel")
     ) {
         return FlashcardEmotionInfo("Güzel", "جَمِيل", "✨", "beautiful")
     }
 
     // 14. Zor / Hard (🧩)
     if (name.contains("emotion_hard") || name.contains("hard") || name.contains("difficult") || name.contains("zor") ||
-        arabic.contains("صَعْب") || arabic.contains("صعب") || turkish.contains("zor")
+        arabic.contains("صَعْب") || cleanArabic.contains("صعب") || turkish.contains("zor")
     ) {
         return FlashcardEmotionInfo("Zor", "صَعْب", "🧩", "hard")
     }
 
     // 15. Kolay / Easy (👌)
     if (name.contains("emotion_easy") || name.contains("easy") || name.contains("kolay") ||
-        arabic.contains("سَهْل") || arabic.contains("سهل") || turkish.contains("kolay")
+        arabic.contains("سَهْل") || cleanArabic.contains("سهل") || turkish.contains("kolay")
     ) {
         return FlashcardEmotionInfo("Kolay", "سَهْل", "👌", "easy")
     }
 
     // 16. Yeni / New (🎁)
     if (name.contains("emotion_new") || name.contains("new") || name.contains("yeni") ||
-        arabic.contains("جَدِيد") || arabic.contains("جديد") || turkish.contains("yeni")
+        arabic.contains("جَدِيد") || cleanArabic.contains("جديد") || turkish.contains("yeni")
     ) {
         return FlashcardEmotionInfo("Yeni", "جَدِيد", "🎁", "new")
     }
 
     // 17. Eski / Old (📜)
     if (name.contains("emotion_old") || name.contains("old") || name.contains("eski") ||
-        arabic.contains("قَدِيم") || arabic.contains("قديم") || turkish.contains("eski")
+        arabic.contains("قَدِيم") || cleanArabic.contains("قديم") || turkish.contains("eski")
     ) {
         return FlashcardEmotionInfo("Eski", "قَدِيم", "📜", "old")
     }
@@ -504,39 +513,40 @@ fun getFlashcardAnimalInfo(
     val name = imageName?.lowercase() ?: ""
     val cat = category?.lowercase() ?: ""
     val arabic = arabicText.trim()
+    val cleanArabic = stripArabicDiacritics(arabic)
     val turkish = turkishMeaning?.lowercase() ?: ""
 
     // 1. Aslan / Lion (🦁)
     if (name.contains("animal_lion") || name.contains("ic_lion") || name.contains("lion") || name.contains("aslan") ||
-        arabic.contains("أَسَد") || arabic.contains("أسد") || turkish.contains("aslan")
+        arabic.contains("أَسَد") || cleanArabic.contains("أسد") || cleanArabic.contains("اسد") || turkish.contains("aslan")
     ) {
         return FlashcardAnimalInfo("Aslan", "أَسَد", "🦁", "animal_lion")
     }
 
     // 2. Kedi / Cat (🐱)
     if (name.contains("animal_cat") || name.contains("ic_cat") || name.contains("cat") || name.contains("kedi") ||
-        arabic.contains("قِطّ") || arabic.contains("قط") || turkish.contains("kedi")
+        arabic.contains("قِطّ") || cleanArabic.contains("قط") || turkish.contains("kedi")
     ) {
         return FlashcardAnimalInfo("Kedi", "قِطّ", "🐱", "animal_cat")
     }
 
     // 3. Köpek / Dog (🐶)
     if (name.contains("animal_dog") || name.contains("ic_dog") || name.contains("dog") || name.contains("kopek") || name.contains("köpek") ||
-        arabic.contains("كَلْب") || arabic.contains("كلب") || turkish.contains("köpek") || turkish.contains("kopek")
+        arabic.contains("كَلْب") || cleanArabic.contains("كلب") || turkish.contains("köpek") || turkish.contains("kopek")
     ) {
         return FlashcardAnimalInfo("Köpek", "كَلْب", "🐶", "animal_dog")
     }
 
     // 4. Deve / Camel (🐪)
     if (name.contains("animal_camel") || name.contains("ic_camel") || name.contains("camel") || name.contains("deve") ||
-        arabic.contains("جَمَل") || arabic.contains("جمل") || turkish.contains("deve")
+        arabic.contains("جَمَل") || cleanArabic.contains("جمل") || turkish.contains("deve")
     ) {
         return FlashcardAnimalInfo("Deve", "جَمَل", "🐪", "animal_camel")
     }
 
     // 5. Kuş / Bird (🐦)
     if (name.contains("animal_bird") || name.contains("ic_bird") || name.contains("bird") || name.contains("kus") || name.contains("kuş") ||
-        arabic.contains("طَائِر") || arabic.contains("طائر") || turkish.contains("kuş") || turkish.contains("kus")
+        arabic.contains("طَائِر") || cleanArabic.contains("طائر") || turkish.contains("kuş") || turkish.contains("kus")
     ) {
         return FlashcardAnimalInfo("Kuş", "طَائِر", "🐦", "animal_bird")
     }
@@ -967,56 +977,68 @@ fun FlashcardIllustration(
             }
 
             // Mosque / Prayer / Worship
-            name.contains("prayer") || cat.contains("ibadet") || cat.contains("dini") || name.contains("mosque") -> {
+            name.contains("prayer") || cat.contains("ibadet") || cat.contains("dini") || name.contains("mosque") || name.contains("ic_prayer") ||
+            arabicText.contains("مَسْجِد") || arabicText.contains("صَلَاة") || arabicText.contains("كَعْبَة") ||
+            (turkishMeaning?.lowercase()?.contains("mescit") == true) || (turkishMeaning?.lowercase()?.contains("cami") == true) -> {
                 MosqueIllustration()
             }
 
             // Family Members
-            cat.contains("aile") || name.contains("family") -> {
+            cat.contains("aile") || name.contains("family") || name.contains("ic_family") ||
+            arabicText.contains("أَب") || arabicText.contains("أُمّ") || arabicText.contains("أَخ") || arabicText.contains("أُخْت") ||
+            arabicText.contains("إِبْن") || arabicText.contains("بِنْت") || arabicText.contains("جَدّ") || arabicText.contains("عَمّ") ||
+            arabicText.contains("خَال") || arabicText.contains("أُسْرَة") ||
+            (turkishMeaning?.lowercase()?.contains("baba") == true) || (turkishMeaning?.lowercase()?.contains("anne") == true) ||
+            (turkishMeaning?.lowercase()?.contains("kardeş") == true) || (turkishMeaning?.lowercase()?.contains("aile") == true) -> {
                 ManuscriptIconIllustration(Icons.Rounded.People, "عَائِلَة", EmeraldManuscript)
             }
 
             // Weather
-            cat.contains("hava") || name.contains("weather") -> {
+            cat.contains("hava") || name.contains("weather") || name.contains("ic_weather") ||
+            arabicText.contains("شَمْس") || arabicText.contains("مَطَر") || arabicText.contains("ثَلْج") ||
+            arabicText.contains("سَحَاب") || arabicText.contains("غَائِم") || arabicText.contains("رِيح") || arabicText.contains("طَقْس") -> {
                 when {
-                    arabicText.contains("شَمْس") -> ManuscriptIconIllustration(Icons.Rounded.WbSunny, "شَمْس", GoldAccent)
-                    arabicText.contains("مَطَر") -> ManuscriptIconIllustration(Icons.Rounded.WaterDrop, "مَطَر", EmeraldManuscript)
-                    arabicText.contains("ثَلْج") -> ManuscriptIconIllustration(Icons.Rounded.AcUnit, "ثَلْج", GoldAccent)
-                    arabicText.contains("سَحَاب") || arabicText.contains("غَائِم") -> ManuscriptIconIllustration(Icons.Rounded.Cloud, "سَحَاب", ManuscriptDeepBrown)
-                    arabicText.contains("رِيح") -> ManuscriptIconIllustration(Icons.Rounded.Air, "رِيح", EmeraldManuscript)
+                    arabicText.contains("شَمْس") || (turkishMeaning?.lowercase()?.contains("güneş") == true) -> ManuscriptIconIllustration(Icons.Rounded.WbSunny, "شَمْس", GoldAccent)
+                    arabicText.contains("مَطَر") || (turkishMeaning?.lowercase()?.contains("yağmur") == true) -> ManuscriptIconIllustration(Icons.Rounded.WaterDrop, "مَطَر", EmeraldManuscript)
+                    arabicText.contains("ثَلْج") || (turkishMeaning?.lowercase()?.contains("kar") == true) -> ManuscriptIconIllustration(Icons.Rounded.AcUnit, "ثَلْج", GoldAccent)
+                    arabicText.contains("سَحَاب") || arabicText.contains("غَائِم") || (turkishMeaning?.lowercase()?.contains("bulut") == true) -> ManuscriptIconIllustration(Icons.Rounded.Cloud, "سَحَاب", ManuscriptDeepBrown)
+                    arabicText.contains("رِيح") || (turkishMeaning?.lowercase()?.contains("rüzgar") == true) -> ManuscriptIconIllustration(Icons.Rounded.Air, "رِيح", EmeraldManuscript)
                     else -> ManuscriptIconIllustration(Icons.Rounded.Thermostat, "طَقْس", GoldAccent)
                 }
             }
 
             // School & Education
-            cat.contains("okul") || cat.contains("eğitim") || name.contains("school") -> {
+            cat.contains("okul") || cat.contains("eğitim") || name.contains("school") || name.contains("ic_school") || name.contains("ic_book") || name.contains("ic_pen") ||
+            arabicText.contains("مَدْرَسَة") || arabicText.contains("كِتَاب") || arabicText.contains("دَفْتَر") ||
+            arabicText.contains("مَكْتَبَة") || arabicText.contains("قَلَم") || arabicText.contains("حَقِيبَة") -> {
                 when {
-                    arabicText.contains("كِتَاب") || arabicText.contains("دَفْتَر") || arabicText.contains("مَكْتَبَة") ->
+                    arabicText.contains("كِتَاب") || arabicText.contains("دَفْتَر") || arabicText.contains("مَكْتَبَة") || (turkishMeaning?.lowercase()?.contains("kitap") == true) || (turkishMeaning?.lowercase()?.contains("defter") == true) ->
                         ManuscriptIconIllustration(Icons.AutoMirrored.Rounded.MenuBook, arabicText, EmeraldManuscript)
-                    arabicText.contains("قَلَم") -> ManuscriptIconIllustration(Icons.Rounded.Edit, "قَلَم", ManuscriptDeepBrown)
-                    arabicText.contains("حَقِيبَة") -> ManuscriptIconIllustration(Icons.Rounded.Backpack, "حَقِيبَة", ManuscriptDeepBrown)
+                    arabicText.contains("قَلَم") || (turkishMeaning?.lowercase()?.contains("kalem") == true) -> ManuscriptIconIllustration(Icons.Rounded.Edit, "قَلَم", ManuscriptDeepBrown)
+                    arabicText.contains("حَقِيبَة") || (turkishMeaning?.lowercase()?.contains("çanta") == true) -> ManuscriptIconIllustration(Icons.Rounded.Backpack, "حَقِيبَة", ManuscriptDeepBrown)
                     else -> ManuscriptIconIllustration(Icons.Rounded.School, "مَدْرَسَة", EmeraldManuscript)
                 }
             }
 
             // Restroom & Daily Needs
-            cat.contains("temizlik") || cat.contains("ihtiyaç") || cat.contains("tuvalet") || name.contains("restroom") -> {
+            cat.contains("temizlik") || cat.contains("ihtiyaç") || cat.contains("tuvalet") || name.contains("restroom") || name.contains("ic_restroom") ||
+            arabicText.contains("حَمَّام") || arabicText.contains("مَاء") || arabicText.contains("صَابُون") || arabicText.contains("مِنْشَفَة") -> {
                 when {
-                    arabicText.contains("حَمَّام") -> ManuscriptIconIllustration(Icons.Rounded.Wc, "حَمَّام", ManuscriptDeepBrown)
-                    arabicText.contains("مَاء") -> ManuscriptIconIllustration(Icons.Rounded.WaterDrop, "مَاء", EmeraldManuscript)
-                    arabicText.contains("صَابُون") -> ManuscriptIconIllustration(Icons.Rounded.Soap, "صَابُون", GoldAccent)
-                    arabicText.contains("مِنْشَفَة") -> ManuscriptIconIllustration(Icons.Rounded.Dry, "مِنْشَفَة", ManuscriptDeepBrown)
+                    arabicText.contains("حَمَّام") || (turkishMeaning?.lowercase()?.contains("tuvalet") == true) || (turkishMeaning?.lowercase()?.contains("banyo") == true) -> ManuscriptIconIllustration(Icons.Rounded.Wc, "حَمَّام", ManuscriptDeepBrown)
+                    arabicText.contains("مَاء") || (turkishMeaning?.lowercase()?.contains("su") == true) -> ManuscriptIconIllustration(Icons.Rounded.WaterDrop, "مَاء", EmeraldManuscript)
+                    arabicText.contains("صَابُون") || (turkishMeaning?.lowercase()?.contains("sabun") == true) -> ManuscriptIconIllustration(Icons.Rounded.Soap, "صَابُون", GoldAccent)
+                    arabicText.contains("مِنْشَفَة") || (turkishMeaning?.lowercase()?.contains("havlu") == true) -> ManuscriptIconIllustration(Icons.Rounded.Dry, "مِنْشَفَة", ManuscriptDeepBrown)
                     else -> ManuscriptIconIllustration(Icons.Rounded.Bathroom, arabicText, EmeraldManuscript)
                 }
             }
 
             // Prepositions
-            cat.contains("edat") || name.contains("prep") -> {
+            cat.contains("edat") || name.contains("prep") || name.contains("ic_prep") -> {
                 ManuscriptIconIllustration(Icons.AutoMirrored.Rounded.AltRoute, "حَرْفُ جَرّ", GoldAccent)
             }
 
             // Pronouns
-            cat.contains("zamir") || name.contains("pronoun") -> {
+            cat.contains("zamir") || name.contains("pronoun") || name.contains("ic_pronoun") -> {
                 if (cat.contains("işaret")) {
                     ManuscriptIconIllustration(Icons.Rounded.TouchApp, arabicText, GoldAccent)
                 } else {
@@ -1025,36 +1047,53 @@ fun FlashcardIllustration(
             }
 
             // Ages & Personal Details
-            cat.contains("yaş") || cat.contains("kişisel") || name.contains("age") -> {
+            cat.contains("yaş") || cat.contains("kişisel") || name.contains("age") || name.contains("ic_age") -> {
                 ManuscriptIconIllustration(Icons.Rounded.Badge, arabicText, GoldAccent)
             }
 
             // Numbers
-            name.contains("number") || cat.contains("sayı") -> {
+            name.contains("number") || name.contains("ic_number") || cat.contains("sayı") -> {
                 ManuscriptIconIllustration(Icons.Rounded.FormatListNumbered, arabicText, ParchmentGold)
             }
 
             // Time & Days
-            cat.contains("zaman") || cat.contains("gün") || cat.contains("saat") || name.contains("time") -> {
+            cat.contains("zaman") || cat.contains("gün") || cat.contains("saat") || name.contains("time") || name.contains("ic_time") -> {
                 ManuscriptIconIllustration(Icons.Rounded.Schedule, arabicText, EmeraldManuscript)
             }
 
             // Directions & Locations
-            cat.contains("yön") || cat.contains("konum") || name.contains("direction") -> {
+            cat.contains("yön") || cat.contains("konum") || name.contains("direction") || name.contains("ic_direction") -> {
                 ManuscriptIconIllustration(Icons.Rounded.Explore, arabicText, GoldAccent)
             }
 
             // Shopping & Restaurant
-            cat.contains("alışveriş") || cat.contains("fiyat") || cat.contains("restoran") || name.contains("shopping") -> {
+            cat.contains("alışveriş") || cat.contains("fiyat") || cat.contains("restoran") || name.contains("shopping") || name.contains("ic_shopping") -> {
                 ManuscriptIconIllustration(Icons.Rounded.ShoppingBag, arabicText, ManuscriptDeepBrown)
             }
 
             // Travel & Transportation
-            cat.contains("ulaşım") || cat.contains("yolculuk") || name.contains("travel") || name.contains("bus") -> {
+            cat.contains("ulaşım") || cat.contains("yolculuk") || name.contains("travel") || name.contains("bus") || name.contains("ic_travel") -> {
                 ManuscriptIconIllustration(Icons.Rounded.DirectionsBus, arabicText, EmeraldManuscript)
             }
 
+            // House & Objects
+            cat.contains("ev") || cat.contains("eşya") || name.contains("house") || name.contains("ic_house") || name.contains("door") || name.contains("table") || name.contains("chair") || name.contains("window") || name.contains("phone") ||
+            arabicText.contains("بَيْت") || arabicText.contains("بَاب") || arabicText.contains("نَافِذَة") || arabicText.contains("طَاوِلَة") || arabicText.contains("كُرْسِيّ") || arabicText.contains("هَاتِف") || arabicText.contains("سَرِير") -> {
+                when {
+                    name.contains("door") || arabicText.contains("بَاب") || (turkishMeaning?.lowercase()?.contains("kapı") == true) -> ManuscriptIconIllustration(Icons.Rounded.DoorFront, "بَاب", ParchmentGold)
+                    name.contains("window") || arabicText.contains("نَافِذَة") || (turkishMeaning?.lowercase()?.contains("pencere") == true) -> ManuscriptIconIllustration(Icons.Rounded.Window, "نَافِذَة", EmeraldManuscript)
+                    name.contains("table") || arabicText.contains("طَاوِلَة") || (turkishMeaning?.lowercase()?.contains("masa") == true) -> ManuscriptIconIllustration(Icons.Rounded.TableRestaurant, "طَاوِلَة", ManuscriptDeepBrown)
+                    name.contains("chair") || arabicText.contains("كُرْسِيّ") || (turkishMeaning?.lowercase()?.contains("sandalye") == true) -> ManuscriptIconIllustration(Icons.Rounded.Chair, "كُرْسِيّ", ManuscriptDeepBrown)
+                    name.contains("phone") || arabicText.contains("هَاتِف") || (turkishMeaning?.lowercase()?.contains("telefon") == true) -> ManuscriptIconIllustration(Icons.Rounded.Call, "هَاتِف", ManuscriptDeepBrown)
+                    arabicText.contains("سَرِير") || (turkishMeaning?.lowercase()?.contains("yatak") == true) -> ManuscriptIconIllustration(Icons.Rounded.Bed, "سَرِير", ManuscriptDeepBrown)
+                    else -> ManuscriptIconIllustration(Icons.Rounded.Home, "بَيْت", ManuscriptDeepBrown)
+                }
+            }
+
             // Emotions & Adjectives
+            emotionInfo != null -> {
+                EmotionIllustration(emotionInfo)
+            }
             cat.contains("sıfat") || cat.contains("duygu") || name.contains("emotion") -> {
                 EmotionIllustration(
                     emotionInfo ?: FlashcardEmotionInfo(
@@ -1064,19 +1103,6 @@ fun FlashcardIllustration(
                         key = "emotion_default"
                     )
                 )
-            }
-
-            // House & Objects
-            cat.contains("ev") || cat.contains("eşya") || name.contains("house") || name.contains("door") || name.contains("table") || name.contains("chair") || name.contains("window") || name.contains("phone") -> {
-                when {
-                    name.contains("door") || arabicText.contains("بَاب") -> ManuscriptIconIllustration(Icons.Rounded.DoorFront, "بَاب", ParchmentGold)
-                    name.contains("window") || arabicText.contains("نَافِذَة") -> ManuscriptIconIllustration(Icons.Rounded.Window, "نَافِذَة", EmeraldManuscript)
-                    name.contains("table") || arabicText.contains("طَاوِلَة") -> ManuscriptIconIllustration(Icons.Rounded.TableRestaurant, "طَاوِلَة", ManuscriptDeepBrown)
-                    name.contains("chair") || arabicText.contains("كُرْسِيّ") -> ManuscriptIconIllustration(Icons.Rounded.Chair, "كُرْسِيّ", ManuscriptDeepBrown)
-                    name.contains("phone") || arabicText.contains("هَاتِف") -> ManuscriptIconIllustration(Icons.Rounded.Call, "هَاتِف", ManuscriptDeepBrown)
-                    arabicText.contains("سَرِير") -> ManuscriptIconIllustration(Icons.Rounded.Bed, "سَرِير", ManuscriptDeepBrown)
-                    else -> ManuscriptIconIllustration(Icons.Rounded.Home, "بَيْت", ManuscriptDeepBrown)
-                }
             }
 
             // Phrases / Greetings

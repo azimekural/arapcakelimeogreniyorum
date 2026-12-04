@@ -3662,6 +3662,62 @@ object InitialDataSeed {
             optionD = "Avukat",
             correctOptionIndex = 2,
             explanation = "'طَبِيب' (Ṭabīb) Doktor demektir."
+        ),
+        QuizQuestionEntity(
+            id = 33,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "animal_lion",
+            optionA = "أَسَد (Aslan)",
+            optionB = "قِطّ (Kedi)",
+            optionC = "كَلْب (Köpek)",
+            optionD = "فِيل (Fil)",
+            correctOptionIndex = 0,
+            explanation = "Görseldeki hayvan 'أَسَد' (Aslan) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 34,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "color_red",
+            optionA = "أَزْرَق (Mavi)",
+            optionB = "أَحْمَر (Kırmızı)",
+            optionC = "أَخْضَر (Yeşil)",
+            optionD = "أَصْفَر (Sarı)",
+            correctOptionIndex = 1,
+            explanation = "Görseldeki renk 'أَحْمَر' (Kırmızı) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 35,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 2,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "profession_doctor",
+            optionA = "مُهَنْدِس (Mühendis)",
+            optionB = "مُعَلِّم (Öğretmen)",
+            optionC = "طَبِيب (Doktor)",
+            optionD = "شُرْطِيّ (Polis)",
+            correctOptionIndex = 2,
+            explanation = "Görseldeki meslek 'طَبِيب' (Doktor) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 36,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 2,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "emotion_happy",
+            optionA = "حَزِين (Üzgün)",
+            optionB = "مُتْعَب (Yorgun)",
+            optionC = "مَرِيض (Hasta)",
+            optionD = "سَعِيد (Mutlu)",
+            correctOptionIndex = 3,
+            explanation = "Görseldeki duygu 'سَعِيد' (Mutlu) kelimesidir."
         )
     )
 }

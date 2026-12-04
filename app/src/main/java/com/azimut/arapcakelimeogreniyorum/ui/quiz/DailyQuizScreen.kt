@@ -64,8 +64,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.azimut.arapcakelimeogreniyorum.data.domain.UserProgressStats
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.QuizQuestionEntity
+import com.azimut.arapcakelimeogreniyorum.data.local.seed.InitialDataSeed
 import com.azimut.arapcakelimeogreniyorum.ui.components.FlashcardIllustration
 import com.azimut.arapcakelimeogreniyorum.ui.components.ParchmentCard
+import com.azimut.arapcakelimeogreniyorum.ui.components.stripArabicDiacritics
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ArapcakelimeogreniyorumTheme
 import com.azimut.arapcakelimeogreniyorum.ui.theme.EmeraldManuscript
 import com.azimut.arapcakelimeogreniyorum.ui.theme.GoldAccent
@@ -400,10 +402,12 @@ private fun InteractiveQuestionCard(
                         fontWeight = FontWeight.Bold,
                         color = primaryTextColor
                     )
+                    val visualTarget = resolveVisualQuestionTarget(question)
                     FlashcardIllustration(
-                        imageName = question.questionArabic,
-                        category = question.category,
-                        arabicText = question.questionArabic ?: question.optionA,
+                        imageName = visualTarget.drawableResName,
+                        category = visualTarget.categoryName,
+                        arabicText = visualTarget.arabicText,
+                        turkishMeaning = visualTarget.turkishMeaning,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -927,4 +931,106 @@ fun DailyQuizScreenPreview() {
             }
         }
     }
+}
+
+data class VisualQuestionTarget(
+    val drawableResName: String?,
+    val categoryName: String?,
+    val arabicText: String,
+    val turkishMeaning: String?
+)
+
+fun resolveVisualQuestionTarget(question: QuizQuestionEntity): VisualQuestionTarget {
+    val correctAnswerText = when (question.correctOptionIndex) {
+        0 -> question.optionA
+        1 -> question.optionB
+        2 -> question.optionC
+        3 -> question.optionD
+        else -> question.optionA
+    }
+
+    val qArabic = question.questionArabic
+    val cleanCorrectAnswer = correctAnswerText.trim()
+    val arabicPartInOption = cleanCorrectAnswer.substringBefore("(").trim()
+    val turkishPartInOption = if (cleanCorrectAnswer.contains("(")) {
+        cleanCorrectAnswer.substringAfter("(").substringBefore(")").trim()
+    } else null
+
+    // 1. Check if questionArabic is direct drawable resource name key (e.g. "animal_lion", "color_red", "profession_doctor", "ic_house", "ic_prayer", "ic_school", "ic_weather")
+    if (!qArabic.isNullOrBlank()) {
+        val matchingByResName = InitialDataSeed.vocabularyList.find { vocab ->
+            vocab.imageResourceName.equals(qArabic.trim(), ignoreCase = true)
+        }
+        if (matchingByResName != null) {
+            return VisualQuestionTarget(
+                drawableResName = matchingByResName.imageResourceName,
+                categoryName = matchingByResName.category,
+                arabicText = matchingByResName.arabicText,
+                turkishMeaning = matchingByResName.turkishMeaning
+            )
+        }
+    }
+
+    // 2. Match by questionArabic or arabicPartInOption against vocabulary list arabicText
+    val targetArabicCandidate = if (!qArabic.isNullOrBlank()) qArabic else arabicPartInOption
+    if (targetArabicCandidate.isNotBlank()) {
+        val normTargetArabic = stripArabicDiacritics(targetArabicCandidate).trim()
+        val matchingByArabic = InitialDataSeed.vocabularyList.find { vocab ->
+            val normVocabArabic = stripArabicDiacritics(vocab.arabicText).trim()
+            normVocabArabic.equals(normTargetArabic, ignoreCase = true) ||
+            vocab.arabicText.trim().equals(targetArabicCandidate.trim(), ignoreCase = true)
+        }
+        if (matchingByArabic != null) {
+            return VisualQuestionTarget(
+                drawableResName = matchingByArabic.imageResourceName,
+                categoryName = matchingByArabic.category,
+                arabicText = matchingByArabic.arabicText,
+                turkishMeaning = matchingByArabic.turkishMeaning
+            )
+        }
+    }
+
+    // 3. Match by turkishPartInOption or cleanCorrectAnswer against vocabulary list turkishMeaning
+    val targetTurkishCandidate = turkishPartInOption ?: cleanCorrectAnswer
+    if (targetTurkishCandidate.isNotBlank()) {
+        val matchingByTurkish = InitialDataSeed.vocabularyList.find { vocab ->
+            vocab.turkishMeaning.equals(targetTurkishCandidate, ignoreCase = true) ||
+            vocab.turkishMeaning.lowercase().contains(targetTurkishCandidate.lowercase()) ||
+            targetTurkishCandidate.lowercase().contains(vocab.turkishMeaning.lowercase())
+        }
+        if (matchingByTurkish != null) {
+            return VisualQuestionTarget(
+                drawableResName = matchingByTurkish.imageResourceName,
+                categoryName = matchingByTurkish.category,
+                arabicText = matchingByTurkish.arabicText,
+                turkishMeaning = matchingByTurkish.turkishMeaning
+            )
+        }
+    }
+
+    // 4. Match by questionText keywords against vocabulary list
+    val qText = question.questionText
+    val matchingByQText = InitialDataSeed.vocabularyList.find { vocab ->
+        val turkishMeaningClean = vocab.turkishMeaning.lowercase()
+        val parts = turkishMeaningClean.split("/").map { it.trim() }
+        parts.any { part -> part.length > 1 && qText.lowercase().contains(part) }
+    }
+    if (matchingByQText != null) {
+        return VisualQuestionTarget(
+            drawableResName = matchingByQText.imageResourceName,
+            categoryName = matchingByQText.category,
+            arabicText = matchingByQText.arabicText,
+            turkishMeaning = matchingByQText.turkishMeaning
+        )
+    }
+
+    // Fallback if no vocabulary entry matches:
+    val derivedArabic = if (targetArabicCandidate.isNotBlank()) targetArabicCandidate else (question.questionArabic ?: question.optionA)
+    val derivedTurkish = targetTurkishCandidate.ifEmpty { question.explanation }
+    return VisualQuestionTarget(
+        drawableResName = question.questionArabic,
+        categoryName = question.category,
+        arabicText = derivedArabic,
+        turkishMeaning = derivedTurkish
+    )
 }

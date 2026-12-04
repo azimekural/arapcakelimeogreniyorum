@@ -55,7 +55,7 @@ data class DailyQuizUiState(
             val q = currentQuestion ?: return QuestionType.ARABIC_TO_TURKISH
             val category = q.category ?: ""
             return when {
-                category.contains("VISUAL", ignoreCase = true) -> QuestionType.VISUAL_MATCHING
+                category.contains("VISUAL", ignoreCase = true) || q.questionText.contains("Görsel", ignoreCase = true) -> QuestionType.VISUAL_MATCHING
                 category.contains("TURKISH_TO_ARABIC", ignoreCase = true) -> QuestionType.TURKISH_TO_ARABIC
                 category.contains("DIACRITIC", ignoreCase = true) ||
                 category.contains("TRANSLITERATION", ignoreCase = true) -> QuestionType.DIACRITIC_TRANSLITERATION

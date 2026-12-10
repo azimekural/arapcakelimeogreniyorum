@@ -33,6 +33,9 @@ import com.azimut.arapcakelimeogreniyorum.ui.placement.PlacementTestScreen
 import com.azimut.arapcakelimeogreniyorum.ui.placement.PlacementTestViewModel
 import com.azimut.arapcakelimeogreniyorum.ui.quiz.DailyQuizScreen
 import com.azimut.arapcakelimeogreniyorum.ui.quiz.DailyQuizViewModel
+import com.azimut.arapcakelimeogreniyorum.ui.story.StoryDetailScreen
+import com.azimut.arapcakelimeogreniyorum.ui.story.StoryListScreen
+import com.azimut.arapcakelimeogreniyorum.ui.story.StoryViewModel
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ArapcakelimeogreniyorumTheme
 
 class MainActivity : ComponentActivity() {
@@ -91,6 +94,9 @@ fun MainAppContent(repository: ArabicLearningRepository) {
     val flashcardViewModel: FlashcardViewModel = viewModel(
         factory = FlashcardViewModel.Factory(repository)
     )
+    val storyViewModel: StoryViewModel = viewModel(
+        factory = StoryViewModel.Factory(repository)
+    )
     val dailyQuizViewModel: DailyQuizViewModel = viewModel(
         factory = DailyQuizViewModel.Factory(repository)
     )
@@ -123,6 +129,22 @@ fun MainAppContent(repository: ArabicLearningRepository) {
                     viewModel = flashcardViewModel,
                     modifier = contentModifier
                 )
+            }
+            AppBottomTab.STORIES -> {
+                val storyUiState by storyViewModel.uiState.collectAsState()
+                if (storyUiState.selectedStory != null) {
+                    StoryDetailScreen(
+                        viewModel = storyViewModel,
+                        onBack = { storyViewModel.selectStory(null) },
+                        modifier = contentModifier
+                    )
+                } else {
+                    StoryListScreen(
+                        viewModel = storyViewModel,
+                        onStorySelect = { storyId -> storyViewModel.selectStory(storyId) },
+                        modifier = contentModifier
+                    )
+                }
             }
             AppBottomTab.DAILY_QUIZ -> {
                 DailyQuizScreen(

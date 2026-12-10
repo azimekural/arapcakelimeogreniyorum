@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Assessment
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -57,7 +58,6 @@ import com.azimut.arapcakelimeogreniyorum.ui.theme.ArapcakelimeogreniyorumTheme
 import com.azimut.arapcakelimeogreniyorum.ui.theme.EmeraldManuscript
 import com.azimut.arapcakelimeogreniyorum.ui.theme.GoldAccent
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ManuscriptDeepBrown
-import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentCardBg
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentGold
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentGoldDark
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentTextGold
@@ -292,16 +292,31 @@ fun DashboardScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Stories Card
+            QuickAccessCard(
+                title = "Arapça Hikayeler",
+                subtitle = "Harekeli Metin & Okuma",
+                icon = Icons.AutoMirrored.Rounded.LibraryBooks,
+                badgeText = "${state.storiesTotal} Hikaye",
+                onClick = { onNavigateToTab(AppBottomTab.STORIES) },
+                modifier = Modifier.weight(1f)
+            )
+
             // Gamified Daily Quiz Launcher Card
             QuickAccessCard(
                 title = "Günün Testi / Pratik",
-                subtitle = "Oyunlaştırılmış soru seti & can sistemi",
+                subtitle = "Oyunlaştırılmış soru seti",
                 icon = Icons.Rounded.SportsEsports,
                 badgeText = "+XP & Can",
                 onClick = { onNavigateToTab(AppBottomTab.DAILY_QUIZ) },
                 modifier = Modifier.weight(1f)
             )
+        }
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             // Placement Test Section Card
             QuickAccessCard(
                 title = "Seviye Tespit Sınavı",
@@ -309,7 +324,7 @@ fun DashboardScreen(
                 icon = Icons.Rounded.Assessment,
                 badgeText = "Sınav",
                 onClick = { onNavigateToTab(AppBottomTab.PLACEMENT_TEST) },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.fillMaxWidth()
             )
         }
 
@@ -333,7 +348,7 @@ fun DashboardScreen(
                 ) {
                     StatMetricTile(
                         label = "Tamamlanan Testler",
-                        value = "${stats.completedQuizzesCount}",
+                        value = stats.completedQuizzesCount.toString(),
                         icon = Icons.Rounded.SportsEsports,
                         color = EmeraldManuscript,
                         modifier = Modifier.weight(1f)
@@ -362,6 +377,14 @@ fun DashboardScreen(
                     current = state.vocabularyMastered,
                     total = state.vocabularyTotal,
                     color = ParchmentGoldDark
+                )
+
+                // Story Progress
+                ProgressStatRow(
+                    label = "Tamamlanan Hikayeler",
+                    current = state.storiesCompleted,
+                    total = state.storiesTotal,
+                    color = GoldAccent
                 )
             }
         }

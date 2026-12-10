@@ -3,6 +3,7 @@ package com.azimut.arapcakelimeogreniyorum.data.repository
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.AlphabetEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.DiacriticEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.QuizQuestionEntity
+import com.azimut.arapcakelimeogreniyorum.data.local.entity.StoryEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.UserProgressEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.VocabularyEntity
 import kotlinx.coroutines.flow.Flow
@@ -28,6 +29,12 @@ interface ArabicLearningRepository {
     fun searchVocabulary(query: String): Flow<List<VocabularyEntity>>
     suspend fun updateFavoriteStatus(id: Int, isFavorite: Boolean)
     suspend fun updateMasteryLevel(id: Int, masteryLevel: Int)
+
+    // Stories
+    fun getAllStories(): Flow<List<StoryEntity>>
+    fun getStoriesByLevel(level: Int): Flow<List<StoryEntity>>
+    fun getStoryById(id: Int): Flow<StoryEntity?>
+    suspend fun updateStoryProgress(id: Int, isCompleted: Boolean)
 
     // Quiz
     fun getAllQuizQuestions(): Flow<List<QuizQuestionEntity>>

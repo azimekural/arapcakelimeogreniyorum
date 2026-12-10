@@ -16,6 +16,8 @@ data class DashboardUiState(
     val alphabetCompleted: Int = 0,
     val vocabularyTotal: Int = 0,
     val vocabularyMastered: Int = 0,
+    val storiesTotal: Int = 8,
+    val storiesCompleted: Int = 0,
     val userStats: UserProgressStats = UserProgressStats(),
     val isLoading: Boolean = false
 ) {
@@ -33,8 +35,9 @@ class DashboardViewModel(
     val uiState: StateFlow<DashboardUiState> = combine(
         repository.getAllAlphabet(),
         repository.getAllVocabulary(),
+        repository.getAllStories(),
         repository.getAllProgress()
-    ) { alphabetList, vocabularyList, progressList ->
+    ) { alphabetList, vocabularyList, storyList, progressList ->
 
         val alphabetCompletedCount = progressList
             .filter { it.itemType == "ALPHABET" && it.isCompleted }
@@ -43,6 +46,7 @@ class DashboardViewModel(
             .size
 
         val masteredVocabCount = vocabularyList.count { it.masteryLevel >= 3 }
+        val completedStoriesCount = storyList.count { it.isCompleted }
         val calculatedStats = UserProgressCalculator.calculateStats(progressList)
 
         DashboardUiState(
@@ -50,6 +54,8 @@ class DashboardViewModel(
             alphabetCompleted = alphabetCompletedCount,
             vocabularyTotal = vocabularyList.size,
             vocabularyMastered = masteredVocabCount,
+            storiesTotal = storyList.size.ifZero(8),
+            storiesCompleted = completedStoriesCount,
             userStats = calculatedStats,
             isLoading = false
         )

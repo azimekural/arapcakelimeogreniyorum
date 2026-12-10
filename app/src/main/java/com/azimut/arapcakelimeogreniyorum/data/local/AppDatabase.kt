@@ -8,11 +8,13 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.AlphabetDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.DiacriticDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.QuizQuestionDao
+import com.azimut.arapcakelimeogreniyorum.data.local.dao.StoryDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.UserProgressDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.VocabularyDao
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.AlphabetEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.DiacriticEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.QuizQuestionEntity
+import com.azimut.arapcakelimeogreniyorum.data.local.entity.StoryEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.UserProgressEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.VocabularyEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.seed.InitialDataSeed
@@ -29,9 +31,10 @@ import kotlinx.coroutines.sync.withLock
         VocabularyEntity::class,
         QuizQuestionEntity::class,
         UserProgressEntity::class,
+        StoryEntity::class,
     ],
-    version = 1,
-    exportSchema = false
+    version = 2,
+    exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -40,6 +43,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun vocabularyDao(): VocabularyDao
     abstract fun quizQuestionDao(): QuizQuestionDao
     abstract fun userProgressDao(): UserProgressDao
+    abstract fun storyDao(): StoryDao
 
     private val seedMutex = Mutex()
 
@@ -47,31 +51,28 @@ abstract class AppDatabase : RoomDatabase() {
         seedMutex.withLock {
             if (alphabetDao().getCount() == 0) {
                 alphabetDao().insertAll(InitialDataSeed.alphabetList)
-            } else {
-                alphabetDao().insertAll(InitialDataSeed.alphabetList)
             }
             alphabetDao().deleteDuplicates()
 
             if (diacriticDao().getCount() == 0) {
-                diacriticDao().insertAll(InitialDataSeed.diacriticList)
-            } else {
                 diacriticDao().insertAll(InitialDataSeed.diacriticList)
             }
             diacriticDao().deleteDuplicates()
 
             if (vocabularyDao().getCount() == 0) {
                 vocabularyDao().insertAll(InitialDataSeed.vocabularyList)
-            } else {
-                vocabularyDao().insertAll(InitialDataSeed.vocabularyList)
             }
             vocabularyDao().deleteDuplicates()
 
             if (quizQuestionDao().getCount() == 0) {
                 quizQuestionDao().insertAll(InitialDataSeed.quizQuestionList)
-            } else {
-                quizQuestionDao().insertAll(InitialDataSeed.quizQuestionList)
             }
             quizQuestionDao().deleteDuplicates()
+
+            if (storyDao().getCount() == 0) {
+                storyDao().insertAll(InitialDataSeed.storyList)
+            }
+            storyDao().deleteDuplicates()
         }
     }
 
@@ -89,6 +90,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "arabic_learning_db",
                 )
+                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .addCallback(
                         object : Callback() {
                             override fun onCreate(db: SupportSQLiteDatabase) {
@@ -97,7 +99,14 @@ abstract class AppDatabase : RoomDatabase() {
                                     INSTANCE?.ensureSeeded()
                                 }
                             }
-                        }
+
+                            override fun onDestructiveMigration(db: SupportSQLiteDatabase) {
+                                super.onDestructiveMigration(db)
+                                scope.launch(Dispatchers.IO) {
+                                    INSTANCE?.ensureSeeded()
+                                }
+                            }
+                        },
                     )
                     .build()
                 INSTANCE = instance

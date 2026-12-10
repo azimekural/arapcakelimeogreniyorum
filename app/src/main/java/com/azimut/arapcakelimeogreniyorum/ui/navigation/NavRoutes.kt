@@ -1,6 +1,7 @@
 package com.azimut.arapcakelimeogreniyorum.ui.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.LibraryBooks
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Assessment
 import androidx.compose.material.icons.rounded.Home
@@ -23,6 +24,12 @@ sealed interface NavRoute {
     data object Flashcards : NavRoute
 
     @Serializable
+    data object Stories : NavRoute
+
+    @Serializable
+    data class StoryDetail(val storyId: Int) : NavRoute
+
+    @Serializable
     data object DailyQuiz : NavRoute
 
     @Serializable
@@ -40,6 +47,7 @@ enum class AppBottomTab(
     DASHBOARD("Ana Sayfa", NavRoute.Dashboard, Icons.Rounded.Home),
     ALPHABET("Elif-Ba", NavRoute.AlphabetGuide, Icons.AutoMirrored.Rounded.MenuBook),
     FLASHCARDS("Kartlar", NavRoute.Flashcards, Icons.Rounded.Style),
+    STORIES("Hikayeler", NavRoute.Stories, Icons.AutoMirrored.Rounded.LibraryBooks),
     DAILY_QUIZ("Günün Testi", NavRoute.DailyQuiz, Icons.Rounded.SportsEsports),
     PLACEMENT_TEST("Seviye Testi", NavRoute.PlacementTest, Icons.Rounded.Assessment)
 }

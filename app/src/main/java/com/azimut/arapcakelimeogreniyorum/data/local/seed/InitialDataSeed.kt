@@ -3,6 +3,7 @@ package com.azimut.arapcakelimeogreniyorum.data.local.seed
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.AlphabetEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.DiacriticEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.QuizQuestionEntity
+import com.azimut.arapcakelimeogreniyorum.data.local.entity.StoryEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.VocabularyEntity
 
 /**
@@ -4636,6 +4637,110 @@ object InitialDataSeed {
             optionD = "Maṭ'am",
             correctOptionIndex = 1,
             explanation = "'صَيْدَلِيَّة' kelimesi 'Ṣaydaliyyah' (Eczane) şeklinde okunur."
+        )
+    )
+
+    val storyList = listOf(
+        // Level 1: Başlangıç
+        StoryEntity(
+            id = 1,
+            titleArabic = "الْأَرْنَبُ وَالسَّلَحْفَاةُ",
+            titleTurkish = "Tavşan ile Kaplumbağa",
+            level = 1,
+            category = "Fabl & Masal",
+            contentArabic = "فِي يَوْمٍ مِنَ الْأَيَّامِ، كَانَ الْأَرْنَبُ يَفْتَخِرُ بِسُرْعَتِهِ أَمَامَ الْحَيَوَانَاتِ.\nقَالَ لِلْسَّلَحْفَاةِ: أَنْتِ بَطِيئَةٌ جِدًّا!\nقَالَتِ السَّلَحْفَاةُ: دَعْنَا نَتَسَابَقُ، وَسَنَرَى مَنْ يَفُوزُ.\nبَدَأَ السِّبَاقُ، فَأَسْرَعَ الْأَرْنَبُ وَنَامَ تَحْتَ الشَّجَرَةِ لِأَنَّهُ وَاثِقٌ مِنَ الْفَوْزِ.\nأَمَّا السَّلَحْفَاةُ، فَمَشَتْ بِصَبْرٍ وَدُونِ تَوَقُّفٍ حَتَّى وَصَلَتْ إِلَى النِّهَايَةِ.\nعِنْدَمَا اسْتَيْقَظَ الْأَرْنَبُ، وَجَدَ السَّلَحْفَاةَ قَدْ فَازَتْ بِالسِّبَاقِ.",
+            contentTransliteration = "Fi yewmin minel-eyyâmi, kânel-ernebu yeftekhiru bi-sur'atihî emâmel-hayawânât.\nKâle lis-sulahfâti: enti batîetun cidden!\nKâletis-sulahfâtu: da'nâ netesâbaku, ve senerâ men yefûzu.\nBedees-sibâku, fe-esra'al-ernebu ve nâme tahteş-şecerati li-ennehû vâsiku minel-fevzi.\nEmmâs-sulahfâtu, fe-meşet bi-sabrin ve dûni tevakkufin hattâ vasalet ilel-nihâyeti.\n'İndemesteykaza-lernebu, vecedes-sulahfâte kad fâzet bis-sibâki.",
+            contentTurkish = "Günlerden bir gün, tavşan hayvanların önünde hızıyla övünüyordu.\nKaplumbağaya şöyle dedi: Sen çok yavaşsın!\nKaplumbağa dedi ki: Hadi yarışalım, kimin kazanacağını görelim.\nYarış başladı, tavşan hızlandı ve kazanacağından emin olduğu için bir ağacın altında uyudu.\nKaplumbağa ise sabırla ve hiç durmadan yürüyerek bitiş çizgisine ulaştı.\nTavşan uyandığında, kaplumbağanın yarışı kazandığını gördü.",
+            keyVocabulary = "الْأَرْنَبُ: Tavşan, السَّلَحْفَاةُ: Kaplumbağa, السِّبَاقُ: Yarış, سُرْعَةٌ: Hız, الشَّجَرَةُ: Ağaç, الْفَوْزُ: Zafer/Kazanma, الصَّبْرُ: Sabır",
+            iconResName = "ic_story_rabbit"
+        ),
+        StoryEntity(
+            id = 2,
+            titleArabic = "يَوْمٌ فِي الْمَدْرَسَةِ",
+            titleTurkish = "Okulda Bir Gün",
+            level = 1,
+            category = "Günlük Yaşam",
+            contentArabic = "يَسْتَيْقِظُ أَحْمَدُ فِي الصَّبَاحِ الْبَاكِرِ بِشَشَاطٍ.\nيَتَنَاوَلُ فُطُورَهُ مَعَ عَائِلَتِهِ ثُمَّ يَحْمِلُ حَقِيبَتَهُ الْمَدْرَسِيَّةَ.\nيَذْهَبُ إِلَى الْمَدْرَسَةِ بِالْحَافِلَةِ وَيَلْتَقِي بِأَصْدِقَائِهِ.\nفِي الصَّفِّ، يَسْتَمِعُ أَحْمَدُ إِلَى الْمُعَلِّمِ بِاهْتِمَامٍ وَيَكْتُبُ الدُّرُوسَ.\nفِي الْاسْتِرَاحَةِ، يَلْعَبُ كُرَةَ الْقَدَمِ فِي السَّاحَةِ مَعَ أَبْنَاءِ صَفِّهِ.\nيَعُودُ إِلَى الْبَيْتِ مَسْرُورًا بَعْدَ يَوْمٍ حَافِلٍ بِالْعِلْمِ.",
+            contentTransliteration = "Yesteykizu Ahmedu fis-sabâhil-bâkiri bi-neşâtin.\nYetenâvelu futûrahû me'a 'âiletihî summe yahmilu hakîbatehul-medresiyyete.\nYezhebu ilel-medreseti bil-hâfleti ve yeltekî bi-esdikâihî.\nFis-saffi, yestemi'u Ahmedu ilel-mu'allimi bi-htimâmin ve yektubud-durûse.\nFil-istirâhati, yel'abu kuratel-kadami fis-sâhati me'a ebnâi saffihî.\nYe'ûdu ilel-beyti mesrûran ba'de yewmin hâfilin bil-'ilmi.",
+            contentTurkish = "Ahmet sabah erkenden neşeyle uyanır.\nAilesiyle kahvaltısını yapar sonra okul çantasını taşır.\nOkula otobüsle gider ve arkadaşlarıyla buluşur.\nSınıfta Ahmet öğretmeni dikkatle dinler ve dersleri yazar.\nTeneffüste bahçede sınıf arkadaşlarıyla futbol oynar.\nİlim dolu bir günün ardından eve mutlu bir şekilde döner.",
+            keyVocabulary = "يَسْتَيْقِظُ: Uyanır, الْحَقِيبَةُ: Çanta, الْمُعَلِّمُ: Öğretmen, الدُّرُوسُ: Dersler, كُرَةُ الْقَدَمِ: Futbol, الْاسْتِرَاحَةُ: Teneffüs, الْمَدْرَسَةُ: Okul",
+            iconResName = "ic_story_school"
+        ),
+        StoryEntity(
+            id = 3,
+            titleArabic = "فِي السُّوقِ",
+            titleTurkish = "Pazarda / Markette",
+            level = 1,
+            category = "Alışveriş",
+            contentArabic = "ذَهَبَتْ مَرْيَمُ مَعَ أُمِّهَا إِلَى السُّوقِ الْكَبِيرِ.\nكَانَ السُّوقُ مَلِيئًا بِالْفَوَاكِهِ وَالْخَضْرَاوَاتِ الطَّازَجَةِ.\nاشْتَرَتِ الْأُمُّ التُّفَّاحَ، وَالْبُرْتُقَالَ، وَالْمَوْزَ، وَالطَّمَاطِمَ.\nسَأَلَتْ مَرْيَمُ الْبَائِعَ: كَمْ سِعْرُ كِيلُو التُّفَّاحِ؟\nأَجَابَ الْبَائِعُ بٱبْتِسَامَةٍ: خَمْسَةُ دَرَاهِمَ يَا صَغِيرَتِي.\nشَكَرَتْ مَرْيَمُ الْبَائِعَ وَعَادَتْ مَعَ أُمِّهَا مَسْرُورَةً.",
+            contentTransliteration = "Zehebet Meryemu me'a ummihâ iles-sûkil-kebîri.\nKânes-sûku melîen bil-fewâkihi vel-khadravâtit-tâziceti.\nİşteretil-ummut-tuffâha, vel-burtukâla, vel-mewze, vet-tamâtima.\nSeelet Meryemul-bâi'a: kem si'ru kîlut-tuffâhi?\nEcâbel-bâi'u bibtisâmetin: khamsetu derâhime yâ sagîretî.\nŞekerat Meryemul-bâi'a ve 'âdet me'a ummihâ mesrûreten.",
+            contentTurkish = "Meryem annesiyle birlikte büyük pazara gitti.\nPazar taze meyveler ve sebzelerle doluydu.\nAnne elma, portakal, muz ve domates satın aldı.\nMeryem satıcıya sordu: Bir kilo elmanın fiyatı ne kadar?\nSatıcı gülümseyerek cevap verdi: Beş dirhem küçük kızım.\nMeryem satıcıya teşekkür etti ve annesiyle mutlu bir şekilde döndü.",
+            keyVocabulary = "السُّوقُ: Pazar/Market, الْفَوَاكِهُ: Meyveler, الْخَضْرَاوَاتُ: Sebzeler, الْبَائِعُ: Satıcı, السِّعْرُ: Fiyat, التُّفَّاحُ: Elma, طَازَجَةٌ: Taze",
+            iconResName = "ic_story_market"
+        ),
+
+        // Level 2: Orta
+        StoryEntity(
+            id = 4,
+            titleArabic = "الْوَلَدُ الأَمِينُ",
+            titleTurkish = "Dürüst Çocuk",
+            level = 2,
+            category = "Ahlak & Değerler",
+            contentArabic = "كَانَ كَرِيمٌ يَمْشِي فِي الشَّارِعِ فَوَجَدَ مَحْفَظَةً مَلِيئَةً بِالْمَالِ.\nلَمْ يَأْخُذْ كَرِيمٌ الْمَالَ، بَلْ بَحَثَ عَنْ صَاحِبِ الْمَحْفَظَةِ.\nوَجَدَ رَجُلاً مُسِنًّا يَبْحَثُ عَنْ مَحْفَظَتِهِ وَهُوَ حَزِينٌ.\nسَلَّمَهُ كَرِيمٌ الْمَحْفَظَةَ، فَفَرِحَ الرَّجُلُ كَثِيرًا وَشَكَرَهُ.\nأَرَادَ الرَّجُلُ أَنْ يُعْطِيَهُ مَكَافَأَةً، لَكِنَّ كَرِيمًا رَفَضَ بِأَدَبٍ.\nقَالَ كَرِيمٌ: الْأَمَانَةُ وَاجِبٌ عَلَيْنَا جَمِيعًا.",
+            contentTransliteration = "Kâne Kerîmun yemşî fiş-şâri'i fe-wecede mahfazaten melîeten bil-mâli.\nLem ye'khuz Kerîmunil-mâla, bel behasa 'an sâhibil-mahfazati.\nWecede raculen musinnen yebhasu 'an mahfazatihî ve huve hazînun.\nSellemehû Kerîmunil-mahfazata, fe-ferihar-raculu kesîran ve şekerahû.\nErâder-raculu en yu'tiyehû mekâfeeten, lâkinne Kerîmen rafada bi-edebin.\nKâle Kerîmun: El-emânetu vâcibun 'aleynâ cemî'an.",
+            contentTurkish = "Kerim yolda yürürken para dolu bir cüzdan buldu.\nKerim parayı almadı, aksine cüzdanın sahibini aradı.\nCüzdanını arayan üzgün ve yaşlı bir adam gördü.\nKerim cüzdanı ona teslim etti, adam çok sevindi ve ona teşekkür etti.\nAdam ona bir ödül vermek istedi fakat Kerim nezaketle reddetti.\nKerim dedi ki: Dürüstlük/Emanet hepimizin üzerine bir görevdir.",
+            keyVocabulary = "الْمَحْفَظَةُ: Cüzdan, الْأَمَانَةُ: Dürüstlük/Emanet, الشَّارِعُ: Sokak/Cadde, مُسِنٌّ: Yaşlı, مَكَافَأَةٌ: Ödül, الْوَاجِبُ: Görev/Ödev, حَزِينٌ: Üzgün",
+            iconResName = "ic_story_honest"
+        ),
+        StoryEntity(
+            id = 5,
+            titleArabic = "جُحَا وَحِمَارُهُ",
+            titleTurkish = "Nasreddin Hoca ve Eşeği",
+            level = 2,
+            category = "Mizah & Hikmet",
+            contentArabic = "كَانَ جُحَا يَمْشِي مَعَ ابْنِهِ وَحِمَارِهِمَا إِلَى الْمَدِينَةِ.\nرَكِبَ جُحَا الْحِمَارَ وَمَشَى ابْنُهُ، فَقَالَ النَّاسُ: حَاكِمٌ قَاسٍ يَرْكَبُ وَيَتْرُكُ طِفْلَهُ!\nفَنَزَلَ جُحَا وَرَكِبَ الابْنُ، فَقَالَ النَّاسُ: وَلَدٌ عاقٌ يَرْكَبُ وَيَتْرُكُ أَبَاهُ الْعَجُوزَ!\nفَرَكِبَا مَعًا عَلَى الْحِمَارِ، فَقَالَ النَّاسُ: لا رَحْمَةَ لَدَيْهِمَا يُرْهِقَانِ الْحَيَوَانَ!\nأَخِيرًا، حَمَلا الْحِمَارَ عَلَى أَكْتَافِهِمَا، فَضَحِكَ النَّاسُ عَلَيْهِمَا.\nقَالَ جُحَا: إِرْضَاءُ النَّاسِ غَايَةٌ لا تُدْرَكُ.",
+            contentTransliteration = "Kâne Cuhâ yemşî me'abnihî ve himârihimâ ilel-medîneti.\nRakebe Cuhâl-himâra ve meşebnuhû, fe-kâlen-nâsu: hâkimun kâsin yarkabu ve yetruku tiflehû!\nFe-nezele Cuhâ ve rakibebnu, fe-kâlen-nâsu: veledun 'âkkun yarkabu ve yetruku ebâhul-'acûze!\nFe-rakibâ me'an 'alel-himâri, fe-kâlen-nâsu: lâ rahmete ledeyhimâ yurhikânil-hayavâne!\nEkhîran, hamelâl-himâra 'alâ ektâfihimâ, fe-dahiken-nâsu 'aleyhimâ.\nKâle Cuhâ: İrdâun-nâsi gâyetun lâ tudraku.",
+            contentTurkish = "Nasreddin Hoca oğlu ve eşeğiyle birlikte şehre gidiyordu.\nHoca eşeğe bindi, oğlu yürüdü. İnsanlar dedi ki: Zalim adam kendisi biniyor, çocuğunu yürütüyor!\nHoca indi ve oğlu bindi. İnsanlar dedi ki: Hayırsız evlat kendisi biniyor, yaşlı babasını yürütüyor!\nİkisi birden eşeğe bindiler. İnsanlar dedi ki: Hiç acımaları yok, hayvana eziyet ediyorlar!\nSonunda eşeği omuzlarında taşıdılar, insanlar onlara güldü.\nHoca dedi ki: İnsanları memnun etmek asla ulaşılamaz bir hedeftir.",
+            keyVocabulary = "الْحِمَارُ: Eşek, إِرْضَاءٌ: Memnun etmek, غَايَةٌ: Hedef/Gaye, النَّاسُ: İnsanlar, رَحْمَةٌ: Merhamet, الْعَجُوزُ: Yaşlı",
+            iconResName = "ic_story_donkey"
+        ),
+        StoryEntity(
+            id = 6,
+            titleArabic = "الْعُصْفُورُ الصَّغِيرُ",
+            titleTurkish = "Küçük Kuş ve Yuvası",
+            level = 2,
+            category = "Doğa & Sevgi",
+            contentArabic = "سَقَطَ عُصْفُورٌ صَغِيرٌ مِنَ الْعُشِّ عَلَى الْأَرْضِ فِي يَوْمٍ عَاصِفٍ.\nلَمْ يَكُنِ الْعُصْفُورُ يَسْتَطِيعُ الطَّيَرَانَ لِأَنَّ جَنَاحَيْهِ صَغِيرَانِ.\nرَآهُ عُمَرُ الصَّغِيرُ، فَاقْتَرَبَ مِنْهُ بِرِفْقٍ وَحَمَلَهُ بَيْنَ يَدَيْهِ.\nعَالَجَ عُمَرُ جَنَاحَ الْعُصْفُورِ وَأَطْعَمَهُ الْحُبُوبَ وَالْمَاءَ.\nبَعْدَ أَيَّامٍ، قَوِيَ الْعُصْفُورُ وَطَارَ فِي السَّمَاءِ مَسْرُورًا.\nفَرِحَ عُمَرُ لِأَنَّهُ سَاعَدَ كَائِنًا ضَعِيفًا.",
+            contentTransliteration = "Sakata 'usfûrun sagîrun minel-'uşşi 'alel-ardi fî yewmin 'âsifin.\nLem yekunil-'usfûru yestatî'ut-tayarâne li-enne cenâhayhi sagîrâni.\nReâhu 'Umarus-sagîru, fekterabe minhu bi-rifkin ve hamelehû beyne yedeyhi.\n'Âlece 'Umaru cenâhal-'usfûri ve et'amehul-hubûbe vel-mâe.\nBa'de eyyâmin, kaviye-l'usfûru ve târa fis-semâi mesrûran.\nFeriha 'Umaru li-ennehû sâ'ade kâinen da'îfan.",
+            contentTurkish = "Fırtınalı bir günde küçük bir kuş yuvadan yere düştü.\nKuş uçamıyordu çünkü kanatları küçüktü.\nKüçük Ömer onu gördü, nazikçe yaklaştı ve ellerinin arasına aldı.\nÖmer kuşun kanadını tedavi etti, ona yem ve su verdi.\nBirkaç gün sonra kuş güçlendi ve gökyüzünde neşeyle uçtu.\nÖmer zayıf bir canlıya yardım ettiği için çok mutlu oldu.",
+            keyVocabulary = "الْعُصْفُورُ: Kuş, الْعُشُّ: Yuva, الْجَنَاحُ: Kanat, الطَّيَرَانُ: Uçmak, الرِّفْقُ: Nezaket/Şefkat, السَّمَاءُ: Gökyüzü",
+            iconResName = "ic_story_bird"
+        ),
+
+        // Level 3: İleri
+        StoryEntity(
+            id = 7,
+            titleArabic = "الصَّدِيقُ عِنْدَ الضِّيقِ",
+            titleTurkish = "Dost Kara Günde Belli Olur",
+            level = 3,
+            category = "Dostluk & Sadakat",
+            contentArabic = "كَانَ سَلِيمٌ وَتَامِرٌ صَدِيقَيْنِ مُخْلِصَيْنِ يُسَافِرَانِ مَعًا فِي الْغَابَةِ.\nفَجْأَةً، ظَهَرَ دُبٌّ كَبِيرٌ وَغَاضِبٌ مِنْ بَيْنِ الْأَشْجَارِ.\nرَكَضَ تَامِرٌ سَرِيعًا وَتَسَلَّقَ شَجَرَةً عَالِيَةً دُونَ أَنْ يُسَاعِدَ سَلِيمًا.\nأَمَّا سَلِيمٌ، فَلَمْ يَسْتَطِعِ التَّسَلُّقَ، فَنَامَ عَلَى الْأَرْضِ وَتَظَاهَرَ بِالْمَوْتِ.\nاقْتَرَبَ الدُّبُّ مِنْ سَلِيمٍ، وَشَمَّهُ ثُمَّ تَرَكَهُ وَرَحَلَ، لِأَنَّ الدُّبَّ لَا يَأْكُلُ الْمَوْتَى.\nنَزَلَ تَامِرٌ وَسَأَلَ: مَاذَا قَالَ لَكَ الدُّبُّ؟\nأَجَابَ سَلِيمٌ: قَالَ لِي: لَا تُسَافِرْ مَعَ صَدِيقٍ يَتْرُكُكَ عِنْدَ الْخَطَرِ!",
+            contentTransliteration = "Kâne Selîmun ve Tâmirun sadîkayni mukhlisayni yusâfirâni me'an fil-gâbati.\nFec'aten, zahara dubbun kebîrun ve gâdibun min beynil-eşcâri.\nRakeda Tâmirun sarî'an ve teselleka şeceraten 'âliyeten dûni en yusâ'ide Selîmen.\nEmmâ Selîmun, fe-lem yestati'it-teselluka, fe-nâme 'alel-ardi ve tezâhera bil-mewti.\nİkterabed-dubbu min Selîmin, ve şemmehû summe terakehû ve rahele, li-enned-dubba lâ ye'kulul-mewtâ.\nNezele Tâmirun ve seele: Mâzâ kâle leked-dubbu?\nEcâbe Selîmun: Kâle lî: Lâ tusâfir me'a sadîkin yetrukuke 'indel-khatari!",
+            contentTurkish = "Selim ve Tamer ormanda birlikte yolculuk eden iki samimi dosttu.\nAniden, ağaçların arasından büyük ve öfkeli bir ayı çıktı.\nTamer hızla koştu ve Selim'e yardım etmeden yüksek bir ağaca tırmandı.\nSelim ise tırmanamadı, yere yattı ve ölmüş numarası yaptı.\nAyı Selim'e yaklaştı, onu kokladı, sonra bırakıp gitti; çünkü ayı ölüleri yemez.\nTamer indi ve sordu: Ayı sana ne söyledi?\nSelim cevap verdi: Bana dedi ki: Tehlike anında seni terk eden bir arkadaşla yolculuk etme!",
+            keyVocabulary = "الصَّدِيقُ: Dost/Arkadaş, الْغَابَةُ: Orman, الدُّبُّ: Ayı, التَّسَلُّقُ: Tırmanmak, الْمَوْتُ: Ölüm, الْخَطَرُ: Tehlike, الصَّدَاقَةُ: Dostluk",
+            iconResName = "ic_story_friendship"
+        ),
+        StoryEntity(
+            id = 8,
+            titleArabic = "حِكْمَةُ الشَّيْخِ",
+            titleTurkish = "İhtiyarın Hikmeti",
+            level = 3,
+            category = "Felsefe & Hikmet",
+            contentArabic = "اشْتَكَى شَابٌّ إِلَى حَكِيمٍ عَنْ كَثْرَةِ الْهُمُومِ وَالْمَشَاكِلِ فِي حَيَاتِهِ.\nأَخَذَ الْحَكِيمُ حَفْنَةً مِنَ الْمِلْحِ وَوَضَعَهَا فِي كَأْسِ مَاءٍ، وَقَالَ لِلشَّابِّ: اشْرَبْ!\nقَالَ الشَّابُّ: طَعْمُهُ مُرٌّ وَمَالِحٌ جِدًّا!\nثُمَّ أَخَذَ الْحَكِيمُ حَفْنَةً أُخْرَى وَأَلْقَاهَا فِي الْبُحَيْرَةِ، وَقَالَ: اشْرَبْ مِنَ الْبُحَيْرَةِ!\nقَالَ الشَّابُّ: مَاؤُهَا عَذْبٌ وَلَذِيذٌ!\nقَالَ الْحَكِيمُ: أَلَمُ الْحَيَاةِ كَالْمِلْحِ، لَكِنَّ مِقْدَارَهُ يَعْتَمِدُ عَلَى حَجْمِ الْإِنَاءِ الَّذِي تَضَعُهُ فِيهِ.",
+            contentTransliteration = "İştekâ şâbbun ile hakîmin 'an kesretil-humûmi vel-meşâkili fî hayâtihî.\nEkhezel-hakîmu hafneten minel-milhi ve vedâ'ahâ fî ke'si mâin, ve kâle liş-şâbbi: İşrab!\nKâleş-şâbbu: Ta'muhû murrun ve mâlihun cidden!\nSumme ekhezel-hakîmu hafneten ukhrâ ve elkâhâ fil-buhayrati, ve kâle: İşrab minel-buhayrati!\nKâleş-şâbbu: Mâuhâ 'azbun ve lazîzun!\nKâlel-hakîmu: Elemul-hayâti kel-milhi, lâkinne mikdârahû ya'temidu 'alâ hacmil-inâillazî tedâ'uhû fîhi.",
+            contentTurkish = "Bir genç, hayatındaki dert ve sorunların çokluğundan bilge bir adama yakındı.\nBilge adam bir avuç tuz aldı ve bir bardak suya koyup gence dedi ki: İç!\nGenç dedi ki: Tadı çok acı ve tuzlu!\nSonra bilge adam başka bir avuç tuz aldı ve göle attı, dedi ki: Gölden iç!\nGenç dedi ki: Suyu tatlı ve lezzetli!\nBilge adam dedi ki: Hayatın acısı tuz gibidir, ancak onun tesiri onu içine koyduğun kabın büyüklüğüne bağlıdır.",
+            keyVocabulary = "الْحِكْمَةُ: Hikmet, الْحَكِيمُ: Bilge, الْهُمُومُ: Dertler/Tasalar, الْمِلْحُ: Tuz, الْبُحَيْرَةُ: Göl, الْإِنَاءُ: Kap/Cevher",
+            iconResName = "ic_story_wisdom"
         )
     )
 }

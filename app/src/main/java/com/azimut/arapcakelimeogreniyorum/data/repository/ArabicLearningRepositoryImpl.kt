@@ -4,11 +4,13 @@ import com.azimut.arapcakelimeogreniyorum.data.local.AppDatabase
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.AlphabetDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.DiacriticDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.QuizQuestionDao
+import com.azimut.arapcakelimeogreniyorum.data.local.dao.StoryDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.UserProgressDao
 import com.azimut.arapcakelimeogreniyorum.data.local.dao.VocabularyDao
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.AlphabetEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.DiacriticEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.QuizQuestionEntity
+import com.azimut.arapcakelimeogreniyorum.data.local.entity.StoryEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.UserProgressEntity
 import com.azimut.arapcakelimeogreniyorum.data.local.entity.VocabularyEntity
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +25,7 @@ class ArabicLearningRepositoryImpl(
     private val vocabularyDao: VocabularyDao = database.vocabularyDao(),
     private val quizQuestionDao: QuizQuestionDao = database.quizQuestionDao(),
     private val userProgressDao: UserProgressDao = database.userProgressDao(),
+    private val storyDao: StoryDao = database.storyDao(),
 ) : ArabicLearningRepository {
 
     override fun getAllAlphabet(): Flow<List<AlphabetEntity>> =
@@ -61,6 +64,19 @@ class ArabicLearningRepositoryImpl(
 
     override suspend fun updateMasteryLevel(id: Int, masteryLevel: Int) {
         vocabularyDao.updateMasteryLevel(id, masteryLevel)
+    }
+
+    override fun getAllStories(): Flow<List<StoryEntity>> =
+        storyDao.getAllStories()
+
+    override fun getStoriesByLevel(level: Int): Flow<List<StoryEntity>> =
+        storyDao.getStoriesByLevel(level)
+
+    override fun getStoryById(id: Int): Flow<StoryEntity?> =
+        storyDao.getStoryById(id)
+
+    override suspend fun updateStoryProgress(id: Int, isCompleted: Boolean) {
+        storyDao.updateStoryProgress(id, isCompleted)
     }
 
     override fun getAllQuizQuestions(): Flow<List<QuizQuestionEntity>> =

@@ -159,7 +159,14 @@ class FlashcardViewModel(
             "Gündelik İhtiyaçlar & Temizlik",
             "Yaşlar & Kişisel Bilgiler",
             "Dini & İbadet Terimleri",
-            "Hayvanlar"
+            "Hayvanlar",
+            "Vücudumuz & Sağlık",
+            "Mekanlar & Tesisler",
+            "Mutfak & Yiyecekler",
+            "Giysiler & Kıyafetler",
+            "Doğa & Coğrafya",
+            "Sık Kullanılan Fiiller",
+            "Mevsimler"
         )
     }
 }

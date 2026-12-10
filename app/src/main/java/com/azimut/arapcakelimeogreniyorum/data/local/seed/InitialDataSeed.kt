@@ -3204,6 +3204,630 @@ object InitialDataSeed {
             difficultyLevel = 1,
             imageResourceName = "animal_cow",
             audioResourceName = "audio_baqarah"
+        ),
+
+        // 21. Vücudumuz & Sağlık (Body & Health)
+        VocabularyEntity(
+            id = 258,
+            arabicText = "رَأْس",
+            turkishMeaning = "Baş / Kafa",
+            transliteration = "Ra's",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_head",
+            audioResourceName = "audio_ras"
+        ),
+        VocabularyEntity(
+            id = 259,
+            arabicText = "عَيْن",
+            turkishMeaning = "Göz",
+            transliteration = "'Ayn",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_eye",
+            audioResourceName = "audio_ayn"
+        ),
+        VocabularyEntity(
+            id = 260,
+            arabicText = "أُذُن",
+            turkishMeaning = "Kulak",
+            transliteration = "Udhun",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_ear",
+            audioResourceName = "audio_udhun"
+        ),
+        VocabularyEntity(
+            id = 261,
+            arabicText = "أَنْف",
+            turkishMeaning = "Burun",
+            transliteration = "Anf",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_nose",
+            audioResourceName = "audio_anf"
+        ),
+        VocabularyEntity(
+            id = 262,
+            arabicText = "فَم",
+            turkishMeaning = "Ağız",
+            transliteration = "Fam",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_mouth",
+            audioResourceName = "audio_fam"
+        ),
+        VocabularyEntity(
+            id = 263,
+            arabicText = "يَد",
+            turkishMeaning = "El",
+            transliteration = "Yad",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_hand",
+            audioResourceName = "audio_yad"
+        ),
+        VocabularyEntity(
+            id = 264,
+            arabicText = "رِجْل",
+            turkishMeaning = "Ayak",
+            transliteration = "Rijl",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_foot",
+            audioResourceName = "audio_rijl"
+        ),
+        VocabularyEntity(
+            id = 265,
+            arabicText = "قَلْب",
+            turkishMeaning = "Kalp",
+            transliteration = "Qalb",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_heart",
+            audioResourceName = "audio_qalb"
+        ),
+        VocabularyEntity(
+            id = 266,
+            arabicText = "أَلَم",
+            turkishMeaning = "Ağrı",
+            transliteration = "Alam",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_pain",
+            audioResourceName = "audio_alam"
+        ),
+        VocabularyEntity(
+            id = 267,
+            arabicText = "دَوَاء",
+            turkishMeaning = "İlaç",
+            transliteration = "Dawā'",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_medicine",
+            audioResourceName = "audio_dawa"
+        ),
+        VocabularyEntity(
+            id = 268,
+            arabicText = "شِفَاء",
+            turkishMeaning = "Şifa",
+            transliteration = "Shifā'",
+            category = "Vücudumuz & Sağlık",
+            difficultyLevel = 1,
+            imageResourceName = "body_healing",
+            audioResourceName = "audio_shifa"
+        ),
+
+        // 22. Mekanlar & Tesisler (Places & Facilities)
+        VocabularyEntity(
+            id = 269,
+            arabicText = "مُسْتَشْفَى",
+            turkishMeaning = "Hastane",
+            transliteration = "Mustashfā",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_hospital",
+            audioResourceName = "audio_mustashfa"
+        ),
+        VocabularyEntity(
+            id = 270,
+            arabicText = "صَيْدَلِيَّة",
+            turkishMeaning = "Eczane",
+            transliteration = "Ṣaydaliyyah",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_pharmacy",
+            audioResourceName = "audio_saydaliyyah"
+        ),
+        VocabularyEntity(
+            id = 271,
+            arabicText = "بَنْك / مَصْرِف",
+            turkishMeaning = "Banka",
+            transliteration = "Bank / Maṣrif",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_bank",
+            audioResourceName = "audio_bank"
+        ),
+        VocabularyEntity(
+            id = 272,
+            arabicText = "مَطْعَم",
+            turkishMeaning = "Restoran",
+            transliteration = "Maṭ'am",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_restaurant",
+            audioResourceName = "audio_matam"
+        ),
+        VocabularyEntity(
+            id = 273,
+            arabicText = "فُنْدُق",
+            turkishMeaning = "Otel",
+            transliteration = "Funduq",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_hotel",
+            audioResourceName = "audio_funduq_place"
+        ),
+        VocabularyEntity(
+            id = 274,
+            arabicText = "مَطَار",
+            turkishMeaning = "Havalimanı",
+            transliteration = "Maṭār",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_airport",
+            audioResourceName = "audio_matar_place"
+        ),
+        VocabularyEntity(
+            id = 275,
+            arabicText = "مَكْتَبَة",
+            turkishMeaning = "Kütüphane",
+            transliteration = "Maktabah",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_library",
+            audioResourceName = "audio_maktabah"
+        ),
+        VocabularyEntity(
+            id = 276,
+            arabicText = "سُوق",
+            turkishMeaning = "Çarşı / Pazar",
+            transliteration = "Sūq",
+            category = "Mekanlar & Tesisler",
+            difficultyLevel = 1,
+            imageResourceName = "place_bazaar",
+            audioResourceName = "audio_suq_place"
+        ),
+
+        // 23. Mutfak & Yiyecekler (Food & Drinks)
+        VocabularyEntity(
+            id = 277,
+            arabicText = "تُفَّاح",
+            turkishMeaning = "Elma",
+            transliteration = "Tuffāḥ",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_apple",
+            audioResourceName = "audio_tuffah"
+        ),
+        VocabularyEntity(
+            id = 278,
+            arabicText = "مَوْز",
+            turkishMeaning = "Muz",
+            transliteration = "Mawz",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_banana",
+            audioResourceName = "audio_mawz"
+        ),
+        VocabularyEntity(
+            id = 279,
+            arabicText = "بُرْتُقَال",
+            turkishMeaning = "Portakal",
+            transliteration = "Burtuqāl",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_orange",
+            audioResourceName = "audio_burtuqal"
+        ),
+        VocabularyEntity(
+            id = 280,
+            arabicText = "عِنَب",
+            turkishMeaning = "Üzüm",
+            transliteration = "'Inab",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_grape",
+            audioResourceName = "audio_inab"
+        ),
+        VocabularyEntity(
+            id = 281,
+            arabicText = "تَمْر",
+            turkishMeaning = "Hurma",
+            transliteration = "Tamr",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_date",
+            audioResourceName = "audio_tamr"
+        ),
+        VocabularyEntity(
+            id = 282,
+            arabicText = "لَحْم",
+            turkishMeaning = "Et",
+            transliteration = "Laḥm",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_meat",
+            audioResourceName = "audio_lahm"
+        ),
+        VocabularyEntity(
+            id = 283,
+            arabicText = "دَجَاج",
+            turkishMeaning = "Tavuk",
+            transliteration = "Dajāj",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_chicken",
+            audioResourceName = "audio_dajaj"
+        ),
+        VocabularyEntity(
+            id = 284,
+            arabicText = "أَرُزّ",
+            turkishMeaning = "Pirinç / Pilav",
+            transliteration = "Aruzz",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_rice",
+            audioResourceName = "audio_aruzz"
+        ),
+        VocabularyEntity(
+            id = 285,
+            arabicText = "جُبْن",
+            turkishMeaning = "Peynir",
+            transliteration = "Jubn",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_cheese",
+            audioResourceName = "audio_jubn"
+        ),
+        VocabularyEntity(
+            id = 286,
+            arabicText = "حَلِيب",
+            turkishMeaning = "Süt",
+            transliteration = "Ḥalīb",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_milk",
+            audioResourceName = "audio_halib"
+        ),
+        VocabularyEntity(
+            id = 287,
+            arabicText = "حَسَاء",
+            turkishMeaning = "Çorba",
+            transliteration = "Ḥasā'",
+            category = "Mutfak & Yiyecekler",
+            difficultyLevel = 1,
+            imageResourceName = "food_soup",
+            audioResourceName = "audio_hasa"
+        ),
+
+        // 24. Giysiler & Kıyafetler (Clothes & Apparel)
+        VocabularyEntity(
+            id = 288,
+            arabicText = "مَلابِس",
+            turkishMeaning = "Elbise",
+            transliteration = "Malābis",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_dress",
+            audioResourceName = "audio_malabis"
+        ),
+        VocabularyEntity(
+            id = 289,
+            arabicText = "قَمِيص",
+            turkishMeaning = "Gömlek",
+            transliteration = "Qamīṣ",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_shirt",
+            audioResourceName = "audio_qamis"
+        ),
+        VocabularyEntity(
+            id = 290,
+            arabicText = "بَنْطَلُون",
+            turkishMeaning = "Pantolon",
+            transliteration = "Banṭalūn",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_pants",
+            audioResourceName = "audio_bantalun"
+        ),
+        VocabularyEntity(
+            id = 291,
+            arabicText = "حِذَاء",
+            turkishMeaning = "Ayakkabı",
+            transliteration = "Ḥidhā'",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_shoes",
+            audioResourceName = "audio_hidha"
+        ),
+        VocabularyEntity(
+            id = 292,
+            arabicText = "جَوْرَب",
+            turkishMeaning = "Çorap",
+            transliteration = "Jawrab",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_socks",
+            audioResourceName = "audio_jawrab"
+        ),
+        VocabularyEntity(
+            id = 293,
+            arabicText = "قُبَّعَة",
+            turkishMeaning = "Şapka",
+            transliteration = "Qubba'ah",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_hat",
+            audioResourceName = "audio_qubbaah"
+        ),
+        VocabularyEntity(
+            id = 294,
+            arabicText = "سِتْرَة",
+            turkishMeaning = "Ceket",
+            transliteration = "Sitrah",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_jacket",
+            audioResourceName = "audio_sitrah"
+        ),
+        VocabularyEntity(
+            id = 295,
+            arabicText = "حِجَاب",
+            turkishMeaning = "Başörtüsü",
+            transliteration = "Ḥijāb",
+            category = "Giysiler & Kıyafetler",
+            difficultyLevel = 1,
+            imageResourceName = "clothes_hijab",
+            audioResourceName = "audio_hijab"
+        ),
+
+        // 25. Doğa & Coğrafya (Nature & Geography)
+        VocabularyEntity(
+            id = 296,
+            arabicText = "بَحْر",
+            turkishMeaning = "Deniz",
+            transliteration = "Baḥr",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_sea",
+            audioResourceName = "audio_bahr"
+        ),
+        VocabularyEntity(
+            id = 297,
+            arabicText = "نَهْر",
+            turkishMeaning = "Nehir",
+            transliteration = "Nahr",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_river",
+            audioResourceName = "audio_nahr"
+        ),
+        VocabularyEntity(
+            id = 298,
+            arabicText = "جَبَل",
+            turkishMeaning = "Dağ",
+            transliteration = "Jabal",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_mountain",
+            audioResourceName = "audio_jabal"
+        ),
+        VocabularyEntity(
+            id = 299,
+            arabicText = "غَابَة",
+            turkishMeaning = "Orman",
+            transliteration = "Ghābah",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_forest",
+            audioResourceName = "audio_ghabah"
+        ),
+        VocabularyEntity(
+            id = 300,
+            arabicText = "سَمَاء",
+            turkishMeaning = "Gökyüzü",
+            transliteration = "Samā'",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_sky",
+            audioResourceName = "audio_sama"
+        ),
+        VocabularyEntity(
+            id = 301,
+            arabicText = "أَرْض",
+            turkishMeaning = "Toprak",
+            transliteration = "Arḍ",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_earth",
+            audioResourceName = "audio_ard"
+        ),
+        VocabularyEntity(
+            id = 302,
+            arabicText = "نَجْم",
+            turkishMeaning = "Yıldız",
+            transliteration = "Najm",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_star",
+            audioResourceName = "audio_najm"
+        ),
+        VocabularyEntity(
+            id = 303,
+            arabicText = "قَمَر",
+            turkishMeaning = "Ay",
+            transliteration = "Qamar",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_moon",
+            audioResourceName = "audio_qamar"
+        ),
+        VocabularyEntity(
+            id = 304,
+            arabicText = "شَمْس",
+            turkishMeaning = "Güneş",
+            transliteration = "Shams",
+            category = "Doğa & Coğrafya",
+            difficultyLevel = 1,
+            imageResourceName = "nature_sun",
+            audioResourceName = "audio_shams_nature"
+        ),
+
+        // 26. Sık Kullanılan Fiiller (Common Verbs)
+        VocabularyEntity(
+            id = 305,
+            arabicText = "ذَهَبَ",
+            turkishMeaning = "Gitmek",
+            transliteration = "Dhahaba",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_go",
+            audioResourceName = "audio_dhahaba"
+        ),
+        VocabularyEntity(
+            id = 306,
+            arabicText = "جَاءَ",
+            turkishMeaning = "Gelmek",
+            transliteration = "Jā'a",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_come",
+            audioResourceName = "audio_jaa"
+        ),
+        VocabularyEntity(
+            id = 307,
+            arabicText = "أَكَلَ",
+            turkishMeaning = "Yemek",
+            transliteration = "Akala",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_eat",
+            audioResourceName = "audio_akala"
+        ),
+        VocabularyEntity(
+            id = 308,
+            arabicText = "شَرِبَ",
+            turkishMeaning = "İçmek",
+            transliteration = "Shariba",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_drink",
+            audioResourceName = "audio_shariba"
+        ),
+        VocabularyEntity(
+            id = 309,
+            arabicText = "قَرَأَ",
+            turkishMeaning = "Okumak",
+            transliteration = "Qara'a",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_read",
+            audioResourceName = "audio_qaraa"
+        ),
+        VocabularyEntity(
+            id = 310,
+            arabicText = "كَتَبَ",
+            turkishMeaning = "Yazmak",
+            transliteration = "Kataba",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_write",
+            audioResourceName = "audio_kataba"
+        ),
+        VocabularyEntity(
+            id = 311,
+            arabicText = "رَأَى",
+            turkishMeaning = "Görmek",
+            transliteration = "Ra'ā",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_see",
+            audioResourceName = "audio_raa"
+        ),
+        VocabularyEntity(
+            id = 312,
+            arabicText = "تَكَلَّمَ",
+            turkishMeaning = "Konuşmak",
+            transliteration = "Takallama",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_speak",
+            audioResourceName = "audio_takallama"
+        ),
+        VocabularyEntity(
+            id = 313,
+            arabicText = "فَهِمَ",
+            turkishMeaning = "Anlamak",
+            transliteration = "Fahima",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_understand",
+            audioResourceName = "audio_fahima"
+        ),
+        VocabularyEntity(
+            id = 314,
+            arabicText = "عَمِلَ",
+            turkishMeaning = "Yapmak",
+            transliteration = "‘Amila",
+            category = "Sık Kullanılan Fiiller",
+            difficultyLevel = 1,
+            imageResourceName = "verb_do",
+            audioResourceName = "audio_amila"
+        ),
+
+        // 27. Mevsimler (Seasons)
+        VocabularyEntity(
+            id = 315,
+            arabicText = "الرَّبِيع",
+            turkishMeaning = "İlkbahar",
+            transliteration = "Ar-Rabī'",
+            category = "Mevsimler",
+            difficultyLevel = 1,
+            imageResourceName = "season_spring",
+            audioResourceName = "audio_ar_rabii"
+        ),
+        VocabularyEntity(
+            id = 316,
+            arabicText = "الصَّيْف",
+            turkishMeaning = "Yaz",
+            transliteration = "Aṣ-Ṣayf",
+            category = "Mevsimler",
+            difficultyLevel = 1,
+            imageResourceName = "season_summer",
+            audioResourceName = "audio_as_sayf"
+        ),
+        VocabularyEntity(
+            id = 317,
+            arabicText = "الخَرِيف",
+            turkishMeaning = "Sonbahar",
+            transliteration = "Al-Kharīf",
+            category = "Mevsimler",
+            difficultyLevel = 1,
+            imageResourceName = "season_autumn",
+            audioResourceName = "audio_al_kharif"
+        ),
+        VocabularyEntity(
+            id = 318,
+            arabicText = "الشِّتَاء",
+            turkishMeaning = "Kış",
+            transliteration = "Ash-Shitā'",
+            category = "Mevsimler",
+            difficultyLevel = 1,
+            imageResourceName = "season_winter",
+            audioResourceName = "audio_ash_shita"
         )
     )
 
@@ -3718,6 +4342,300 @@ object InitialDataSeed {
             optionD = "سَعِيد (Mutlu)",
             correctOptionIndex = 3,
             explanation = "Görseldeki duygu 'سَعِيد' (Mutlu) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 37,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'عَيْن' ('Ayn) kelimesinin Türkçe karşılığı nedir?",
+            questionArabic = "عَيْن",
+            optionA = "Kulak",
+            optionB = "Burun",
+            optionC = "Göz",
+            optionD = "Ağız",
+            correctOptionIndex = 2,
+            explanation = "'عَيْن' ('Ayn) Türkçe Göz demektir."
+        ),
+        QuizQuestionEntity(
+            id = 38,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'İlaç' olan kelimesinin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "أَلَم",
+            optionB = "دَوَاء",
+            optionC = "شِفَاء",
+            optionD = "قَلْب",
+            correctOptionIndex = 1,
+            explanation = "'İlaç' kelimesinin Arapça karşılığı 'دَوَاء' (Dawā') dır."
+        ),
+        QuizQuestionEntity(
+            id = 39,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'مُسْتَشْفَى' (Mustashfā) kelimesinin Türkçe anlamı nedir?",
+            questionArabic = "مُسْتَشْفَى",
+            optionA = "Eczane",
+            optionB = "Hastane",
+            optionC = "Kütüphane",
+            optionD = "Banka",
+            correctOptionIndex = 1,
+            explanation = "'مُسْتَشْفَى' Hastane demektir."
+        ),
+        QuizQuestionEntity(
+            id = 40,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Havalimanı' olan tesisin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "فُنْدُق",
+            optionB = "مَطْعَم",
+            optionC = "مَطَار",
+            optionD = "سُوق",
+            correctOptionIndex = 2,
+            explanation = "'Havalimanı' kelimesinin Arapçası 'مَطَار' (Maṭār) dır."
+        ),
+        QuizQuestionEntity(
+            id = 41,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'تُفَّاح' (Tuffāḥ) kelimesinin Türkçe karşılığı nedir?",
+            questionArabic = "تُفَّاح",
+            optionA = "Muz",
+            optionB = "Elma",
+            optionC = "Portakal",
+            optionD = "Üzüm",
+            correctOptionIndex = 1,
+            explanation = "'تُفَّاح' Elma demektir."
+        ),
+        QuizQuestionEntity(
+            id = 42,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Süt' olan içeceğin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "حَلِيب",
+            optionB = "جُبْن",
+            optionC = "أَرُزّ",
+            optionD = "حَسَاء",
+            correctOptionIndex = 0,
+            explanation = "'Süt' kelimesinin Arapçası 'حَلِيب' (Ḥalīb) dır."
+        ),
+        QuizQuestionEntity(
+            id = 43,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'قَمِيص' (Qamīṣ) giysisinin Türkçe karşılığı nedir?",
+            questionArabic = "قَمِيص",
+            optionA = "Pantolon",
+            optionB = "Gömlek",
+            optionC = "Ceket",
+            optionD = "Ayakkabı",
+            correctOptionIndex = 1,
+            explanation = "'قَمِيص' Gömlek demektir."
+        ),
+        QuizQuestionEntity(
+            id = 44,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Ayakkabı' olan kelimenin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "جَوْرَب",
+            optionB = "قُبَّعَة",
+            optionC = "حِذَاء",
+            optionD = "سِتْرَة",
+            correctOptionIndex = 2,
+            explanation = "'Ayakkabı' kelimesinin Arapçası 'حِذَاء' (Ḥidhā') dır."
+        ),
+        QuizQuestionEntity(
+            id = 45,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'بَحْر' (Baḥr) kelimesinin Türkçe karşılığı nedir?",
+            questionArabic = "بَحْر",
+            optionA = "Nehir",
+            optionB = "Dağ",
+            optionC = "Deniz",
+            optionD = "Orman",
+            correctOptionIndex = 2,
+            explanation = "'بَحْر' Deniz demektir."
+        ),
+        QuizQuestionEntity(
+            id = 46,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Ay' (gök cismi) olan kelimenin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "شَمْس",
+            optionB = "قَمَر",
+            optionC = "نَجْم",
+            optionD = "سَمَاء",
+            correctOptionIndex = 1,
+            explanation = "'Ay' gök cisminin Arapça karşılığı 'قَمَر' (Qamar) dır."
+        ),
+        QuizQuestionEntity(
+            id = 47,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'ذَهَبَ' (Dhahaba) fiilinin Türkçe anlamı nedir?",
+            questionArabic = "ذَهَبَ",
+            optionA = "Gelmek",
+            optionB = "Gitmek",
+            optionC = "Görmek",
+            optionD = "Yapmak",
+            correctOptionIndex = 1,
+            explanation = "'ذَهَبَ' Gitmek demektir."
+        ),
+        QuizQuestionEntity(
+            id = 48,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Okumak' olan fiilin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "كَتَبَ",
+            optionB = "قَرَأَ",
+            optionC = "فَهِمَ",
+            optionD = "تَكَلَّمَ",
+            correctOptionIndex = 1,
+            explanation = "'Okumak' fiilinin Arapçası 'قَرَأَ' (Qara'a) dır."
+        ),
+        QuizQuestionEntity(
+            id = 49,
+            quizType = "DAILY",
+            category = "ARABIC_TO_TURKISH",
+            difficultyLevel = 1,
+            questionText = "'الرَّبِيع' (Ar-Rabī') mevsiminin Türkçe karşılığı nedir?",
+            questionArabic = "الرَّبِيع",
+            optionA = "Yaz",
+            optionB = "Kış",
+            optionC = "İlkbahar",
+            optionD = "Sonbahar",
+            correctOptionIndex = 2,
+            explanation = "'الرَّبِيع' İlkbahar demektir."
+        ),
+        QuizQuestionEntity(
+            id = 50,
+            quizType = "DAILY",
+            category = "TURKISH_TO_ARABIC",
+            difficultyLevel = 1,
+            questionText = "Türkçesi 'Kış' olan mevsimin Arapçası hangisidir?",
+            questionArabic = null,
+            optionA = "الصَّيْف",
+            optionB = "الخَرِيف",
+            optionC = "الشِّتَاء",
+            optionD = "الرَّبِيع",
+            correctOptionIndex = 2,
+            explanation = "'Kış' mevsiminin Arapça karşılığı 'الشِّتَاء' (Ash-Shitā') dır."
+        ),
+        QuizQuestionEntity(
+            id = 51,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "place_hospital",
+            optionA = "مُسْتَشْفَى (Hastane)",
+            optionB = "صَيْدَلِيَّة (Eczane)",
+            optionC = "مَكْتَبَة (Kütüphane)",
+            optionD = "فُنْدُق (Otel)",
+            correctOptionIndex = 0,
+            explanation = "Görseldeki mekan 'مُسْتَشْفَى' (Hastane) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 52,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "food_apple",
+            optionA = "مَوْز (Muz)",
+            optionB = "تُفَّاح (Elma)",
+            optionC = "عِنَب (Üzüm)",
+            optionD = "بُرْتُقَال (Portakal)",
+            correctOptionIndex = 1,
+            explanation = "Görseldeki meyve 'تُفَّاح' (Elma) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 53,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "clothes_shirt",
+            optionA = "بَنْطَلُون (Pantolon)",
+            optionB = "قَمِيص (Gömlek)",
+            optionC = "حِذَاء (Ayakkabı)",
+            optionD = "سِتْرَة (Ceket)",
+            correctOptionIndex = 1,
+            explanation = "Görseldeki kıyafet 'قَمِيص' (Gömlek) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 54,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "nature_sea",
+            optionA = "جَبَل (Dağ)",
+            optionB = "غَابَة (Orman)",
+            optionC = "بَحْر (Deniz)",
+            optionD = "نَهْر (Nehir)",
+            correctOptionIndex = 2,
+            explanation = "Görseldeki doğa unsuru 'بَحْر' (Deniz) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 55,
+            quizType = "DAILY",
+            category = "VISUAL_MATCHING",
+            difficultyLevel = 1,
+            questionText = "Görseldeki kavramın Arapça karşılığını seçin:",
+            questionArabic = "season_spring",
+            optionA = "الصَّيْف (Yaz)",
+            optionB = "الرَّبِيع (İlkbahar)",
+            optionC = "الشِّتَاء (Kış)",
+            optionD = "الخَرِيف (Sonbahar)",
+            correctOptionIndex = 1,
+            explanation = "Görseldeki mevsim 'الرَّبِيع' (İlkbahar) kelimesidir."
+        ),
+        QuizQuestionEntity(
+            id = 56,
+            quizType = "DAILY",
+            category = "DIACRITIC_TRANSLITERATION",
+            difficultyLevel = 1,
+            questionText = "'كَتَبَ' kelimesinin doğru okunuşu (transliterasyonu) hangisidir?",
+            questionArabic = "كَتَبَ",
+            optionA = "Kataba",
+            optionB = "Qara'a",
+            optionC = "Dhahaba",
+            optionD = "Akala",
+            correctOptionIndex = 0,
+            explanation = "'كَتَبَ' kelimesinin transliterasyonu 'Kataba' (Yazmak) şeklindedir."
+        ),
+        QuizQuestionEntity(
+            id = 57,
+            quizType = "DAILY",
+            category = "DIACRITIC_TRANSLITERATION",
+            difficultyLevel = 1,
+            questionText = "'صَيْدَلِيَّة' kelimesinin okunuşu hangisidir?",
+            questionArabic = "صَيْدَلِيَّة",
+            optionA = "Mustashfā",
+            optionB = "Ṣaydaliyyah",
+            optionC = "Maktabah",
+            optionD = "Maṭ'am",
+            correctOptionIndex = 1,
+            explanation = "'صَيْدَلِيَّة' kelimesi 'Ṣaydaliyyah' (Eczane) şeklinde okunur."
         )
     )
 }

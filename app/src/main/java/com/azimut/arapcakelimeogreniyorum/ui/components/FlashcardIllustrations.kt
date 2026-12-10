@@ -689,6 +689,320 @@ fun getFlashcardProfessionInfo(
     return null
 }
 
+data class FlashcardBadgeInfo(
+    val nameTurkish: String,
+    val nameArabic: String,
+    val emoji: String,
+    val key: String
+)
+
+fun getFlashcardBodyInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("vücud") || cat.contains("sağlık") || cat.contains("body") || cat.contains("health")
+    val isKeyMatch = name.startsWith("body_") || name.contains("head") || name.contains("eye") ||
+            name.contains("ear") || name.contains("nose") || name.contains("mouth") ||
+            name.contains("hand") || name.contains("foot") || name.contains("heart")
+    val isWordMatch = arabicText.contains("رَأْس") || arabicText.contains("عَيْن") ||
+            arabicText.contains("أُذُن") || arabicText.contains("أَنْف") ||
+            arabicText.contains("فَم") || arabicText.contains("يَد") ||
+            arabicText.contains("رِجْل") || arabicText.contains("قَلْب") ||
+            arabicText.contains("أَلَم") || arabicText.contains("دَوَاء") ||
+            arabicText.contains("شِفَاء") || tr.contains("baş") || tr.contains("kafa") ||
+            tr.contains("göz") || tr.contains("kulak") || tr.contains("burun") ||
+            tr.contains("ağız") || tr == "el" || tr.contains("ayak") ||
+            tr.contains("kalp") || tr.contains("ağrı") || tr.contains("ilaç") ||
+            tr.contains("şifa")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("رَأْس") || tr.contains("baş") || tr.contains("kafa") || name.contains("head") -> "🧠"
+        arabicText.contains("عَيْن") || tr.contains("göz") || name.contains("eye") -> "👁️"
+        arabicText.contains("أُذُن") || tr.contains("kulak") || name.contains("ear") -> "👂"
+        arabicText.contains("أَنْف") || tr.contains("burun") || name.contains("nose") -> "👃"
+        arabicText.contains("فَم") || tr.contains("ağız") || name.contains("mouth") -> "👄"
+        arabicText.contains("يَد") || tr == "el" || name.contains("hand") -> "✋"
+        arabicText.contains("رِجْل") || tr.contains("ayak") || name.contains("foot") -> "🦶"
+        arabicText.contains("قَلْب") || tr.contains("kalp") || name.contains("heart") -> "❤️"
+        arabicText.contains("أَلَم") || tr.contains("ağrı") || name.contains("pain") -> "🤕"
+        arabicText.contains("دَوَاء") || tr.contains("ilaç") || name.contains("medicine") -> "💊"
+        arabicText.contains("شِفَاء") || tr.contains("şifa") || name.contains("healing") -> "✨"
+        else -> "🩺"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Vücut & Sağlık",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "body_item"
+    )
+}
+
+fun getFlashcardPlaceInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("mekan") || cat.contains("tesis") || cat.contains("place") || cat.contains("facility")
+    val isKeyMatch = name.startsWith("place_")
+    val isWordMatch = arabicText.contains("مُسْتَشْفَى") || arabicText.contains("صَيْدَلِيَّة") ||
+            arabicText.contains("مَصْرِف") || arabicText.contains("بَنْك") ||
+            (arabicText.contains("مَطْعَم") && !cat.contains("alışveriş")) ||
+            (arabicText.contains("فُنْدُق") && !cat.contains("ulaşım")) ||
+            (arabicText.contains("مَطَار") && !cat.contains("ulaşım")) ||
+            (arabicText.contains("مَكْتَبَة") && !cat.contains("okul")) ||
+            tr.contains("hastane") || tr.contains("eczane") || tr.contains("banka") ||
+            tr.contains("kütüphane") || tr.contains("havalimanı") || tr.contains("otel")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("مُسْتَشْفَى") || tr.contains("hastane") || name.contains("hospital") -> "🏥"
+        arabicText.contains("صَيْدَلِيَّة") || tr.contains("eczane") || name.contains("pharmacy") -> "💊"
+        arabicText.contains("بَنْك") || arabicText.contains("مَصْرِف") || tr.contains("banka") || name.contains("bank") -> "🏦"
+        arabicText.contains("مَطْعَم") || tr.contains("restoran") || name.contains("restaurant") -> "🍽️"
+        arabicText.contains("فُنْدُق") || tr.contains("otel") || name.contains("hotel") -> "🏨"
+        arabicText.contains("مَطَار") || tr.contains("havalimanı") || name.contains("airport") -> "✈️"
+        arabicText.contains("مَكْتَبَة") || tr.contains("kütüphane") || name.contains("library") -> "📚"
+        arabicText.contains("سُوق") || tr.contains("pazar") || tr.contains("çarşı") || name.contains("bazaar") -> "🏪"
+        else -> "🏛️"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Mekanlar & Tesisler",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "place_item"
+    )
+}
+
+fun getFlashcardFoodInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("mutfak") || cat.contains("yiyecek") || cat.contains("food") || cat.contains("drink")
+    val isKeyMatch = name.startsWith("food_")
+    val isWordMatch = arabicText.contains("تُفَّاح") || arabicText.contains("مَوْز") ||
+            arabicText.contains("بُرْتُقَال") || arabicText.contains("عِنَب") ||
+            arabicText.contains("تَمْر") || arabicText.contains("لَحْم") ||
+            arabicText.contains("دَجَاج") || arabicText.contains("أَرُزّ") ||
+            arabicText.contains("جُبْن") || arabicText.contains("حَلِيب") ||
+            arabicText.contains("حَسَاء") || tr.contains("elma") || tr.contains("muz") ||
+            tr.contains("portakal") || tr.contains("üzüm") || tr.contains("hurma") ||
+            tr.contains("tavuk") || tr.contains("pirinç") || tr.contains("pilav") ||
+            tr.contains("peynir") || tr.contains("süt") || tr.contains("çorba")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("تُفَّاح") || tr.contains("elma") || name.contains("apple") -> "🍎"
+        arabicText.contains("مَوْز") || tr.contains("muz") || name.contains("banana") -> "🍌"
+        arabicText.contains("بُرْتُقَال") || tr.contains("portakal") || name.contains("orange") -> "🍊"
+        arabicText.contains("عِنَب") || tr.contains("üzüm") || name.contains("grape") -> "🍇"
+        arabicText.contains("تَمْر") || tr.contains("hurma") || name.contains("date") -> "🌴"
+        arabicText.contains("لَحْم") || tr.contains("et") || name.contains("meat") -> "🥩"
+        arabicText.contains("دَجَاج") || tr.contains("tavuk") || name.contains("chicken") -> "🍗"
+        arabicText.contains("أَرُزّ") || tr.contains("pirinç") || tr.contains("pilav") || name.contains("rice") -> "🍚"
+        arabicText.contains("جُبْن") || tr.contains("peynir") || name.contains("cheese") -> "🧀"
+        arabicText.contains("حَلِيب") || tr.contains("süt") || name.contains("milk") -> "🥛"
+        arabicText.contains("حَسَاء") || tr.contains("çorba") || name.contains("soup") -> "🥣"
+        else -> "🍲"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Mutfak & Yiyecekler",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "food_item"
+    )
+}
+
+fun getFlashcardClothesInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("giysi") || cat.contains("kıyafet") || cat.contains("clothes") || cat.contains("apparel")
+    val isKeyMatch = name.startsWith("clothes_")
+    val isWordMatch = arabicText.contains("مَلابِس") || arabicText.contains("قَمِيص") ||
+            arabicText.contains("بَنْطَلُون") || arabicText.contains("حِذَاء") ||
+            arabicText.contains("جَوْرَب") || arabicText.contains("قُبَّعَة") ||
+            arabicText.contains("سِتْرَة") || arabicText.contains("حِجَاب") ||
+            tr.contains("elbise") || tr.contains("gömlek") || tr.contains("pantolon") ||
+            tr.contains("ayakkabı") || tr.contains("çorap") || tr.contains("şapka") ||
+            tr.contains("ceket") || tr.contains("başörtüsü")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("مَلابِس") || tr.contains("elbise") || name.contains("dress") -> "👗"
+        arabicText.contains("قَمِيص") || tr.contains("gömlek") || name.contains("shirt") -> "👔"
+        arabicText.contains("بَنْطَلُون") || tr.contains("pantolon") || name.contains("pants") -> "👖"
+        arabicText.contains("حِذَاء") || tr.contains("ayakkabı") || name.contains("shoes") -> "👟"
+        arabicText.contains("جَوْرَب") || tr.contains("çorap") || name.contains("socks") -> "🧦"
+        arabicText.contains("قُبَّعَة") || tr.contains("şapka") || name.contains("hat") -> "👒"
+        arabicText.contains("سِتْرَة") || tr.contains("ceket") || name.contains("jacket") -> "🧥"
+        arabicText.contains("حِجَاب") || tr.contains("başörtüsü") || name.contains("hijab") -> "🧕"
+        else -> "👔"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Giysiler & Kıyafetler",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "clothes_item"
+    )
+}
+
+fun getFlashcardNatureInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("doğa") || cat.contains("coğrafya") || cat.contains("nature") || cat.contains("geography")
+    val isKeyMatch = name.startsWith("nature_")
+    val isWordMatch = arabicText.contains("بَحْر") || arabicText.contains("نَهْر") ||
+            arabicText.contains("جَبَل") || arabicText.contains("غَابَة") ||
+            (arabicText.contains("سَمَاء") && !cat.contains("hava")) ||
+            arabicText.contains("أَرْض") || arabicText.contains("نَجْم") ||
+            arabicText.contains("قَمَر") || tr.contains("deniz") || tr.contains("nehir") ||
+            tr.contains("dağ") || tr.contains("orman") || tr.contains("gökyüzü") ||
+            tr.contains("toprak") || tr.contains("yıldız") || tr.contains("ay")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("بَحْر") || tr.contains("deniz") || name.contains("sea") -> "🌊"
+        arabicText.contains("نَهْر") || tr.contains("nehir") || name.contains("river") -> "🏞️"
+        arabicText.contains("جَبَل") || tr.contains("dağ") || name.contains("mountain") -> "⛰️"
+        arabicText.contains("غَابَة") || tr.contains("orman") || name.contains("forest") -> "🌲"
+        arabicText.contains("سَمَاء") || tr.contains("gökyüzü") || name.contains("sky") -> "🌌"
+        arabicText.contains("أَرْض") || tr.contains("toprak") || name.contains("earth") -> "🌱"
+        arabicText.contains("نَجْم") || tr.contains("yıldız") || name.contains("star") -> "🌟"
+        arabicText.contains("قَمَر") || tr == "ay" || name.contains("moon") -> "🌙"
+        arabicText.contains("شَمْس") || tr.contains("güneş") || name.contains("sun") -> "☀️"
+        else -> "🌿"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Doğa & Coğrafya",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "nature_item"
+    )
+}
+
+fun getFlashcardVerbInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("fiil") || cat.contains("verb")
+    val isKeyMatch = name.startsWith("verb_")
+    val isWordMatch = arabicText.contains("ذَهَبَ") || arabicText.contains("جَاءَ") ||
+            arabicText.contains("أَكَلَ") || arabicText.contains("شَرِبَ") ||
+            (arabicText.contains("قَرَأَ") && !cat.contains("okul")) ||
+            (arabicText.contains("كَتَبَ") && !cat.contains("okul")) ||
+            arabicText.contains("رَأَى") || arabicText.contains("تَكَلَّمَ") ||
+            arabicText.contains("فَهِمَ") || arabicText.contains("عَمِلَ") ||
+            tr.contains("gitmek") || tr.contains("gelmek") || tr.contains("yemek") ||
+            tr.contains("içmek") || tr.contains("okumak") || tr.contains("yazmak") ||
+            tr.contains("görmek") || tr.contains("konuşmak") || tr.contains("anlamak") ||
+            tr.contains("yapmak")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("ذَهَبَ") || tr.contains("gitmek") || name.contains("go") -> "🚶‍♂️"
+        arabicText.contains("جَاءَ") || tr.contains("gelmek") || name.contains("come") -> "🏃‍♂️"
+        arabicText.contains("أَكَلَ") || tr.contains("yemek") || name.contains("eat") -> "🍽️"
+        arabicText.contains("شَرِبَ") || tr.contains("içmek") || name.contains("drink") -> "🥤"
+        arabicText.contains("قَرَأَ") || tr.contains("okumak") || name.contains("read") -> "📖"
+        arabicText.contains("كَتَبَ") || tr.contains("yazmak") || name.contains("write") -> "✍️"
+        arabicText.contains("رَأَى") || tr.contains("görmek") || name.contains("see") -> "👁️"
+        arabicText.contains("تَكَلَّمَ") || tr.contains("konuşmak") || name.contains("speak") -> "🗣️"
+        arabicText.contains("فَهِمَ") || tr.contains("anlamak") || name.contains("understand") -> "💡"
+        arabicText.contains("عَمِلَ") || tr.contains("yapmak") || name.contains("do") -> "🛠️"
+        else -> "⚡"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Sık Kullanılan Fiiller",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "verb_item"
+    )
+}
+
+fun getFlashcardSeasonInfo(
+    imageName: String?,
+    arabicText: String,
+    category: String?,
+    turkishMeaning: String?
+): FlashcardBadgeInfo? {
+    val cat = category?.lowercase() ?: ""
+    val name = imageName?.lowercase() ?: ""
+    val tr = turkishMeaning?.lowercase() ?: ""
+
+    val isCategoryMatch = cat.contains("mevsim") || cat.contains("season")
+    val isKeyMatch = name.startsWith("season_")
+    val isWordMatch = arabicText.contains("الرَّبِيع") || arabicText.contains("الصَّيْف") ||
+            arabicText.contains("الخَرِيف") || arabicText.contains("الشِّتَاء") ||
+            tr.contains("ilkbahar") || tr.contains("yaz") || tr.contains("sonbahar") ||
+            tr.contains("kış")
+
+    if (!isCategoryMatch && !isKeyMatch && !isWordMatch) return null
+
+    val emoji = when {
+        arabicText.contains("الرَّبِيع") || tr.contains("ilkbahar") || name.contains("spring") -> "🌸"
+        arabicText.contains("الصَّيْف") || tr.contains("yaz") || name.contains("summer") -> "☀️"
+        arabicText.contains("الخَرِيف") || tr.contains("sonbahar") || name.contains("autumn") -> "🍂"
+        arabicText.contains("الشِّتَاء") || tr.contains("kış") || name.contains("winter") -> "❄️"
+        else -> "🗓️"
+    }
+
+    return FlashcardBadgeInfo(
+        nameTurkish = turkishMeaning ?: "Mevsimler",
+        nameArabic = arabicText,
+        emoji = emoji,
+        key = "season_item"
+    )
+}
+
 /**
  * Shared Composable for manuscript gold rosette badge with centered emoji, orbiting accent dots, and Arabic/Turkish label pill.
  */
@@ -927,6 +1241,13 @@ fun FlashcardIllustration(
         val emotionInfo = getFlashcardEmotionInfo(imageName, arabicText, category, turkishMeaning)
         val animalInfo = getFlashcardAnimalInfo(imageName, arabicText, category, turkishMeaning)
         val professionInfo = getFlashcardProfessionInfo(imageName, arabicText, category, turkishMeaning)
+        val bodyInfo = getFlashcardBodyInfo(imageName, arabicText, category, turkishMeaning)
+        val placeInfo = getFlashcardPlaceInfo(imageName, arabicText, category, turkishMeaning)
+        val foodInfo = getFlashcardFoodInfo(imageName, arabicText, category, turkishMeaning)
+        val clothesInfo = getFlashcardClothesInfo(imageName, arabicText, category, turkishMeaning)
+        val natureInfo = getFlashcardNatureInfo(imageName, arabicText, category, turkishMeaning)
+        val verbInfo = getFlashcardVerbInfo(imageName, arabicText, category, turkishMeaning)
+        val seasonInfo = getFlashcardSeasonInfo(imageName, arabicText, category, turkishMeaning)
 
         when {
             // Colors category or matching color item
@@ -941,6 +1262,69 @@ fun FlashcardIllustration(
                         nameArabic = arabicText,
                         color = RubyManuscript
                     )
+                )
+            }
+
+            // Body & Health
+            bodyInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = bodyInfo.emoji,
+                    nameArabic = bodyInfo.nameArabic,
+                    nameTurkish = bodyInfo.nameTurkish
+                )
+            }
+
+            // Places & Facilities
+            placeInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = placeInfo.emoji,
+                    nameArabic = placeInfo.nameArabic,
+                    nameTurkish = placeInfo.nameTurkish
+                )
+            }
+
+            // Food & Drinks
+            foodInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = foodInfo.emoji,
+                    nameArabic = foodInfo.nameArabic,
+                    nameTurkish = foodInfo.nameTurkish
+                )
+            }
+
+            // Clothes & Apparel
+            clothesInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = clothesInfo.emoji,
+                    nameArabic = clothesInfo.nameArabic,
+                    nameTurkish = clothesInfo.nameTurkish
+                )
+            }
+
+            // Nature & Geography
+            natureInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = natureInfo.emoji,
+                    nameArabic = natureInfo.nameArabic,
+                    nameTurkish = natureInfo.nameTurkish
+                )
+            }
+
+            // Common Verbs
+            verbInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = verbInfo.emoji,
+                    nameArabic = verbInfo.nameArabic,
+                    nameTurkish = verbInfo.nameTurkish
+                )
+            }
+
+            // Seasons
+            seasonInfo != null -> {
+                ManuscriptRosetteBadgeIllustration(
+                    emoji = seasonInfo.emoji,
+                    nameArabic = seasonInfo.nameArabic,
+                    nameTurkish = seasonInfo.nameTurkish
                 )
             }
 

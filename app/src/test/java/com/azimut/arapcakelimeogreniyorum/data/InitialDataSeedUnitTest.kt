@@ -1,8 +1,13 @@
-package com.azimut.arapcakelimeogreniyorum.data
-
 import com.azimut.arapcakelimeogreniyorum.data.local.seed.InitialDataSeed
 import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardAnimalInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardBodyInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardClothesInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardFoodInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardNatureInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardPlaceInfo
 import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardProfessionInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardSeasonInfo
+import com.azimut.arapcakelimeogreniyorum.ui.components.getFlashcardVerbInfo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -93,6 +98,74 @@ class InitialDataSeedUnitTest {
         assertTrue(categories.contains("Meslekler"))
         assertTrue(categories.contains("Dini & İbadet Terimleri"))
         assertTrue(categories.contains("Hayvanlar"))
+        assertTrue(categories.contains("Vücudumuz & Sağlık"))
+        assertTrue(categories.contains("Mekanlar & Tesisler"))
+        assertTrue(categories.contains("Mutfak & Yiyecekler"))
+        assertTrue(categories.contains("Giysiler & Kıyafetler"))
+        assertTrue(categories.contains("Doğa & Coğrafya"))
+        assertTrue(categories.contains("Sık Kullanılan Fiiller"))
+        assertTrue(categories.contains("Mevsimler"))
+    }
+
+    @Test
+    fun testNewCategoriesIllustrationsMappedCorrectly() {
+        val vocab = InitialDataSeed.vocabularyList
+
+        val bodyItems = vocab.filter { it.category == "Vücudumuz & Sağlık" }
+        assertTrue(bodyItems.isNotEmpty())
+        for (item in bodyItems) {
+            val info = getFlashcardBodyInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Body info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val placeItems = vocab.filter { it.category == "Mekanlar & Tesisler" }
+        assertTrue(placeItems.isNotEmpty())
+        for (item in placeItems) {
+            val info = getFlashcardPlaceInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Place info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val foodItems = vocab.filter { it.category == "Mutfak & Yiyecekler" }
+        assertTrue(foodItems.isNotEmpty())
+        for (item in foodItems) {
+            val info = getFlashcardFoodInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Food info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val clothesItems = vocab.filter { it.category == "Giysiler & Kıyafetler" }
+        assertTrue(clothesItems.isNotEmpty())
+        for (item in clothesItems) {
+            val info = getFlashcardClothesInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Clothes info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val natureItems = vocab.filter { it.category == "Doğa & Coğrafya" }
+        assertTrue(natureItems.isNotEmpty())
+        for (item in natureItems) {
+            val info = getFlashcardNatureInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Nature info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val verbItems = vocab.filter { it.category == "Sık Kullanılan Fiiller" }
+        assertTrue(verbItems.isNotEmpty())
+        for (item in verbItems) {
+            val info = getFlashcardVerbInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Verb info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
+
+        val seasonItems = vocab.filter { it.category == "Mevsimler" }
+        assertTrue(seasonItems.isNotEmpty())
+        for (item in seasonItems) {
+            val info = getFlashcardSeasonInfo(item.imageResourceName, item.arabicText, item.category, item.turkishMeaning)
+            assertNotNull("Season info should not be null for ${item.turkishMeaning}", info)
+            assertTrue("Emoji should not be empty for ${item.turkishMeaning}", info?.emoji?.isNotEmpty() == true)
+        }
     }
 
     @Test

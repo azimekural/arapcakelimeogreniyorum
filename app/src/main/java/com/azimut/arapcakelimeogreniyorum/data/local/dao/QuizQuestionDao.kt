@@ -9,19 +9,25 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface QuizQuestionDao {
-    @Query("SELECT * FROM quiz_questions GROUP BY questionText, quizType ORDER BY id ASC")
+    @Query("SELECT * FROM quiz_questions GROUP BY questionText, quizType ORDER BY RANDOM()")
     fun getAllQuizQuestions(): Flow<List<QuizQuestionEntity>>
 
-    @Query("SELECT * FROM quiz_questions WHERE quizType = :quizType GROUP BY questionText ORDER BY id ASC")
+    @Query("SELECT * FROM quiz_questions WHERE quizType = :quizType GROUP BY questionText ORDER BY RANDOM()")
     fun getQuizQuestionsByType(quizType: String): Flow<List<QuizQuestionEntity>>
 
-    @Query("SELECT * FROM quiz_questions WHERE category = :category GROUP BY questionText ORDER BY id ASC")
+    @Query("SELECT * FROM quiz_questions WHERE category = :category GROUP BY questionText ORDER BY RANDOM()")
     fun getQuizQuestionsByCategory(category: String): Flow<List<QuizQuestionEntity>>
 
-    @Query("SELECT * FROM quiz_questions WHERE difficultyLevel = :difficulty GROUP BY questionText, quizType ORDER BY id ASC")
+    @Query("SELECT * FROM quiz_questions WHERE difficultyLevel = :difficulty GROUP BY questionText, quizType ORDER BY RANDOM()")
     fun getQuizQuestionsByDifficulty(difficulty: Int): Flow<List<QuizQuestionEntity>>
 
-    @Query("SELECT * FROM quiz_questions WHERE quizType = 'PLACEMENT' GROUP BY questionText ORDER BY id ASC")
+    @Query("SELECT * FROM quiz_questions WHERE difficultyLevel <= :level GROUP BY questionText, quizType ORDER BY RANDOM()")
+    fun getRandomQuestionsByDifficulty(level: Int): Flow<List<QuizQuestionEntity>>
+
+    @Query("SELECT * FROM quiz_questions WHERE difficultyLevel <= :level GROUP BY questionText, quizType ORDER BY RANDOM() LIMIT :limit")
+    fun getRandomQuestionsByDifficulty(level: Int, limit: Int): Flow<List<QuizQuestionEntity>>
+
+    @Query("SELECT * FROM quiz_questions WHERE quizType = 'PLACEMENT' GROUP BY questionText ORDER BY RANDOM()")
     fun getPlacementTestQuestions(): Flow<List<QuizQuestionEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

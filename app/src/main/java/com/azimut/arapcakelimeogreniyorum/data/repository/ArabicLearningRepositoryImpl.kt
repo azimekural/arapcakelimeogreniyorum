@@ -75,6 +75,9 @@ class ArabicLearningRepositoryImpl(
     override fun getQuizQuestionsByDifficulty(difficulty: Int): Flow<List<QuizQuestionEntity>> =
         quizQuestionDao.getQuizQuestionsByDifficulty(difficulty)
 
+    override fun getRandomQuestionsByDifficulty(level: Int, limit: Int): Flow<List<QuizQuestionEntity>> =
+        quizQuestionDao.getRandomQuestionsByDifficulty(level, limit)
+
     override fun getPlacementTestQuestions(): Flow<List<QuizQuestionEntity>> =
         quizQuestionDao.getPlacementTestQuestions()
 

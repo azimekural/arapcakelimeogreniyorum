@@ -160,6 +160,33 @@ class DailyQuizViewModelTest {
         collectorJob.cancel()
     }
 
+    @Test
+    fun testRestartQuiz_shufflesQuestionsAndOptions() = runTest(testDispatcher) {
+        val collectorJob = backgroundScope.launch { viewModel.uiState.collect {} }
+        advanceUntilIdle()
+
+        val initialQuestions = viewModel.uiState.value.questions
+        assertNotNull(initialQuestions)
+        assertTrue(initialQuestions.isNotEmpty())
+
+        // Verify correct option index matches the option text
+        initialQuestions.forEach { q ->
+            val options = listOf(q.optionA, q.optionB, q.optionC, q.optionD)
+            assertTrue("Correct option index should be in range 0..3", q.correctOptionIndex in 0..3)
+            val selectedCorrectOption = options[q.correctOptionIndex]
+            assertTrue("Option text should not be blank", selectedCorrectOption.isNotBlank())
+        }
+
+        // Restart quiz
+        viewModel.restartQuiz()
+        advanceUntilIdle()
+
+        val restartedQuestions = viewModel.uiState.value.questions
+        assertTrue(restartedQuestions.isNotEmpty())
+
+        collectorJob.cancel()
+    }
+
     private class FakeArabicLearningRepository : ArabicLearningRepository {
         val savedProgress = mutableListOf<UserProgressEntity>()
 

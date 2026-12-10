@@ -34,6 +34,7 @@ interface ArabicLearningRepository {
     fun getQuizQuestionsByType(quizType: String): Flow<List<QuizQuestionEntity>>
     fun getQuizQuestionsByCategory(category: String): Flow<List<QuizQuestionEntity>>
     fun getQuizQuestionsByDifficulty(difficulty: Int): Flow<List<QuizQuestionEntity>>
+    fun getRandomQuestionsByDifficulty(level: Int, limit: Int = 10): Flow<List<QuizQuestionEntity>> = getQuizQuestionsByDifficulty(level)
     fun getPlacementTestQuestions(): Flow<List<QuizQuestionEntity>>
 
     // User Progress

@@ -79,6 +79,20 @@ class DailyQuizViewModel(
     private val _quizStatus = MutableStateFlow(QuizStatus.IN_PROGRESS)
     private val _selectedDifficulty = MutableStateFlow<Int?>(null)
 
+    private val _rawQuestions = MutableStateFlow<List<QuizQuestionEntity>>(emptyList())
+    private val _sessionQuestions = MutableStateFlow<List<QuizQuestionEntity>>(emptyList())
+
+    init {
+        viewModelScope.launch {
+            repository.getQuizQuestionsByType("DAILY").collect { dailyQuestions ->
+                _rawQuestions.value = dailyQuestions
+                if (_sessionQuestions.value.isEmpty() && dailyQuestions.isNotEmpty()) {
+                    loadDailyQuestions(dailyQuestions, _selectedDifficulty.value)
+                }
+            }
+        }
+    }
+
     val uiState: StateFlow<DailyQuizUiState> = combine(
         combine(
             _currentQuestionIndex,
@@ -99,8 +113,9 @@ class DailyQuizViewModel(
             AnswerState(option, submitted, correct, status, difficulty)
         },
         repository.getAllProgress(),
-        repository.getQuizQuestionsByType("DAILY")
-    ) { metrics, answerState, progressList, allDailyQuestions ->
+        repository.getQuizQuestionsByType("DAILY"),
+        _sessionQuestions
+    ) { metrics, answerState, progressList, allDailyQuestions, sessionQuestions ->
 
         val stats = UserProgressCalculator.calculateStats(progressList)
 
@@ -111,9 +126,17 @@ class DailyQuizViewModel(
             UserLevel.MUALLIM, UserLevel.ALIM -> 3
         }
 
-        // Filter questions by difficulty or fallback to all daily questions
-        val filteredQuestions = allDailyQuestions.filter { it.difficultyLevel == calibratedDifficulty }
-        val finalQuestions = if (filteredQuestions.isNotEmpty()) filteredQuestions else allDailyQuestions
+        val finalQuestions = if (sessionQuestions.isNotEmpty()) {
+            sessionQuestions
+        } else if (allDailyQuestions.isNotEmpty()) {
+            val filtered = allDailyQuestions.filter { it.difficultyLevel == calibratedDifficulty }
+            val source = if (filtered.isNotEmpty()) filtered else allDailyQuestions
+            val randomized = source.shuffled().map { randomizeQuestionOptions(it) }
+            _sessionQuestions.value = randomized
+            randomized
+        } else {
+            emptyList()
+        }
 
         DailyQuizUiState(
             questions = finalQuestions,
@@ -135,6 +158,40 @@ class DailyQuizViewModel(
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = DailyQuizUiState(isLoading = true)
     )
+
+    fun loadDailyQuestions(
+        questions: List<QuizQuestionEntity> = _rawQuestions.value,
+        difficulty: Int? = _selectedDifficulty.value
+    ) {
+        val source = if (questions.isNotEmpty()) questions else _rawQuestions.value
+        if (source.isEmpty()) return
+
+        val targetDifficulty = difficulty ?: 1
+        val filtered = source.filter { it.difficultyLevel == targetDifficulty }
+        val finalSource = if (filtered.isNotEmpty()) filtered else source
+
+        _sessionQuestions.value = finalSource.shuffled().map { randomizeQuestionOptions(it) }
+    }
+
+    private fun randomizeQuestionOptions(question: QuizQuestionEntity): QuizQuestionEntity {
+        val originalOptions = listOf(
+            question.optionA,
+            question.optionB,
+            question.optionC,
+            question.optionD
+        )
+        val indexedOptions = originalOptions.mapIndexed { index, text -> index to text }.shuffled()
+        val newOptions = indexedOptions.map { it.second }
+        val newCorrectIndex = indexedOptions.indexOfFirst { it.first == question.correctOptionIndex }
+
+        return question.copy(
+            optionA = newOptions[0],
+            optionB = newOptions[1],
+            optionC = newOptions[2],
+            optionD = newOptions[3],
+            correctOptionIndex = if (newCorrectIndex != -1) newCorrectIndex else question.correctOptionIndex
+        )
+    }
 
     fun selectOption(optionIndex: Int) {
         if (_isAnswerSubmitted.value || _quizStatus.value != QuizStatus.IN_PROGRESS) return
@@ -190,6 +247,8 @@ class DailyQuizViewModel(
         _isAnswerSubmitted.value = false
         _isCorrect.value = null
         _quizStatus.value = QuizStatus.IN_PROGRESS
+
+        loadDailyQuestions()
     }
 
     fun setDifficulty(difficulty: Int) {

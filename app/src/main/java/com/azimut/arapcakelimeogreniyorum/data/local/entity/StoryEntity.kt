@@ -12,7 +12,7 @@ data class StoryEntity(
     val id: Int = 0,
     val titleArabic: String,
     val titleTurkish: String,
-    val level: Int, // 1 = Başlangıç, 2 = Orta, 3 = İleri
+    val level: Int, // 1 = Beginner, 2 = Intermediate, 3 = Advanced
     val category: String,
     val contentArabic: String,
     val contentTransliteration: String,

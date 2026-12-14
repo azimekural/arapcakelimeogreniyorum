@@ -1,5 +1,6 @@
 package com.azimut.arapcakelimeogreniyorum
 
+import android.Manifest
 import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -37,6 +38,14 @@ import com.azimut.arapcakelimeogreniyorum.ui.story.StoryDetailScreen
 import com.azimut.arapcakelimeogreniyorum.ui.story.StoryListScreen
 import com.azimut.arapcakelimeogreniyorum.ui.story.StoryViewModel
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ArapcakelimeogreniyorumTheme
+
+import android.app.Application
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import com.azimut.arapcakelimeogreniyorum.ui.prayertimes.PrayerTimesViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -82,11 +91,17 @@ fun MainAppScreen(
 
 @Composable
 fun MainAppContent(repository: ArabicLearningRepository) {
+    val context = LocalContext.current
+    val application = context.applicationContext as Application
+
     val mainViewModel: MainViewModel = viewModel(
         factory = MainViewModel.Factory(repository)
     )
     val dashboardViewModel: DashboardViewModel = viewModel(
         factory = DashboardViewModel.Factory(repository)
+    )
+    val prayerTimesViewModel: PrayerTimesViewModel = viewModel(
+        factory = PrayerTimesViewModel.Factory(application)
     )
     val alphabetViewModel: AlphabetViewModel = viewModel(
         factory = AlphabetViewModel.Factory(repository)
@@ -104,6 +119,27 @@ fun MainAppContent(repository: ArabicLearningRepository) {
         factory = PlacementTestViewModel.Factory(repository)
     )
 
+    // Permission launcher for Location and Notifications
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        if (permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true) {
+            prayerTimesViewModel.fetchLocationAndPrayerTimes()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        val permissionsToRequest = mutableListOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        permissionLauncher.launch(permissionsToRequest.toTypedArray())
+    }
+
     val currentTab by mainViewModel.currentTab.collectAsState()
 
     MainAppScreen(
@@ -114,6 +150,7 @@ fun MainAppContent(repository: ArabicLearningRepository) {
             AppBottomTab.DASHBOARD -> {
                 DashboardScreen(
                     viewModel = dashboardViewModel,
+                    prayerTimesViewModel = prayerTimesViewModel,
                     onNavigateToTab = { tab -> mainViewModel.selectTab(tab) },
                     modifier = contentModifier
                 )

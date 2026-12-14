@@ -4641,7 +4641,7 @@ object InitialDataSeed {
     )
 
     val storyList = listOf(
-        // Level 1: Başlangıç
+        // Level 1: Beginner
         StoryEntity(
             id = 1,
             titleArabic = "الْأَرْنَبُ وَالسَّلَحْفَاةُ",
@@ -4679,7 +4679,7 @@ object InitialDataSeed {
             iconResName = "ic_story_market"
         ),
 
-        // Level 2: Orta
+        // Level 2: Intermediate
         StoryEntity(
             id = 4,
             titleArabic = "الْوَلَدُ الأَمِينُ",
@@ -4717,7 +4717,7 @@ object InitialDataSeed {
             iconResName = "ic_story_bird"
         ),
 
-        // Level 3: İleri
+        // Level 3: Advanced
         StoryEntity(
             id = 7,
             titleArabic = "الصَّدِيقُ عِنْدَ الضِّيقِ",

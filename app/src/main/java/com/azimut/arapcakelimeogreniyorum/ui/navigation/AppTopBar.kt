@@ -3,6 +3,7 @@ package com.azimut.arapcakelimeogreniyorum.ui.navigation
 import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +39,8 @@ import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentTextLight
 @Composable
 fun AppTopBar(
     title: String,
+    onPrayerTimesClick: (() -> Unit)? = null,
+    prayerTimeSummary: String? = null,
     modifier: Modifier = Modifier
 ) {
     TopAppBar(
@@ -76,27 +79,31 @@ fun AppTopBar(
             }
         },
         actions = {
-            Box(
-                modifier = Modifier
-                    .padding(end = 12.dp)
-                    .background(ManuscriptDeepBrown, RoundedCornerShape(16.dp))
-                    .border(1.dp, ParchmentGold, RoundedCornerShape(16.dp))
-                    .padding(horizontal = 10.dp, vertical = 5.dp)
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = "Parchment Level",
-                        tint = ParchmentTextGold,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "Elif-Ba",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = ParchmentTextLight
-                    )
+            if (onPrayerTimesClick != null) {
+                Box(
+                    modifier = Modifier
+                        .padding(end = 12.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { onPrayerTimesClick() }
+                        .background(ManuscriptDeepBrown)
+                        .border(1.dp, ParchmentGold, RoundedCornerShape(16.dp))
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Rounded.AccessTime,
+                            contentDescription = "Namaz Vakitleri",
+                            tint = ParchmentTextGold,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = prayerTimeSummary ?: "Vakitler",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = ParchmentTextLight
+                        )
+                    }
                 }
             }
         },

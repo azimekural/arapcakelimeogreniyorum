@@ -57,8 +57,6 @@ import com.azimut.arapcakelimeogreniyorum.ui.navigation.AppBottomTab
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ArapcakelimeogreniyorumTheme
 import com.azimut.arapcakelimeogreniyorum.ui.theme.EmeraldManuscript
 import com.azimut.arapcakelimeogreniyorum.ui.theme.GoldAccent
-import com.azimut.arapcakelimeogreniyorum.ui.components.PrayerTimesCard
-import com.azimut.arapcakelimeogreniyorum.ui.prayertimes.PrayerTimesViewModel
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ManuscriptDeepBrown
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentGold
 import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentGoldDark
@@ -69,12 +67,10 @@ import com.azimut.arapcakelimeogreniyorum.ui.theme.ParchmentTextWhite
 @Composable
 fun DashboardScreen(
     viewModel: DashboardViewModel,
-    prayerTimesViewModel: PrayerTimesViewModel,
     onNavigateToTab: (AppBottomTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
-    val prayerTimesUiState by prayerTimesViewModel.uiState.collectAsState()
     val scrollState = rememberScrollState()
     val stats = state.userStats
 
@@ -86,12 +82,6 @@ fun DashboardScreen(
             .verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Prayer Times & Live Countdown Card
-        PrayerTimesCard(
-            uiState = prayerTimesUiState,
-            onRequestLocation = { prayerTimesViewModel.fetchLocationAndPrayerTimes() },
-            onSelectCity = { city -> prayerTimesViewModel.selectCity(city) }
-        )
         // Hero Header Card with User Level, Streak, XP and Quick Quiz Launcher
         ParchmentCard(
             modifier = Modifier.fillMaxWidth(),

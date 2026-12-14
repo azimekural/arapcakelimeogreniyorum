@@ -47,6 +47,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import com.azimut.arapcakelimeogreniyorum.ui.prayertimes.PrayerTimesViewModel
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.azimut.arapcakelimeogreniyorum.ui.prayertimes.PrayerTimesScreen
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,6 +73,8 @@ class MainActivity : ComponentActivity() {
 fun MainAppScreen(
     currentTab: AppBottomTab,
     onTabSelected: (AppBottomTab) -> Unit,
+    onPrayerTimesClick: (() -> Unit)? = null,
+    prayerTimeSummary: String? = null,
     modifier: Modifier = Modifier,
     content: @Composable (Modifier) -> Unit
 ) {
@@ -75,7 +82,9 @@ fun MainAppScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             AppTopBar(
-                title = currentTab.title
+                title = currentTab.title,
+                onPrayerTimesClick = onPrayerTimesClick,
+                prayerTimeSummary = prayerTimeSummary
             )
         },
         bottomBar = {
@@ -119,6 +128,9 @@ fun MainAppContent(repository: ArabicLearningRepository) {
         factory = PlacementTestViewModel.Factory(repository)
     )
 
+    var showPrayerTimesScreen by remember { mutableStateOf(false) }
+    val prayerTimesState by prayerTimesViewModel.uiState.collectAsState()
+
     // Permission launcher for Location and Notifications
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
@@ -142,19 +154,32 @@ fun MainAppContent(repository: ArabicLearningRepository) {
 
     val currentTab by mainViewModel.currentTab.collectAsState()
 
+    val topBarSummary = "${prayerTimesState.nextPrayer.titleTr} ${prayerTimesState.nextPrayerTimeStr}"
+
     MainAppScreen(
         currentTab = currentTab,
-        onTabSelected = { tab -> mainViewModel.selectTab(tab) }
+        onTabSelected = { tab ->
+            showPrayerTimesScreen = false
+            mainViewModel.selectTab(tab)
+        },
+        onPrayerTimesClick = { showPrayerTimesScreen = true },
+        prayerTimeSummary = topBarSummary
     ) { contentModifier ->
-        when (currentTab) {
-            AppBottomTab.DASHBOARD -> {
-                DashboardScreen(
-                    viewModel = dashboardViewModel,
-                    prayerTimesViewModel = prayerTimesViewModel,
-                    onNavigateToTab = { tab -> mainViewModel.selectTab(tab) },
-                    modifier = contentModifier
-                )
-            }
+        if (showPrayerTimesScreen) {
+            PrayerTimesScreen(
+                viewModel = prayerTimesViewModel,
+                onBack = { showPrayerTimesScreen = false },
+                modifier = contentModifier
+            )
+        } else {
+            when (currentTab) {
+                AppBottomTab.DASHBOARD -> {
+                    DashboardScreen(
+                        viewModel = dashboardViewModel,
+                        onNavigateToTab = { tab -> mainViewModel.selectTab(tab) },
+                        modifier = contentModifier
+                    )
+                }
             AppBottomTab.ALPHABET -> {
                 AlphabetGuideScreen(
                     viewModel = alphabetViewModel,
@@ -199,6 +224,7 @@ fun MainAppContent(repository: ArabicLearningRepository) {
             }
         }
     }
+}
 }
 
 @Composable

@@ -33,7 +33,7 @@ import kotlinx.coroutines.sync.withLock
         UserProgressEntity::class,
         StoryEntity::class,
     ],
-    version = 2,
+    version = 4,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -59,7 +59,7 @@ abstract class AppDatabase : RoomDatabase() {
             }
             diacriticDao().deleteDuplicates()
 
-            if (vocabularyDao().getCount() == 0) {
+            if (vocabularyDao().getCount() < 1000) {
                 vocabularyDao().insertAll(InitialDataSeed.vocabularyList)
             }
             vocabularyDao().deleteDuplicates()
